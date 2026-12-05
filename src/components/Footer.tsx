@@ -24,7 +24,7 @@ export default function Footer() {
     <footer className="bg-jalur-biru text-putih">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" aria-label="Kerusi ILMU — Laman utama">
+          <Link href="/" aria-label="Kerusi ILMU: Laman utama">
             <Logo strokeColor="#ffffff" tickColor="#ffcc00" size={36} />
           </Link>
           <p className="mt-4 max-w-xs text-base leading-relaxed text-putih/80">

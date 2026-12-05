@@ -57,7 +57,7 @@ const JENIS_PAPARAN: Record<string, { label: string; kelas: string }> = {
 const LANGKAH_SEMAK = [
   {
     tajuk: "Siapa yang berkata?",
-    teks: "Adakah sumber asal dinyatakan — individu rasmi, agensi, atau sekadar 'kata-kata orang'?",
+    teks: "Adakah sumber asal dinyatakan: individu rasmi, agensi, atau sekadar 'kata-kata orang'?",
   },
   {
     tajuk: "Bila ia berlaku?",
@@ -443,7 +443,7 @@ export default function SemakDakwaanTutor() {
                 5 Langkah Semak Sebelum Percaya
               </h2>
               <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                Boleh dipraktikkan setiap kali — dengan atau tanpa pembantu AI.
+                Boleh dipraktikkan setiap kali, dengan atau tanpa pembantu AI.
               </p>
               <ol className="mt-6 space-y-4">
                 {LANGKAH_SEMAK.map((l, i) => (

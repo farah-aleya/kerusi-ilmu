@@ -28,7 +28,7 @@ export default function Header() {
         <div className="w-[20%] bg-jalur-merah" />
       </div>
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" aria-label="Kerusi ILMU — Laman utama" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="Kerusi ILMU: Laman utama" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 

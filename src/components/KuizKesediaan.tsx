@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -157,6 +163,16 @@ function bacaSimpanan(): Simpanan | null {
   }
 }
 
+// False semasa render pelayan dan hidrasi, benar selepas itu. Elakkan
+// ketidakpadanan hidrasi tanpa perlu set state dalam useEffect.
+function useSediaDiKlien() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
 function formatTarikh(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString("ms-MY", {
@@ -171,7 +187,7 @@ function formatTarikh(iso: string): string {
 
 function mesejSkor(skor: number): string {
   if (skor <= 3)
-    return "Asas yang baik untuk mula — terokai Kerusi ILMU dan cuba lagi kemudian.";
+    return "Asas yang baik untuk mula. Terokai Kerusi ILMU dan cuba lagi kemudian.";
   if (skor <= 6)
     return "Anda sudah memahami asasnya. Terokai halaman lain untuk mengukuhkan lagi.";
   return "Hebat! Anda sudah hampir bersedia untuk menjadi pengundi baharu.";
@@ -250,8 +266,12 @@ function LabelChip({
 }
 
 export default function KuizKesediaan() {
-  const [muat, setMuat] = useState(true);
-  const [simpanan, setSimpanan] = useState<Simpanan | null>(null);
+  const sediaDiKlien = useSediaDiKlien();
+  // Muat simpanan hanya di pelayar; semasa hidrasi skrin "Memuatkan"
+  // masih dipaparkan supaya tiada ketidakpadanan dengan HTML pelayan.
+  const [simpanan, setSimpanan] = useState<Simpanan | null>(() =>
+    typeof window !== "undefined" ? bacaSimpanan() : null,
+  );
   const [kuiz, setKuiz] = useState<Kuiz>("awal");
   const [skrin, setSkrin] = useState<Skrin>("mula");
   const [indeks, setIndeks] = useState(0);
@@ -263,13 +283,9 @@ export default function KuizKesediaan() {
   const bekasRef = useRef<HTMLDivElement>(null);
   const skrinPertama = useRef(true);
 
-  // Muat simpanan dari localStorage sekali sahaja semasa mula.
-  useEffect(() => {
-    setSimpanan(bacaSimpanan());
-    setMuat(false);
-  }, []);
+  const muat = !sediaDiKlien;
 
-  // Simpan hanya selepas muatan awal selesai, supaya tidak memadam
+  // Simpan hanya selepas hidrasi selesai, supaya tidak memadam
   // data sedia ada sebelum sempat dibaca.
   useEffect(() => {
     if (!muat && simpanan) {
@@ -404,7 +420,7 @@ export default function KuizKesediaan() {
           />
           <div className="max-w-2xl border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-jalur-biru">
-            Sebelum dan selepas — ukur{" "}
+            Sebelum dan selepas: ukur{" "}
             <span className="text-jalur-merah">kesediaan anda</span>
           </h2>
           <ol className="mt-6 space-y-4">
@@ -513,7 +529,7 @@ export default function KuizKesediaan() {
               rows={5}
               onChange={(e) => setRefleksi(e.target.value)}
               className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none sm:text-lg"
-              placeholder="Contoh: pendidikan — saya akan bandingkan rekod kerja dan janji kempen setiap calon…"
+              placeholder="Contoh: pendidikan. Saya akan bandingkan rekod kerja dan janji kempen setiap calon…"
               aria-describedby="refleksi-bilang"
             />
             <p
@@ -615,7 +631,7 @@ export default function KuizKesediaan() {
                 >
                   {betul
                     ? "BETUL"
-                    : `SALAH — jawapan betul: ${
+                    : `SALAH. Jawapan betul: ${
                         soalanSkrin.pilihan[soalanSkrin.jawapan]
                       }`}
                 </p>
@@ -670,7 +686,7 @@ export default function KuizKesediaan() {
                   href="/kerusi-saya"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Kerusi Saya — kenali kerusi P102 Bangi dan wakil anda
+                  Kerusi Saya: kenali kerusi P102 Bangi dan wakil anda
                 </Link>
               </li>
               <li>
@@ -678,7 +694,7 @@ export default function KuizKesediaan() {
                   href="/belajar"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Belajar — faham peranan wakil rakyat dan cara menilai calon
+                  Belajar: faham peranan wakil rakyat dan cara menilai calon
                 </Link>
               </li>
               <li>
@@ -686,7 +702,7 @@ export default function KuizKesediaan() {
                   href="/cara-mengundi"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Cara Mengundi — dari pendaftaran hingga ke peti undi
+                  Cara Mengundi: dari pendaftaran hingga ke peti undi
                 </Link>
               </li>
               <li>
@@ -694,7 +710,7 @@ export default function KuizKesediaan() {
                   href="/semak-dakwaan"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Semak Dakwaan — fakta, janji atau khabar angin?
+                  Semak Dakwaan: fakta, janji atau khabar angin?
                 </Link>
               </li>
             </ul>
