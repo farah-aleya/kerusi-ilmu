@@ -17,4 +17,5 @@
 | 2026-12-05 | Code: ILMUcode. | Built Isu & Rekod, Kenali pihak, real-example verdict cards, two-column Semak Dakwaan layout, /berita page, full Selangor/KL/Putrajaya Kerusi Saya flow |
 | 2026-12-05 | Claude: research and data for all-state representatives (src/data/wakil-rakyat.json), cross-checked against official seat totals. | Kerusi Saya: wakil rakyat semua 16 negeri |
 | 2026-12-05 | Claude: research and data for per-seat population, area and PRU15 voter numbers (src/data/angka-kerusi.json) from DOSM Census 2020 and SPR via Thevesh/analysis-election-msia. | Dalam Angka: real numbers for all 222 seats |
+| 2026-12-05 | Claude: research and data for postcode to Parliament seat estimates (public/data/poskod-kerusi.json) from GeoNames and Thevesh boundaries. | Kerusi Saya: carian dengan poskod |
 | 2026-12-05 | Wikimedia Commons | State flag SVGs (public domain government symbols) in public/bendera/ |

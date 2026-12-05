@@ -67,6 +67,12 @@ type AngkaKerusiData = {
   kerusi: Record<string, AngkaKerusi>;
 };
 
+type PoskodData = {
+  sumber: { nama: string; url: string }[];
+  nota: string;
+  poskod: Record<string, [bandar: string, negeri: string, kod: string[]]>;
+};
+
 const angkaKerusi = angkaKerusiJson as AngkaKerusiData;
 
 const daerah: DaerahMengundi[] = (
@@ -84,6 +90,8 @@ const kerusiDewanRakyat: KerusiParlimen[] = (
 const wakilRakyat = wakilRakyatJson as WakilRakyat;
 
 const TIADA_DALAM_SENARAI = "tiada-dalam-senarai";
+
+const MYSPR_URL = "https://mysprsemak.spr.gov.my";
 
 function Bendera({
   negeri,
@@ -233,6 +241,16 @@ export default function KerusiSayaContent() {
   const dunRef = useRef<HTMLDivElement>(null);
   const kawasanSelectRef = useRef<HTMLSelectElement>(null);
   const kilatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const poskodFetchRef = useRef<Promise<PoskodData> | null>(null);
+
+  const [poskodInput, setPoskodInput] = useState<string>("");
+  const [ralatPoskod, setRalatPoskod] = useState<string>("");
+  const [poskodData, setPoskodData] = useState<PoskodData | null>(null);
+  const [muatPoskodGagal, setMuatPoskodGagal] = useState<boolean>(false);
+  const [hasilPoskod, setHasilPoskod] = useState<{
+    poskod: string;
+    data: [string, string, string[]] | null;
+  } | null>(null);
 
   const negeriWakil = wakilRakyat.negeri.find((n) => n.nama === negeri);
   const kerusiWakil = negeriWakil?.kerusi ?? [];
@@ -283,16 +301,64 @@ export default function KerusiSayaContent() {
     });
   }
 
-  function pilihKerusi(kod: string) {
+  function pilihKerusi(kod: string, negeriKerusi?: string) {
+    const nilaiNegeri = negeriKerusi ?? negeri;
+    if (nilaiNegeri !== negeri) {
+      setNegeri(nilaiNegeri);
+      setPilihan("");
+      setDunKod("");
+    }
     setKerusiKod(kod);
-    setDunKod("");
-    setPilihan("");
-    if (perluDun) {
+    const wakil = wakilRakyat.negeri.find((n) => n.nama === nilaiNegeri);
+    if (wakil?.ada_dun) {
       tatal(dunRef.current);
     } else {
       kilatkan();
       tatal(kadHasilRef.current);
     }
+  }
+
+  function muatPoskod(): Promise<PoskodData> {
+    if (!poskodFetchRef.current) {
+      poskodFetchRef.current = fetch("/data/poskod-kerusi.json").then(
+        (res) => {
+          if (!res.ok) throw new Error("Gagal muat data poskod");
+          return res.json() as Promise<PoskodData>;
+        },
+      );
+    }
+    return poskodFetchRef.current;
+  }
+
+  async function cariPoskod() {
+    const nilai = poskodInput.trim();
+    if (!/^\d{5}$/.test(nilai)) {
+      setHasilPoskod(null);
+      setRalatPoskod("Masukkan 5 digit poskod.");
+      return;
+    }
+    setRalatPoskod("");
+    setMuatPoskodGagal(false);
+    try {
+      const data = await muatPoskod();
+      setPoskodData(data);
+      const entri = data.poskod[nilai];
+      setHasilPoskod({ poskod: nilai, data: entri ?? null });
+    } catch {
+      setMuatPoskodGagal(true);
+      setHasilPoskod(null);
+    }
+  }
+
+  function pilihKerusiPoskod(kod: string) {
+    if (!hasilPoskod) return;
+    // Poskod sempadan: amalkan negeri kerusi sebenar, bukan negeri poskod.
+    const negeriKerusi =
+      kerusiDewanRakyat.find((k) => k.kod === kod)?.negeri ??
+      hasilPoskod.data?.[1] ??
+      "";
+    onChangeNegeri(negeriKerusi);
+    pilihKerusi(kod, negeriKerusi);
   }
 
   function pilihDun(kod: string) {
@@ -341,6 +407,152 @@ export default function KerusiSayaContent() {
           Pilih negeri anda, kemudian kerusi parlimen anda mengikut alamat
           dalam MyKad. Tiada data disimpan.
         </p>
+
+        <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-kuning bg-putih p-5 shadow-[6px_6px_0_0_#E5E7EB]">
+          <label
+            htmlFor="cari-poskod"
+            className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
+          >
+            Cari dengan poskod
+          </label>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <input
+              id="cari-poskod"
+              type="text"
+              inputMode="numeric"
+              maxLength={5}
+              value={poskodInput}
+              placeholder="Contoh: 43000"
+              aria-label="Poskod"
+              onChange={(e) => {
+                setPoskodInput(e.target.value);
+                if (ralatPoskod) setRalatPoskod("");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void cariPoskod();
+                }
+              }}
+              className="w-full border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
+            />
+            <button
+              type="button"
+              onClick={() => void cariPoskod()}
+              className="shrink-0 bg-jalur-biru px-6 py-4 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
+            >
+              Cari
+            </button>
+          </div>
+          {ralatPoskod && (
+            <p className="mt-2 text-sm text-jalur-merah">{ralatPoskod}</p>
+          )}
+          <p className="mt-2 text-sm text-kelabu-600">
+            Atau pilih negeri pada peta di bawah.
+          </p>
+
+          {muatPoskodGagal && (
+            <p className="mt-4 text-sm text-jalur-merah">
+              Carian poskod tidak dapat dimuatkan. Cuba lagi.
+            </p>
+          )}
+
+          {hasilPoskod && hasilPoskod.data && (
+            <div className="mt-4 border-t border-kelabu-200 pt-4">
+              <p className="text-base font-bold text-jalur-biru">
+                {hasilPoskod.poskod} · {hasilPoskod.data[0]},{" "}
+                {hasilPoskod.data[1]}
+              </p>
+              <p className="mt-3 text-sm text-kelabu-600">
+                Kemungkinan kerusi Parlimen anda:
+              </p>
+              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {hasilPoskod.data[2].map((kod, i) => {
+                  const kerusi = kerusiDewanRakyat.find(
+                    (k) => k.kod === kod,
+                  );
+                  return (
+                    <button
+                      key={kod}
+                      type="button"
+                      onClick={() => pilihKerusiPoskod(kod)}
+                      className={`flex items-start justify-between gap-3 p-4 text-left transition-colors ${
+                        kerusiKod === kod
+                          ? "border border-jalur-biru bg-kelabu-50"
+                          : "border border-kelabu-200 bg-putih hover:bg-kelabu-50"
+                      }`}
+                    >
+                      <span>
+                        <span className="block text-sm font-semibold text-kelabu-600">
+                          {kod}
+                        </span>
+                        <span className="mt-1 block text-base font-semibold text-jalur-biru">
+                          {kerusi?.nama ?? kod}
+                        </span>
+                      </span>
+                      {i === 0 && (
+                        <span className="shrink-0 bg-jalur-kuning px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-jalur-biru">
+                          Paling mungkin
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {poskodData && (
+                <>
+                  <p className="mt-4 text-sm text-kelabu-600">
+                    {poskodData.nota}{" "}
+                    <a
+                      href={MYSPR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+                    >
+                      Sahkan di MySPR Semak
+                    </a>
+                    .
+                  </p>
+                  <p className="mt-1 text-sm text-kelabu-600">
+                    Sumber:{" "}
+                    {poskodData.sumber.map((s, i) => (
+                      <span key={s.url}>
+                        {i > 0 ? ", " : ""}
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+                        >
+                          {s.nama}
+                        </a>
+                      </span>
+                    ))}
+                    .
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          {hasilPoskod && !hasilPoskod.data && (
+            <div className="mt-4 border-t border-kelabu-200 pt-4">
+              <p className="text-base leading-relaxed text-kelabu-600">
+                Poskod {hasilPoskod.poskod} tiada dalam data kami. Pilih negeri
+                pada peta atau{" "}
+                <a
+                  href={MYSPR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+                >
+                  semak di MySPR Semak
+                </a>
+                .
+              </p>
+            </div>
+          )}
+        </div>
 
         <div className="mt-6">
           <PetaNegeri selected={negeri} onSelect={onChangeNegeri} />
@@ -566,7 +778,8 @@ export default function KerusiSayaContent() {
             {perluDun && dunDipilih ? (
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div
-                  className={`border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
+                  ref={kadHasilRef}
+                  className={`scroll-mt-24 border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
                     Ahli Parlimen anda · {kerusiDipilih.kod}{" "}
@@ -597,7 +810,8 @@ export default function KerusiSayaContent() {
             ) : (
               <div className="mt-6 max-w-2xl">
                 <div
-                  className={`border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
+                  ref={kadHasilRef}
+                  className={`scroll-mt-24 border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
                     Ahli Parlimen anda · {kerusiDipilih.kod}{" "}
