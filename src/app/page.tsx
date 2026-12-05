@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, CheckSquare, Search, ListChecks, GraduationCap, UserCheck, Vote } from "lucide-react";
-import { getNewsItems } from "@/lib/news";
 
 const steps = [
   {
@@ -71,8 +70,6 @@ const angkaRows = [
 ];
 
 export default async function Home() {
-  const news = await getNewsItems(3, 1);
-
   return (
     <main>
       {/* 5a. Hero */}
@@ -253,61 +250,6 @@ export default async function Home() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 5c. Berita */}
-      <section id="berita" aria-labelledby="berita-terkini" className="bg-kelabu-50">
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2
-            id="berita-terkini"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl lg:text-4xl"
-          >
-            Berita Pilihan Raya <span className="text-jalur-merah">Terkini</span>
-          </h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-kelabu-600 sm:text-lg">
-            Tajuk berita dikumpul secara automatik. Sentiasa baca sumber asal.
-          </p>
-          <Link
-            href="/semak-dakwaan"
-            className="mt-3 inline-block text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
-          >
-            Ragu-ragu dengan sesuatu dakwaan? Semak di sini →
-          </Link>
-
-          {news.length === 0 ? (
-            <p className="mt-10 border border-kelabu-200 bg-putih p-6 text-base text-kelabu-600">
-              Berita tidak dapat dimuatkan buat masa ini.
-            </p>
-          ) : (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {news.map((item) => (
-                <a
-                  key={item.link}
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col border border-kelabu-200 bg-putih p-6 transition-all duration-200 hover:-translate-y-1 hover:border-jalur-biru"
-                >
-                  <span className="text-sm font-semibold uppercase tracking-widest text-jalur-merah">
-                    {item.source}
-                  </span>
-                  <h3 className="mt-3 line-clamp-3 text-lg font-semibold leading-snug text-jalur-biru">
-                    {item.title}
-                  </h3>
-                  <span className="mt-auto pt-4 text-sm text-kelabu-600">
-                    {`${item.dateLabel} · ${item.timeLabel}`}
-                  </span>
-                </a>
-              ))}
-            </div>
-          )}
-          <Link
-            href="/berita"
-            className="mt-10 inline-block border-2 border-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-jalur-biru hover:text-putih"
-          >
-            Lihat semua berita →
-          </Link>
         </div>
       </section>
 
