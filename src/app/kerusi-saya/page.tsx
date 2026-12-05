@@ -15,7 +15,7 @@ export default function KerusiSaya() {
             Kerusi <span className="bg-jalur-kuning px-2 py-0.5">Saya</span>
           </>
         }
-        subtitle="Kenali kerusi Parlimen P102 Bangi dan wakil anda."
+        subtitle="Cari kerusi Parlimen dan DUN anda, dan kenali wakil anda."
       />
       <KerusiSayaContent />
     </main>

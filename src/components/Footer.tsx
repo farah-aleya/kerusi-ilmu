@@ -3,6 +3,7 @@ import Logo from "./Logo";
 
 const belajarLinks = [
   { href: "/kerusi-saya", label: "Kerusi Saya" },
+  { href: "/belajar", label: "Belajar" },
   { href: "/cara-mengundi", label: "Cara Mengundi" },
 ];
 

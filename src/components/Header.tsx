@@ -9,6 +9,7 @@ import Logo from "./Logo";
 const navItems = [
   { href: "/", label: "Utama" },
   { href: "/kerusi-saya", label: "Kerusi Saya" },
+  { href: "/belajar", label: "Belajar" },
   { href: "/cara-mengundi", label: "Cara Mengundi" },
   { href: "/semak-dakwaan", label: "Semak Dakwaan" },
   { href: "/kuiz", label: "Kuiz" },
@@ -32,7 +33,7 @@ export default function Header() {
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 xl:gap-7">
             {navItems.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (

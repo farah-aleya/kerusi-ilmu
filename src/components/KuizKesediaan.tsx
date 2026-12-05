@@ -423,7 +423,8 @@ export default function KuizKesediaan() {
               </span>
               <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
                 <strong className="text-jalur-biru">Terokai Kerusi ILMU:</strong>{" "}
-                baca halaman Kerusi Saya, Cara Mengundi dan Semak Dakwaan.
+                baca halaman Kerusi Saya, Belajar, Cara Mengundi dan Semak
+                Dakwaan.
               </p>
             </li>
             <li className="flex gap-4">
@@ -670,6 +671,14 @@ export default function KuizKesediaan() {
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
                   Kerusi Saya — kenali kerusi P102 Bangi dan wakil anda
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/belajar"
+                  className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
+                >
+                  Belajar — faham peranan wakil rakyat dan cara menilai calon
                 </Link>
               </li>
               <li>
