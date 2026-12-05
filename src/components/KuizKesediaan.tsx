@@ -259,6 +259,8 @@ export default function KuizKesediaan() {
   const [urutan, setUrutan] = useState<number[]>([]);
   const [refleksi, setRefleksi] = useState("");
   const penandaRefleksi = useRef<HTMLDivElement>(null);
+  const bekasRef = useRef<HTMLDivElement>(null);
+  const skrinPertama = useRef(true);
 
   // Muat simpanan dari localStorage sekali sahaja semasa mula.
   useEffect(() => {
@@ -279,6 +281,19 @@ export default function KuizKesediaan() {
       penandaRefleksi.current?.focus();
     }
   }, [skrin]);
+
+  // Gulir bekas kuiz ke pandangan setiap kali skrin atau soalan berubah,
+  // melainkan semasa muatan pertama (pengguna masih berada di situ).
+  useEffect(() => {
+    if (skrinPertama.current) {
+      skrinPertama.current = false;
+      return;
+    }
+    bekasRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [skrin, indeks]);
 
   const soalanSkrin = useMemo(
     () =>
@@ -374,7 +389,10 @@ export default function KuizKesediaan() {
   /* ---------- Skrin: Mula ---------- */
   if (skrin === "mula") {
     return (
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+      <div
+        ref={bekasRef}
+        className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
+      >
         <div className="max-w-2xl border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-jalur-biru">
             Sebelum dan selepas — ukur{" "}
@@ -456,7 +474,10 @@ export default function KuizKesediaan() {
   /* ---------- Skrin: Refleksi (Kuiz Akhir sahaja) ---------- */
   if (skrin === "refleksi") {
     return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
+      <div
+        ref={bekasRef}
+        className="mx-auto w-full max-w-2xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
+      >
         <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <BarKemajuan nilai={100} />
           <div ref={penandaRefleksi} tabIndex={-1} className="mt-6 outline-none">
@@ -504,7 +525,7 @@ export default function KuizKesediaan() {
   }
 
   /* ---------- Skrin: Soalan ---------- */
-  if (soalanSkrin) {
+  if (skrin === "soalan" && soalanSkrin) {
     const betul =
       jawapanDipilih !== null && jawapanDipilih === soalanSkrin.jawapan;
     const nilaiKemajuan = Math.round(
@@ -512,7 +533,10 @@ export default function KuizKesediaan() {
     );
 
     return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
+      <div
+        ref={bekasRef}
+        className="mx-auto w-full max-w-2xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
+      >
         <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
@@ -608,7 +632,10 @@ export default function KuizKesediaan() {
   if (skrin === "keputusan") {
     if (kuiz === "awal") {
       return (
-        <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
+        <div
+          ref={bekasRef}
+          className="mx-auto w-full max-w-2xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
+        >
           <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
             <h2 className="text-2xl font-bold text-jalur-biru">
               Kuiz Awal selesai!
@@ -677,7 +704,10 @@ export default function KuizKesediaan() {
     const bezaTeks = beza > 0 ? `+${beza}` : `${beza}`;
 
     return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
+      <div
+        ref={bekasRef}
+        className="mx-auto w-full max-w-2xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
+      >
         <div className="border border-kelabu-200 bg-putih">
           {/* Jalur pengepala kad */}
           <div className="flex h-2.5 w-full" aria-hidden>
