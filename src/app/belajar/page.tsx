@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
 import PageTitleBand from "@/components/PageTitleBand";
+import IsuRekod from "@/components/IsuRekod";
 
 export const metadata: Metadata = {
   title: "Belajar",
@@ -161,6 +162,9 @@ export default function Belajar() {
             </p>
           </div>
         </section>
+
+        {/* Isu & Rekod */}
+        <IsuRekod />
 
         {/* Bandingkan Calon */}
         <section aria-labelledby="bandingkan-calon" className="mt-12">
