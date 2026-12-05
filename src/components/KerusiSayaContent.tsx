@@ -151,16 +151,29 @@ export default function KerusiSayaContent() {
   const [pilihan, setPilihan] = useState<string>("");
   const [kilat, setKilat] = useState<boolean>(false);
   const [negeriTerbuka, setNegeriTerbuka] = useState<string>("");
+  const [notaKod, setNotaKod] = useState<string>("");
   const kadHasilRef = useRef<HTMLDivElement>(null);
+  const gridNegeriRef = useRef<HTMLDivElement>(null);
+  const kawasanSelectRef = useRef<HTMLSelectElement>(null);
   const kilatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const dipilih = daerah.find((d) => d.kod === pilihan);
   const adaHasil = Boolean(dipilih);
   const pilihSelangor = negeri === "Selangor";
+  const kerusiNegeriDipilih = kerusiDewanRakyat.filter(
+    (k) => k.negeri === negeri,
+  );
 
   function onChangeNegeri(nilai: string) {
     setNegeri(nilai);
     setPilihan("");
+    setNotaKod("");
+    requestAnimationFrame(() => {
+      gridNegeriRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
   }
 
   function onChangeKawasan(nilai: string) {
@@ -227,30 +240,105 @@ export default function KerusiSayaContent() {
           </select>
         </div>
 
-        {!pilihSelangor && negeri !== "" && (
-          <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
-            <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-              Kerusi ILMU sedang dalam fasa perintis di P102 Bangi, Selangor.
-              Untuk {negeri}, lihat senarai kerusi di bawah atau semak kerusi
-              anda di MySPR Semak.
-            </p>
-            <a
-              href="https://mysprsemak.spr.gov.my"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
-            >
-              Semak di MySPR Semak
-            </a>
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={() => bukaNegeriDiLayari(negeri)}
-                className="text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
-              >
-                Lihat kerusi di {negeri} ↓
-              </button>
+        {negeri !== "" && (
+          <div ref={gridNegeriRef} className="mt-6 scroll-mt-24">
+            {!pilihSelangor && (
+              <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
+                <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
+                  Kerusi ILMU sedang dalam fasa perintis di P102 Bangi,
+                  Selangor. Untuk {negeri}, lihat senarai kerusi di bawah atau
+                  semak kerusi anda di MySPR Semak.
+                </p>
+                <a
+                  href="https://mysprsemak.spr.gov.my"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
+                >
+                  Semak di MySPR Semak
+                </a>
+                <div className="mt-3">
+                  <button
+                    type="button"
+                    onClick={() => bukaNegeriDiLayari(negeri)}
+                    className="text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+                  >
+                    Layari semua kerusi di {negeri} ↓
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <h3 className="mt-6 text-xl font-bold text-jalur-biru sm:text-2xl">
+              Kerusi Parlimen di {negeri}{" "}
+              <span className="text-jalur-merah">
+                ({kerusiNegeriDipilih.length} kerusi)
+              </span>
+            </h3>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {kerusiNegeriDipilih.map((k) =>
+                k.kod === "P.102" ? (
+                  <button
+                    key={k.kod}
+                    type="button"
+                    onClick={() => {
+                      kawasanSelectRef.current?.focus();
+                    }}
+                    className="flex items-start justify-between gap-3 border border-kelabu-200 bg-jalur-kuning p-4 text-left transition-colors hover:bg-[#ffd633]"
+                  >
+                    <span>
+                      <span className="block text-sm font-semibold text-kelabu-600">
+                        {k.kod}
+                      </span>
+                      <span className="mt-1 block text-base font-semibold text-jalur-biru">
+                        {k.nama}
+                      </span>
+                      <span className="mt-1 block text-base text-kelabu-600">
+                        {k.ahliParlimen ?? "Kosong"}
+                      </span>
+                    </span>
+                    <span className="shrink-0 bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
+                      Perintis
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    key={k.kod}
+                    type="button"
+                    onClick={() => setNotaKod(notaKod === k.kod ? "" : k.kod)}
+                    className="border border-kelabu-200 bg-putih p-4 text-left transition-colors hover:bg-kelabu-50"
+                  >
+                    <span className="block text-sm font-semibold text-kelabu-600">
+                      {k.kod}
+                    </span>
+                    <span className="mt-1 block text-base font-semibold text-jalur-biru">
+                      {k.nama}
+                    </span>
+                    <span className="mt-1 block text-base text-kelabu-600">
+                      {k.ahliParlimen ?? "Kosong"}
+                    </span>
+                    {notaKod === k.kod && (
+                      <span className="mt-2 block text-sm text-kelabu-600">
+                        Butiran penuh akan datang. Sahkan di MySPR Semak.
+                      </span>
+                    )}
+                  </button>
+                ),
+              )}
             </div>
+            <p className="mt-4 text-sm text-kelabu-600">
+              Sumber: senarai Ahli Dewan Rakyat Parlimen ke-15 (Wikipedia),
+              disemak 5 Disember 2026. Mungkin terdapat perubahan; rujuk{" "}
+              <a
+                href="https://www.parlimen.gov.my"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+              >
+                parlimen.gov.my
+              </a>
+              .
+            </p>
           </div>
         )}
 
@@ -267,6 +355,7 @@ export default function KerusiSayaContent() {
             </label>
             <select
               id="pilih-kawasan"
+              ref={kawasanSelectRef}
               value={pilihan}
               onChange={(e) => onChangeKawasan(e.target.value)}
               className="mt-2 w-full appearance-none border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
