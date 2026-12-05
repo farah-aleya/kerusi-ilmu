@@ -90,6 +90,8 @@ function bersihkanNama(sel) {
   t = t.replace(/<br\s*\/?>/gi, " ");
   t = t.replace(/<[^>]+>/g, " ");
   t = t.replace(/\s+/g, " ").trim();
+  // Buang nota kurungan di hujung nama (cth. " (Prime Minister)").
+  t = t.replace(/(\s*\([^()]*\))+$/g, "").trim();
   if (!t) return null;
   // [[Rencana]] atau [[Rencana|Teks papar]] → Teks papar.
   const pautan = [...t.matchAll(/\[\[(?:[^\]|]*\|)?([^\]|]+)\]\]/g)];
