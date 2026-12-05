@@ -39,3 +39,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `/cara-mengundi` | Cara mengundi |
 | `/semak-dakwaan` | Semak dakwaan |
 | `/kuiz` | Kuiz kesediaan |
+
+## Sumber Berita
+
+Tajuk berita dan pautan artikel dikumpul secara automatik melalui
+[Google News RSS](https://news.google.com/rss/) (Bahasa Melayu, Malaysia) untuk
+isu berkaitan PRU16, SPR, pilihan raya, dan Undi18. Tiada kandungan artikel
+(teks, ringkasan atau imej) disimpan atau disebulkan semula — pengguna
+diarahkan terus ke sumber asal.

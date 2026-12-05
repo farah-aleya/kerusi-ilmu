@@ -1,13 +1,26 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import PageTitleBand from "@/components/PageTitleBand";
+
+export const metadata: Metadata = {
+  title: "Cara Mengundi",
+};
 
 export default function CaraMengundi() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10">
-      <Link href="/" className="text-sm text-slate-500 hover:text-slate-800">
-        &larr; Kembali ke Laman Utama
-      </Link>
-      <h1 className="mt-4 text-3xl font-bold text-slate-900">Cara Mengundi</h1>
-      <p className="mt-6 text-lg text-slate-600">Akan datang</p>
+    <main>
+      <PageTitleBand
+        title={
+          <>
+            Cara <span className="bg-jalur-kuning px-2 py-0.5">Mengundi</span>
+          </>
+        }
+        subtitle="Dari pendaftaran hingga ke peti undi, langkah demi langkah."
+      />
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
+        <p className="border border-kelabu-200 bg-putih p-6 text-sm text-kelabu-600">
+          Akan datang
+        </p>
+      </div>
     </main>
   );
 }
