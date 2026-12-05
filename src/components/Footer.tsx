@@ -24,7 +24,11 @@ export default function Footer() {
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" aria-label="Kerusi ILMU — Laman utama">
-            <Logo ilmuClassName="text-jalur-kuning" size={36} />
+            <Logo
+  kerusiClassName="text-putih"
+  ilmuClassName="text-jalur-kuning"
+  size={36}
+/>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-putih/80">
             Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak.
