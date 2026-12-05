@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useRef, useState } from "react";
 import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
 
@@ -22,10 +21,44 @@ const daerahSorted = [...daerah].sort((a, b) =>
 
 const TIADA_DALAM_SENARAI = "tiada-dalam-senarai";
 
+const negeriList = [
+  "Johor",
+  "Kedah",
+  "Kelantan",
+  "Melaka",
+  "Negeri Sembilan",
+  "Pahang",
+  "Perak",
+  "Perlis",
+  "Pulau Pinang",
+  "Sabah",
+  "Sarawak",
+  "Selangor",
+  "Terengganu",
+  "WP Kuala Lumpur",
+  "WP Labuan",
+  "WP Putrajaya",
+];
+
 const adunRows = [
-  { dun: "N25 Kajang", nama: "David Cheong Kian Young", parti: "PH-PKR" },
-  { dun: "N26 Sungai Ramal", nama: "Mohd Shafie Ngah", parti: "PN-PAS" },
-  { dun: "N27 Balakong", nama: "Wayne Ong Chun Wei", parti: "PH-DAP" },
+  {
+    dun: "N25 Kajang",
+    nama: "David Cheong Kian Young",
+    parti: "PH-PKR",
+    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+  },
+  {
+    dun: "N26 Sungai Ramal",
+    nama: "Mohd Shafie Ngah",
+    parti: "PN-PAS",
+    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+  },
+  {
+    dun: "N27 Balakong",
+    nama: "Wayne Ong Chun Wei",
+    parti: "PH-DAP",
+    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+  },
 ];
 
 const tugasAP = [
@@ -89,9 +122,36 @@ function adunNama(dun: string): string {
 }
 
 export default function KerusiSayaContent() {
+  const [negeri, setNegeri] = useState<string>("");
   const [pilihan, setPilihan] = useState<string>("");
+  const [kilat, setKilat] = useState<boolean>(false);
+  const kadHasilRef = useRef<HTMLDivElement>(null);
+  const kilatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const dipilih = daerah.find((d) => d.kod === pilihan);
   const adaHasil = Boolean(dipilih);
+  const pilihSelangor = negeri === "Selangor";
+
+  function onChangeNegeri(nilai: string) {
+    setNegeri(nilai);
+    setPilihan("");
+  }
+
+  function onChangeKawasan(nilai: string) {
+    setPilihan(nilai);
+    if (nilai !== TIADA_DALAM_SENARAI && nilai !== "") {
+      if (kilatTimer.current) clearTimeout(kilatTimer.current);
+      setKilat(true);
+      kilatTimer.current = setTimeout(() => setKilat(false), 600);
+      requestAnimationFrame(() => {
+        kadHasilRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }
+
+  const kilatKelas = kilat
+    ? " ring-2 ring-jalur-kuning transition-shadow duration-300"
+    : " transition-shadow duration-300";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
@@ -104,42 +164,90 @@ export default function KerusiSayaContent() {
           Cari <span className="text-jalur-merah">kerusi anda</span>
         </h2>
         <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-          Pilih kawasan rumah anda mengikut alamat dalam MyKad. Tiada data
-          disimpan.
+          Pilih negeri anda, kemudian kawasan rumah anda mengikut alamat dalam
+          MyKad. Tiada data disimpan.
         </p>
+
         <div className="mt-6">
           <label
-            htmlFor="pilih-kawasan"
+            htmlFor="pilih-negeri"
             className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
           >
-            Pilih kawasan rumah anda
+            Pilih negeri
           </label>
           <select
-            id="pilih-kawasan"
-            value={pilihan}
-            onChange={(e) => setPilihan(e.target.value)}
+            id="pilih-negeri"
+            value={negeri}
+            onChange={(e) => onChangeNegeri(e.target.value)}
             className="mt-2 w-full appearance-none border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
           >
             <option value="" disabled>
-              Pilih kawasan…
+              Pilih negeri…
             </option>
-            {daerahSorted.map((d) => (
-              <option key={d.kod} value={d.kod}>
-                {d.nama}
+            {negeriList.map((n) => (
+              <option key={n} value={n}>
+                {n}
               </option>
             ))}
-            <option value={TIADA_DALAM_SENARAI}>
-              Kawasan saya tiada dalam senarai
-            </option>
           </select>
-          <p className="mt-2 text-sm text-kelabu-600">
-            Sumber: senarai daerah mengundi P102 Bangi, Warta Persekutuan 18
-            Julai 2023 (53 daripada 62 daerah mengundi). Senarai tidak lengkap.
-          </p>
         </div>
 
-        {adaHasil && dipilih && (
+        {!pilihSelangor && negeri !== "" && (
           <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
+            <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
+              Kerusi ILMU sedang dalam fasa perintis di P102 Bangi, Selangor.
+              Untuk {negeri}, semak kerusi anda di MySPR Semak.
+            </p>
+            <a
+              href="https://mysprsemak.spr.gov.my"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
+            >
+              Semak di MySPR Semak
+            </a>
+          </div>
+        )}
+
+        {pilihSelangor && (
+          <div className="mt-6">
+            <label
+              htmlFor="pilih-kawasan"
+              className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
+            >
+              Pilih kawasan rumah anda
+            </label>
+            <select
+              id="pilih-kawasan"
+              value={pilihan}
+              onChange={(e) => onChangeKawasan(e.target.value)}
+              className="mt-2 w-full appearance-none border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
+            >
+              <option value="" disabled>
+                Pilih kawasan…
+              </option>
+              {daerahSorted.map((d) => (
+                <option key={d.kod} value={d.kod}>
+                  {d.nama}
+                </option>
+              ))}
+              <option value={TIADA_DALAM_SENARAI}>
+                Kawasan saya tiada dalam senarai
+              </option>
+            </select>
+            <p className="mt-2 text-sm text-kelabu-600">
+              Sumber: senarai daerah mengundi P102 Bangi, Warta Persekutuan 18
+              Julai 2023 (53 daripada 62 daerah mengundi). Senarai tidak
+              lengkap.
+            </p>
+          </div>
+        )}
+
+        {adaHasil && dipilih && (
+          <div
+            ref={kadHasilRef}
+            className={`mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8${kilatKelas}`}
+          >
             <div className="space-y-3">
               <div className="border border-kelabu-200 bg-kelabu-50 p-4">
                 <p className="text-sm uppercase tracking-wide text-kelabu-600">
@@ -280,59 +388,138 @@ export default function KerusiSayaContent() {
           id="wakil-anda"
           className="text-2xl font-bold text-jalur-biru sm:text-3xl"
         >
-          Siapa wakil anda <span className="text-jalur-merah">sekarang?</span>
+          Siapa wakil anda{" "}
+          <span className="text-jalur-merah">
+            {adaHasil ? "?" : "sekarang?"}
+          </span>
         </h2>
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-              Ahli Parlimen P102 Bangi
-            </h3>
-            <p className="mt-3 text-lg font-semibold text-jalur-biru">
-              Syahredzan Johan
-            </p>
-            <p className="mt-1 text-base text-kelabu-600">
-              Pakatan Harapan (DAP)
-            </p>
-            <p className="mt-1 text-base text-kelabu-600">
-              Dipilih: PRU15, 19 November 2022
-            </p>
-          </div>
-          <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-              Ahli Dewan Undangan Negeri (ADUN)
-            </h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[320px] text-left">
-                <thead>
-                  <tr className="border-b border-kelabu-200">
-                    <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                      DUN
-                    </th>
-                    <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                      Nama
-                    </th>
-                    <th className="py-2 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                      Parti
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {adunRows.map((row) => {
-                    const sepadan = dipilih?.dun === row.dun;
-                    return (
-                      <tr
-                        key={row.dun}
-                        className={`border-b border-kelabu-200${
-                          sepadan ? " bg-[#FFF6CC]" : ""
-                        }`}
-                      >
+        {adaHasil ? (
+          <>
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div
+                className={`border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
+              >
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
+                  AHLI PARLIMEN ANDA · P102 BANGI
+                </h3>
+                <p className="mt-3 text-lg font-semibold text-jalur-biru">
+                  Syahredzan Johan
+                </p>
+                <p className="mt-1 text-base text-kelabu-600">
+                  Pakatan Harapan (DAP)
+                </p>
+                <p className="mt-1 text-base text-kelabu-600">
+                  Dipilih: PRU15, 19 November 2022
+                </p>
+              </div>
+              <div
+                className={`border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
+              >
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
+                  ADUN ANDA · {dipilih?.dun.toUpperCase()}
+                </h3>
+                <p className="mt-3 text-lg font-semibold text-jalur-biru">
+                  {adunNama(dipilih?.dun ?? "")}
+                </p>
+                <p className="mt-1 text-base text-kelabu-600">
+                  {adunRows.find((r) => r.dun === dipilih?.dun)?.parti ?? "-"}
+                </p>
+                <p className="mt-1 text-base text-kelabu-600">
+                  Dipilih: PRN Selangor, 12 Ogos 2023
+                </p>
+              </div>
+            </div>
+            <details className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
+              <summary className="cursor-pointer text-lg font-semibold text-jalur-biru">
+                Lihat semua ADUN di P102 Bangi
+              </summary>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[320px] text-left">
+                  <thead>
+                    <tr className="border-b border-kelabu-200">
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        DUN
+                      </th>
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        Nama
+                      </th>
+                      <th className="py-2 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        Parti
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adunRows.map((row) => {
+                      const sepadan = dipilih?.dun === row.dun;
+                      return (
+                        <tr
+                          key={row.dun}
+                          className={`border-b border-kelabu-200${
+                            sepadan ? " bg-[#FFF6CC]" : ""
+                          }`}
+                        >
+                          <td className="py-3 pr-4 text-base font-semibold text-jalur-biru">
+                            {row.dun}
+                            {sepadan && (
+                              <span className="mt-1 inline-block bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
+                                Kawasan anda
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3 pr-4 text-base text-jalur-biru">
+                            {row.nama}
+                          </td>
+                          <td className="py-3 text-base text-kelabu-600">
+                            {row.parti}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
+                Siapa wakil di P102 Bangi?
+              </h3>
+              <p className="mt-3 text-lg font-semibold text-jalur-biru">
+                Syahredzan Johan
+              </p>
+              <p className="mt-1 text-base text-kelabu-600">
+                Pakatan Harapan (DAP)
+              </p>
+              <p className="mt-1 text-base text-kelabu-600">
+                Dipilih: PRU15, 19 November 2022
+              </p>
+            </div>
+            <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
+                Ahli Dewan Undangan Negeri (ADUN)
+              </h3>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[320px] text-left">
+                  <thead>
+                    <tr className="border-b border-kelabu-200">
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        DUN
+                      </th>
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        Nama
+                      </th>
+                      <th className="py-2 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                        Parti
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adunRows.map((row) => (
+                      <tr key={row.dun} className="border-b border-kelabu-200">
                         <td className="py-3 pr-4 text-base font-semibold text-jalur-biru">
                           {row.dun}
-                          {sepadan && (
-                            <span className="mt-1 inline-block bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
-                              Kawasan anda
-                            </span>
-                          )}
                         </td>
                         <td className="py-3 pr-4 text-base text-jalur-biru">
                           {row.nama}
@@ -341,13 +528,13 @@ export default function KerusiSayaContent() {
                           {row.parti}
                         </td>
                       </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>
+        )}
         <p className="mt-4 text-sm text-kelabu-600">
           Sumber: Parlimen Malaysia, Dewan Negeri Selangor.
         </p>
