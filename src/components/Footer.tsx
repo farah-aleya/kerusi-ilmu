@@ -30,7 +30,7 @@ export default function Footer() {
   size={36}
 />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-putih/80">
+          <p className="mt-4 max-w-xs text-base leading-relaxed text-putih/80">
             Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak.
             Kami tidak menyokong mana-mana parti atau calon.
           </p>
@@ -43,7 +43,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2">
             {belajarLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-sm text-putih/80 transition-colors hover:text-jalur-kuning">
+                <Link href={link.href} className="text-base text-putih/80 transition-colors hover:text-jalur-kuning">
                   {link.label}
                 </Link>
               </li>
@@ -58,7 +58,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2">
             {semakLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-sm text-putih/80 transition-colors hover:text-jalur-kuning">
+                <Link href={link.href} className="text-base text-putih/80 transition-colors hover:text-jalur-kuning">
                   {link.label}
                 </Link>
               </li>
@@ -77,7 +77,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-putih/80 transition-colors hover:text-jalur-kuning"
+                  className="text-base text-putih/80 transition-colors hover:text-jalur-kuning"
                 >
                   {link.label}
                 </a>
@@ -88,7 +88,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-putih/20">
-        <p className="mx-auto w-full max-w-7xl px-4 py-4 text-xs text-putih/70 sm:px-6">
+        <p className="mx-auto w-full max-w-7xl px-4 py-4 text-base text-putih/70 sm:px-6">
           © 2026 Pasukan FOREFRONT · Dibina untuk ILMUcode: Jom Bina
         </p>
       </div>

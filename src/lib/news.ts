@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import Parser from "rss-parser";
 
 const NEWS_URL =
-  "https://news.google.com/rss/search?q=PRU16+OR+%22SPR%22+OR+%22pilihan+raya%22+OR+Undi18&hl=ms&gl=MY&ceid=MY:ms";
+  "https://news.google.com/rss/search?q=SPR+OR+%22pengundi+muda%22+OR+Undi18+OR+%22daftar+pemilih%22+OR+%22pendaftaran+pemilih%22+OR+PRU16&hl=ms&gl=MY&ceid=MY:ms";
 
 const MAX_ITEMS = 9;
 const MAX_PER_SOURCE = 2;

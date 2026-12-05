@@ -31,7 +31,7 @@ export default function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Navigasi utama" className="hidden md:block">
+        <nav aria-label="Navigasi utama" className="hidden lg:block">
           <ul className="flex items-center gap-7">
             {navItems.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -39,7 +39,7 @@ export default function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`border-b-2 pb-1 text-sm font-semibold uppercase tracking-wide transition-colors ${
+                    className={`border-b-2 pb-1 text-base font-semibold uppercase tracking-wide transition-colors ${
                       active
                         ? "border-jalur-merah text-jalur-biru"
                         : "border-transparent text-kelabu-600 hover:text-jalur-biru"
@@ -57,7 +57,7 @@ export default function Header() {
           type="button"
           aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center text-jalur-biru md:hidden"
+          className="flex h-10 w-10 items-center justify-center text-jalur-biru lg:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -65,7 +65,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav aria-label="Navigasi mudah alih" className="border-t border-kelabu-200 bg-putih md:hidden">
+        <nav aria-label="Navigasi mudah alih" className="border-t border-kelabu-200 bg-putih lg:hidden">
           <ul className="mx-auto max-w-7xl px-4 py-2">
             {navItems.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -74,7 +74,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`block border-l-4 px-4 py-3 text-sm font-semibold uppercase tracking-wide ${
+                    className={`block border-l-4 px-4 py-3 text-base font-semibold uppercase tracking-wide ${
                       active
                         ? "border-jalur-merah text-jalur-biru"
                         : "border-transparent text-kelabu-600"

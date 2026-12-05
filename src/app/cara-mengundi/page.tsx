@@ -79,17 +79,17 @@ export default function CaraMengundi() {
                   {i + 1}
                 </span>
                 <div className="border border-kelabu-200 bg-putih p-5 sm:p-6">
-                  <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
+                  <h3 className="text-xl font-bold text-jalur-biru sm:text-xl">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+                  <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                     {step.description}
                   </p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+          <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
             Semak status anda di{" "}
             <a
               href="https://mysprsemak.spr.gov.my"
@@ -118,7 +118,7 @@ export default function CaraMengundi() {
               <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
                 Undi terbanyak menang
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
+              <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                 Malaysia menggunakan sistem first-past-the-post. Calon dengan
                 undi paling banyak di sesuatu kawasan menang kerusi itu,
                 walaupun kurang daripada separuh jumlah undi.
@@ -131,7 +131,7 @@ export default function CaraMengundi() {
                 <div className="mt-4 space-y-4">
                   {calonContoh.map((calon) => (
                     <div key={calon.nama}>
-                      <div className="flex items-baseline justify-between text-sm">
+                      <div className="flex items-baseline justify-between text-base">
                         <span className="font-semibold text-jalur-biru">
                           {calon.nama}
                         </span>
@@ -150,7 +150,7 @@ export default function CaraMengundi() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 text-sm font-semibold text-jalur-biru">
+                <p className="mt-5 text-base font-semibold text-jalur-biru">
                   Calon A menang dengan 42% undi.
                 </p>
               </div>
@@ -161,7 +161,7 @@ export default function CaraMengundi() {
               <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
                 Membentuk kerajaan
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
+              <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                 Dewan Rakyat ada 222 kerusi. Parti atau gabungan yang mendapat
                 sokongan sekurang-kurangnya 112 Ahli Parlimen boleh membentuk
                 kerajaan.
@@ -181,7 +181,7 @@ export default function CaraMengundi() {
                   </span>
                   <span className="absolute right-0">222</span>
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-kelabu-600">
+                <p className="mt-4 text-sm leading-relaxed text-kelabu-600">
                   Bar biru menunjukkan kesemua 222 kerusi Dewan Rakyat. Garis
                   kuning menandakan majoriti mudah: 112 kerusi.
                 </p>
@@ -210,7 +210,7 @@ export default function CaraMengundi() {
           </div>
         </section>
 
-        <p className="mt-12 border-t border-kelabu-200 pt-6 text-xs text-kelabu-600">
+        <p className="mt-12 border-t border-kelabu-200 pt-6 text-sm text-kelabu-600">
           Maklumat disemak pada 5 Disember 2026. Sentiasa rujuk sumber rasmi
           SPR.
         </p>

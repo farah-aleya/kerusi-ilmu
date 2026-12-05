@@ -101,26 +101,26 @@ export default function KerusiSaya() {
             </h2>
             <dl className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Negeri · Daerah
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   Selangor · Hulu Langat
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Kerusi DUN di bawah P102
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   N25 Kajang, N26 Sungai Ramal, N27 Balakong
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Penduduk
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   Kira-kira 688 ribu (DOSM, Banci 2020).{" "}
                   <a
                     href="https://open.dosm.gov.my/dashboard/kawasanku/Selangor/parlimen/P.102%20Bangi"
@@ -134,7 +134,7 @@ export default function KerusiSaya() {
               </div>
             </dl>
             <div className="mt-6 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
-              <p className="text-sm leading-relaxed text-kelabu-600">
+              <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
                 Kawasan mengundi anda ditentukan oleh alamat dalam rekod JPN
                 (MyKad), bukan alamat sekolah atau asrama. Semak kerusi sebenar
                 anda di MySPR Semak.
@@ -167,10 +167,10 @@ export default function KerusiSaya() {
               <p className="mt-3 text-lg font-semibold text-jalur-biru">
                 Syahredzan Johan
               </p>
-              <p className="mt-1 text-sm text-kelabu-600">
+              <p className="mt-1 text-base text-kelabu-600">
                 Pakatan Harapan (DAP)
               </p>
-              <p className="mt-1 text-sm text-kelabu-600">
+              <p className="mt-1 text-base text-kelabu-600">
                 Dipilih: PRU15, 19 November 2022
               </p>
             </div>
@@ -182,13 +182,13 @@ export default function KerusiSaya() {
                 <table className="w-full min-w-[320px] text-left">
                   <thead>
                     <tr className="border-b border-kelabu-200">
-                      <th className="py-2 pr-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                         DUN
                       </th>
-                      <th className="py-2 pr-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                      <th className="py-2 pr-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                         Nama
                       </th>
-                      <th className="py-2 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                      <th className="py-2 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                         Parti
                       </th>
                     </tr>
@@ -196,13 +196,13 @@ export default function KerusiSaya() {
                   <tbody>
                     {adunRows.map((row) => (
                       <tr key={row.dun} className="border-b border-kelabu-200">
-                        <td className="py-3 pr-4 text-sm font-semibold text-jalur-biru">
+                        <td className="py-3 pr-4 text-base font-semibold text-jalur-biru">
                           {row.dun}
                         </td>
-                        <td className="py-3 pr-4 text-sm text-jalur-biru">
+                        <td className="py-3 pr-4 text-base text-jalur-biru">
                           {row.nama}
                         </td>
-                        <td className="py-3 text-sm text-kelabu-600">
+                        <td className="py-3 text-base text-kelabu-600">
                           {row.parti}
                         </td>
                       </tr>
@@ -212,7 +212,7 @@ export default function KerusiSaya() {
               </div>
             </div>
           </div>
-          <p className="mt-4 text-xs text-kelabu-600">
+          <p className="mt-4 text-sm text-kelabu-600">
             Sumber: Parlimen Malaysia, Dewan Negeri Selangor.
           </p>
         </section>
@@ -232,10 +232,10 @@ export default function KerusiSaya() {
                 className="border border-kelabu-200 bg-putih p-6"
               >
                 <tugas.icon className="h-8 w-8 text-jalur-biru" aria-hidden />
-                <h3 className="mt-4 text-base font-bold text-jalur-biru">
+                <h3 className="mt-4 text-lg font-bold text-jalur-biru">
                   {tugas.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+                <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                   {tugas.description}
                 </p>
               </div>
@@ -246,13 +246,13 @@ export default function KerusiSaya() {
             <table className="w-full min-w-[540px] text-left">
               <thead>
                 <tr className="border-b border-kelabu-200">
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     Perkara
                   </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     Ahli Parlimen
                   </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     ADUN
                   </th>
                 </tr>
@@ -260,13 +260,13 @@ export default function KerusiSaya() {
               <tbody>
                 {perbandinganRows.map((row) => (
                   <tr key={row.perkara} className="border-b border-kelabu-200">
-                    <td className="px-5 py-4 text-sm font-semibold text-jalur-biru">
+                    <td className="px-5 py-4 text-base font-semibold text-jalur-biru">
                       {row.perkara}
                     </td>
-                    <td className="px-5 py-4 text-sm text-kelabu-600">
+                    <td className="px-5 py-4 text-base text-kelabu-600">
                       {row.ap}
                     </td>
-                    <td className="px-5 py-4 text-sm text-kelabu-600">
+                    <td className="px-5 py-4 text-base text-kelabu-600">
                       {row.adun}
                     </td>
                   </tr>
@@ -286,7 +286,7 @@ export default function KerusiSaya() {
             <span className="text-jalur-merah">PRU16?</span>
           </h2>
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
-            <p className="text-sm leading-relaxed text-kelabu-600 sm:text-base">
+            <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
               Di P102 Bangi, kertas undi PRU16 adalah untuk memilih Ahli
               Parlimen. Pilihan raya DUN Selangor diadakan berasingan (kali
               terakhir Ogos 2023), kecuali jika DUN dibubarkan serentak.
@@ -312,7 +312,7 @@ export default function KerusiSaya() {
             </div>
           </div>
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-jalur-biru">
+            <h3 className="text-xl font-bold text-jalur-biru">
               Soalan untuk menilai mana-mana calon
             </h3>
             <ul className="mt-4 space-y-3">
@@ -322,7 +322,7 @@ export default function KerusiSaya() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-jalur-biru"
                     aria-hidden
                   />
-                  <span className="text-sm leading-relaxed text-kelabu-600">
+                  <span className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
                     {soalan}
                   </span>
                 </li>
@@ -331,7 +331,7 @@ export default function KerusiSaya() {
           </div>
         </section>
 
-        <p className="mt-12 border-t border-kelabu-200 pt-6 text-xs text-kelabu-600">
+        <p className="mt-12 border-t border-kelabu-200 pt-6 text-sm text-kelabu-600">
           Maklumat disemak pada 5 Disember 2026. Sentiasa rujuk sumber rasmi
           SPR.
         </p>

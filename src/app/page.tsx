@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, CheckSquare, Search, ListChecks } from "lucide-react";
+import Image from "next/image";
+import { MapPin, CheckSquare, Search, ListChecks, GraduationCap, UserCheck, Vote } from "lucide-react";
 import { getNewsItems } from "@/lib/news";
 
 const steps = [
@@ -37,6 +38,27 @@ const steps = [
   },
 ];
 
+const umurCards = [
+  {
+    icon: GraduationCap,
+    border: "border-l-jalur-biru",
+    title: "16–17 tahun · Bersedia awal",
+    text: "Kenali kerusi anda dan cara pilihan raya berfungsi sebelum anda layak mengundi.",
+  },
+  {
+    icon: UserCheck,
+    border: "border-l-jalur-kuning",
+    title: "18 tahun · Pengundi baharu",
+    text: "Anda didaftar secara automatik. Semak status anda di MySPR Semak.",
+  },
+  {
+    icon: Vote,
+    border: "border-l-jalur-merah",
+    title: "19 tahun · Undi pertama",
+    text: "Bandingkan calon dan semak dakwaan tular sebelum membuat keputusan.",
+  },
+];
+
 const angkaRows = [
   { perkara: "Penduduk", nilai: "688 ribu", sumber: "DOSM, Banci 2020" },
   {
@@ -57,12 +79,13 @@ export default async function Home() {
       <section className="bg-kelabu-50">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-jalur-merah sm:text-sm">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-jalur-merah">
               PRU16 · Kerusi Perintis P102 Bangi
             </p>
             <h1 className="mt-5 text-[2.9rem] font-bold leading-[1.1] text-jalur-biru sm:text-5xl xl:text-[5.25rem]">
               <span className="block">Undi Pertama,</span>
               <span className="mt-2 block">
+                {" "}
                 Dengan{" "}
                 <span className="box-decoration-clone bg-jalur-kuning px-2 py-0.5">
                   Yakin.
@@ -95,59 +118,101 @@ export default async function Home() {
             </h2>
             <dl className="mt-5 space-y-4">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Kerusi Parlimen
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   P102 Bangi, Selangor
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Kerusi DUN di bawahnya
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   N25 Kajang, N26 Sungai Ramal, N27 Balakong
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Status PRU16
                 </dt>
                 <dd className="mt-1">
-                  <span className="inline-block bg-jalur-merah px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
+                  <span className="inline-block bg-jalur-merah px-2 py-0.5 text-sm font-semibold uppercase tracking-wide text-putih">
                     Belum diumumkan
                   </span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Parlimen bubar automatik
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   selewat-lewatnya 19 Disember 2027
-                  <span className="mt-1 block text-xs font-normal text-kelabu-600">
+                  <span className="mt-1 block text-sm font-normal text-kelabu-600">
                     5 tahun dari sidang pertama 19 Dis 2022, Perlembagaan
                     Persekutuan Perkara 55
                   </span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-kelabu-600">
+                <dt className="text-sm uppercase tracking-wide text-kelabu-600">
                   Umur layak mengundi
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-jalur-biru">
+                <dd className="mt-1 text-base font-semibold text-jalur-biru">
                   18 tahun · Pendaftaran automatik
                 </dd>
               </div>
             </dl>
             <Link
               href="/kerusi-saya"
-              className="mt-6 inline-block text-sm font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+              className="mt-6 inline-block text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
             >
               Lihat profil kerusi →
             </Link>
           </aside>
+        </div>
+      </section>
+
+      {/* Untuk siapa Kerusi ILMU? */}
+      <section aria-labelledby="untuk-siapa">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-20">
+          <div className="flex justify-center lg:justify-start">
+            <Image
+              src="/pelajar.svg"
+              alt="Ilustrasi dua pelajar sekolah menengah menggunakan telefon untuk belajar tentang mengundi"
+              width={360}
+              height={300}
+              priority
+              className="h-auto w-[260px] lg:w-[360px]"
+            />
+          </div>
+          <div>
+            <h2
+              id="untuk-siapa"
+              className="text-2xl font-bold text-jalur-biru sm:text-3xl lg:text-4xl"
+            >
+              Untuk siapa <span className="text-jalur-merah">Kerusi ILMU?</span>
+            </h2>
+            <div className="mt-8 space-y-4">
+              {umurCards.map((card) => (
+                <div
+                  key={card.title}
+                  className={`border border-kelabu-200 border-l-4 bg-putih p-5 sm:p-6 ${card.border}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <card.icon className="h-6 w-6 shrink-0 text-jalur-biru" aria-hidden />
+                    <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
+                      {card.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
+                    {card.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -173,10 +238,10 @@ export default async function Home() {
                   </span>
                   <step.icon className="h-7 w-7 text-jalur-biru" aria-hidden />
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-jalur-biru">
+                <h3 className="mt-4 text-xl font-bold text-jalur-biru">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+                <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                   {step.description}
                 </p>
               </Link>
@@ -194,20 +259,20 @@ export default async function Home() {
           >
             Berita Pilihan Raya <span className="text-jalur-merah">Terkini</span>
           </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-kelabu-600">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-kelabu-600 sm:text-lg">
             Tajuk berita dikumpul secara automatik daripada pelbagai media.
             Kerusi ILMU tidak menyunting atau menyokong mana-mana kandungan.
             Sentiasa baca sumber asal.
           </p>
           <Link
             href="/semak-dakwaan"
-            className="mt-3 inline-block text-sm font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+            className="mt-3 inline-block text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
           >
             Ragu-ragu dengan sesuatu dakwaan? Semak di sini →
           </Link>
 
           {news.length === 0 ? (
-            <p className="mt-10 border border-kelabu-200 bg-putih p-6 text-sm text-kelabu-600">
+            <p className="mt-10 border border-kelabu-200 bg-putih p-6 text-base text-kelabu-600">
               Berita tidak dapat dimuatkan buat masa ini.
             </p>
           ) : (
@@ -220,13 +285,13 @@ export default async function Home() {
                   rel="noopener noreferrer"
                   className="flex flex-col border border-kelabu-200 bg-putih p-6 transition-all duration-200 hover:-translate-y-1 hover:border-jalur-biru"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
+                  <span className="text-sm font-semibold uppercase tracking-widest text-jalur-merah">
                     {item.source}
                   </span>
-                  <h3 className="mt-3 line-clamp-3 text-base font-semibold leading-snug text-jalur-biru">
+                  <h3 className="mt-3 line-clamp-3 text-lg font-semibold leading-snug text-jalur-biru">
                     {item.title}
                   </h3>
-                  <span className="mt-auto pt-4 text-xs text-kelabu-600">
+                  <span className="mt-auto pt-4 text-sm text-kelabu-600">
                     {item.relativeDate}
                   </span>
                 </a>
@@ -249,13 +314,13 @@ export default async function Home() {
             <table className="w-full min-w-[540px] text-left">
               <thead>
                 <tr className="border-b border-kelabu-200">
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     Perkara
                   </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     Nilai
                   </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                     Sumber
                   </th>
                 </tr>
@@ -266,9 +331,9 @@ export default async function Home() {
                     key={row.perkara}
                     className={i === 0 ? "bg-jalur-kuning text-jalur-biru" : "text-jalur-biru"}
                   >
-                    <td className="px-5 py-4 text-sm font-semibold">{row.perkara}</td>
-                    <td className="px-5 py-4 text-sm">{row.nilai}</td>
-                    <td className="px-5 py-4 text-sm text-kelabu-600">{row.sumber}</td>
+                    <td className="px-5 py-4 text-base font-semibold">{row.perkara}</td>
+                    <td className="px-5 py-4 text-base">{row.nilai}</td>
+                    <td className="px-5 py-4 text-base text-kelabu-600">{row.sumber}</td>
                   </tr>
                 ))}
               </tbody>

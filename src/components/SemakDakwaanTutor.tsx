@@ -141,7 +141,7 @@ export default function SemakDakwaanTutor() {
         <h2 id="tajuk-alat" className="text-2xl font-bold text-jalur-biru">
           Pembantu Semak Dakwaan
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
+        <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
           Terima mesej tular? Tampal di sini. Pembantu AI akan tunjuk{" "}
           <strong className="text-jalur-biru">CARA</strong> menyemaknya, bukan
           memberi jawapan benar atau palsu.
@@ -162,17 +162,17 @@ export default function SemakDakwaanTutor() {
             onChange={(e) => setDakwaan(e.target.value)}
             placeholder="Contoh: Tular: Calon X sudah membina 10 sekolah baharu di Bangi tahun lepas…"
             aria-describedby="dakwaan-bilang"
-            className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-sm text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none"
+            className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none sm:text-lg"
           />
           <p
             id="dakwaan-bilang"
-            className="mt-2 text-right text-xs text-kelabu-600"
+            className="mt-2 text-right text-sm text-kelabu-600"
             aria-live="polite"
           >
             {dakwaan.length}/{HAD_AKSARA}
           </p>
 
-          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-kelabu-600">
+          <p className="mt-4 text-sm font-bold uppercase tracking-widest text-kelabu-600">
             Contoh rekaan — cuba satu:
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ export default function SemakDakwaanTutor() {
                 key={c.pendek}
                 type="button"
                 onClick={() => setDakwaan(c.label)}
-                className="border border-kelabu-200 bg-putih px-3 py-2 text-xs font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
+                className="border border-kelabu-200 bg-putih px-3 py-2 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
               >
                 {c.pendek}
               </button>
@@ -197,7 +197,7 @@ export default function SemakDakwaanTutor() {
             >
               {loading ? "Menganalisis…" : "Semak Cara Semak"}
             </button>
-            <span className="text-xs font-semibold text-kelabu-600">
+            <span className="text-sm font-semibold text-kelabu-600">
               Dikuasakan oleh ILMU
             </span>
           </div>
@@ -215,27 +215,27 @@ export default function SemakDakwaanTutor() {
             className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih"
           >
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+              <p className="text-sm font-bold uppercase tracking-widest text-jalur-merah">
                 Dakwaan
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-jalur-biru">
+              <p className="mt-2 text-base leading-relaxed text-jalur-biru sm:text-lg">
                 {keputusan.ringkasan}
               </p>
 
               <div className="mt-5">
                 <span
-                  className={`inline-block px-3 py-1.5 text-xs font-bold uppercase tracking-widest ${jenisPaparan?.kelas}`}
+                  className={`inline-block px-3 py-1.5 text-sm font-bold uppercase tracking-widest ${jenisPaparan?.kelas}`}
                 >
                   {jenisPaparan?.label}
                 </span>
-                <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+                <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                   {keputusan.sebab_jenis}
                 </p>
               </div>
 
               {keputusan.jenis === "soalan_undi" && (
                 <div className="mt-7 border-l-4 border-l-jalur-biru bg-kelabu-50 p-5">
-                  <p className="text-sm leading-relaxed text-jalur-biru">
+                  <p className="text-base leading-relaxed text-jalur-biru sm:text-lg">
                     Keputusan undi ialah hak anda. Gunakan senarai semak calon di
                     halaman{" "}
                     <a
@@ -249,18 +249,21 @@ export default function SemakDakwaanTutor() {
                 </div>
               )}
 
+              <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                Soalan untuk anda semak
+              </h3>
               <ol className="mt-3 space-y-3">
                 {keputusan.soalan_semak.map((s, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="w-6 shrink-0 text-left text-lg font-bold text-jalur-merah">
                       {i + 1}
                     </span>
-                    <p className="text-sm leading-relaxed text-kelabu-600">{s}</p>
+                    <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">{s}</p>
                   </li>
                 ))}
               </ol>
 
-              <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+              <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                 Di mana nak semak
               </h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -272,14 +275,14 @@ export default function SemakDakwaanTutor() {
                       rel="noopener noreferrer"
                       className="flex h-full flex-col border border-kelabu-200 bg-putih p-4 transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                     >
-                      <span className="flex items-center justify-between gap-2 text-sm font-bold text-jalur-biru">
+                      <span className="flex items-center justify-between gap-2 text-base font-bold text-jalur-biru">
                         {t.nama}
                         <ExternalLink
                           className="h-4 w-4 shrink-0 text-jalur-biru"
                           aria-hidden
                         />
                       </span>
-                      <span className="mt-2 text-xs leading-relaxed text-kelabu-600">
+                      <span className="mt-2 text-sm leading-relaxed text-kelabu-600">
                         {t.kenapa}
                       </span>
                     </a>
@@ -287,7 +290,7 @@ export default function SemakDakwaanTutor() {
                 ))}
               </ul>
 
-              <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-jalur-merah">
+              <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
                 Tanda amaran
               </h3>
               <ul className="mt-3 space-y-3">
@@ -297,21 +300,21 @@ export default function SemakDakwaanTutor() {
                       className="h-5 w-5 shrink-0 text-jalur-merah"
                       aria-hidden
                     />
-                    <p className="text-sm leading-relaxed text-kelabu-600">{t}</p>
+                    <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">{t}</p>
                   </li>
                 ))}
               </ul>
 
               <div className="mt-7 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-widest text-jalur-biru">
+                <p className="text-sm font-bold uppercase tracking-widest text-jalur-biru">
                   Langkah seterusnya
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-jalur-biru">
+                <p className="mt-2 text-base leading-relaxed text-jalur-biru sm:text-lg">
                   {keputusan.langkah_seterusnya}
                 </p>
               </div>
 
-              <p className="mt-6 border-t border-kelabu-200 pt-4 text-xs leading-relaxed text-kelabu-600">
+              <p className="mt-6 border-t border-kelabu-200 pt-4 text-sm leading-relaxed text-kelabu-600">
                 Panduan dijana oleh ILMU, AI Malaysia oleh YTL AI Labs. AI boleh
                 tersilap. Kerusi ILMU tidak memberi keputusan benar atau palsu
                 dan tidak menyokong mana-mana pihak. Sentiasa rujuk sumber asal.
@@ -329,7 +332,7 @@ export default function SemakDakwaanTutor() {
         <h2 id="tajuk-lima-langkah" className="text-2xl font-bold text-jalur-biru">
           5 Langkah Semak Sebelum Percaya
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-kelabu-600">
+        <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
           Boleh dipraktikkan setiap kali — dengan atau tanpa pembantu AI.
         </p>
         <ol className="mt-6 space-y-4">
@@ -338,7 +341,7 @@ export default function SemakDakwaanTutor() {
               <span className="w-8 shrink-0 text-left text-2xl font-bold text-jalur-merah">
                 {i + 1}
               </span>
-              <p className="text-sm leading-relaxed text-kelabu-600">
+              <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
                 <strong className="text-jalur-biru">{l.tajuk}</strong> {l.teks}
               </p>
             </li>
