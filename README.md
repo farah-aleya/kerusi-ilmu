@@ -3,7 +3,7 @@
 **Kenali kerusi anda. Semak sebelum percaya. Undi dengan yakin.**
 *Know your seat. Check before you believe. Vote with confidence.*
 
-A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, piloted in **P102 Bangi** ahead of GE16 (PRU16).
+A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, covering every Parliament seat in **Selangor, Kuala Lumpur and Putrajaya** ahead of GE16 (PRU16), with **P102 Bangi** as our street-level pilot.
 
 🔗 **Live:** https://kerusi-ilmu.vercel.app
 🎬 **Demo video:** [link]
@@ -30,7 +30,7 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 | Page | What the student gets |
 |---|---|
 | **Utama** | Seat facts at a glance + live election headlines from many Malaysian outlets (headlines and links only) |
-| **Kerusi Saya** | P102 Bangi profile, current MP and ADUNs (same neutral format for everyone), what an MP actually does, MP vs ADUN, a candidate-evaluation checklist |
+| **Kerusi Saya** | Pick your state and seat to see your MP and (in Selangor) your ADUN, in the same neutral format for everyone. Covers all 22 Selangor seats and 56 DUN, 11 KL seats and Putrajaya; P102 Bangi also has a home-area dropdown. |
 | **Cara Mengundi** | Step-by-step from automatic registration to the ballot box, plus how first-past-the-post and the 112-seat majority work |
 | **Semak Dakwaan** | AI tutor powered by **ILMU**: paste a viral claim and get the *type* of claim (fact / promise / opinion / rumour), questions to ask, official places to check and red flags. It teaches the method and never gives a true/false verdict on political claims |
 | **Kuiz Kesediaan** | Before/after readiness quiz that ends with a shareable *Kad Kesediaan Pengundi* showing improvement |
@@ -54,14 +54,17 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS · ILMU API (OpenAI-compat
 
 ## 📚 Data sources
 
-SPR (spr.gov.my, MySPR Semak) · DOSM (Banci 2020, Kawasanku) · Parlimen Malaysia · Dewan Negeri Selangor · Google News RSS (headlines and links only, no article content stored). Seat information checked on 5 December 2026.
+- SPR (spr.gov.my, MySPR Semak) · DOSM (Banci 2020, Kawasanku) · Parlimen Malaysia · Dewan Negeri Selangor · Google News RSS (headlines and links only, no article content stored). Seat information checked on 5 December 2026.
+- Selangor ADUN list: 2023 Selangor state election results (Kosmo) and the 2024 Kuala Kubu Baharu by-election (SPR); party label shown is the ticket they won on.
+- Party profiles, issue records and real fact-check examples: news and official sources linked on every item (src/data/isu-rekod.json, src/data/contoh-dakwaan.json).
+- News: Google News RSS headlines, linked to the original media.
 
 ## 🚀 Try it (2-minute judge tour)
 
 👉 **https://kerusi-ilmu.vercel.app**
 
 1. **Kuiz → Mula Kuiz Awal**: take the 9-question readiness quiz (about 1 min).
-2. **Kerusi Saya**: see who represents P102 Bangi and what an MP actually does.
+2. **Kerusi Saya**: pick Selangor, then P.102 Bangi and N.25 Kajang, to see the MP and ADUN cards.
 3. **Semak Dakwaan**: tap a *Contoh rekaan* chip, then **Semak Cara Semak** to see the ILMU-powered tutor.
 4. **Kuiz → Mula Kuiz Akhir**: retake it and get your *Kad Kesediaan Pengundi* (before vs after).
 

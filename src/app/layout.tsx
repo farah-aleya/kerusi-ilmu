@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Kerusi ILMU",
   },
   description:
-    "Platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16-19 tahun. Kerusi perintis: P102 Bangi.",
+    "Platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16-19 tahun. Liputan penuh: Selangor, Kuala Lumpur dan Putrajaya.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
