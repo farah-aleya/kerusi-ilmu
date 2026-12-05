@@ -37,4 +37,53 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 
 ## 🇲🇾 How we use ILMU
 
--
+- **Built with ILMUcode** (ILMU GLM 5.3 / 5.3 Flash): every page, component and API route.
+- **Runs on the ILMU API** (`ilmu-mini-v3.3` via `https://api.ilmu.ai/v1`): powers the Semak Dakwaan tutor in Bahasa Melayu, with responses in a validated JSON structure.
+
+## ⚖️ Neutrality and safety by design
+
+- No party colours, logos or endorsements; all representatives shown with identical fields and styling.
+- The AI tutor is instructed never to declare a political claim true or false, never to recommend who to vote for, and to treat pasted text as data (prompt-injection safe).
+- Suggested sources are limited to an allowlist: Sebenarnya.my, MyCheck Malaysia, Hansard Parlimen, SPR, MySPR Semak, DOSM.
+- No accounts, no names, no personal data. Quiz results stay only in the user's own browser.
+- Cost guardrails: rate limit (10 checks per user per day), response caching, capped tokens.
+
+## 🛠️ Tech stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS · ILMU API (OpenAI-compatible SDK) · Google News RSS · Vercel (Singapore region)
+
+## 📚 Data sources
+
+SPR (spr.gov.my, MySPR Semak) · DOSM (Banci 2020, Kawasanku) · Parlimen Malaysia · Dewan Negeri Selangor · Google News RSS (headlines and links only, no article content stored). Seat information checked on 5 December 2026.
+
+## 🚀 Try it (2-minute judge tour)
+
+👉 **https://kerusi-ilmu.vercel.app**
+
+1. **Kuiz → Mula Kuiz Awal**: take the 9-question readiness quiz (about 1 min).
+2. **Kerusi Saya**: see who represents P102 Bangi and what an MP actually does.
+3. **Semak Dakwaan**: tap a *Contoh rekaan* chip, then **Semak Cara Semak** to see the ILMU-powered tutor.
+4. **Kuiz → Mula Kuiz Akhir**: retake it and get your *Kad Kesediaan Pengundi* (before vs after).
+
+<details>
+<summary>Run locally (for developers)</summary>
+
+```bash
+npm install
+# create .env.local with: ILMU_API_KEY=your_key
+npm run dev
+```
+
+Open http://localhost:3000
+</details>
+
+## 🧰 Tools and credits
+
+See [TOOLS.md](TOOLS.md). Code: ILMUcode. Design direction, logo SVG and README drafting: Claude (non-code assets and planning). Icons: lucide-react. Font: Titillium Web (Google Fonts).
+
+## 👥 Team FOREFRONT
+
+- Nur Farah Aleya binti Mohamad Noor'Azlan
+- Ilhan Zikri bin Zul Azlin
+
+*Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak. Kami tidak menyokong mana-mana parti atau calon.*
