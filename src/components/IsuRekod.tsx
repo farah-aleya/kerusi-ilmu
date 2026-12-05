@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import data from "@/data/isu-rekod.json";
-import ProfilPihak from "@/components/ProfilPihak";
 
 type Sumber = {
   nama: string;
@@ -37,7 +36,6 @@ type Isu = {
 type IsuRekodData = {
   tajuk: string;
   pengenalan: string;
-  label_pihak: string;
   nota: string[];
   dikemaskini: string;
   pihak: Pihak[];
@@ -155,11 +153,6 @@ export default function IsuRekod() {
       <p className="mt-6 text-base leading-relaxed text-kelabu-600 sm:text-lg">
         {isuRekod.pengenalan}
       </p>
-      <p className="mt-4 text-sm uppercase tracking-wide text-kelabu-600">
-        {isuRekod.label_pihak}
-      </p>
-
-      <ProfilPihak />
 
       <div className="mt-4">
         {isuRekod.isu.map((isu) => {

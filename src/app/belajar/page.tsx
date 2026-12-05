@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
 import PageTitleBand from "@/components/PageTitleBand";
 import IsuRekod from "@/components/IsuRekod";
+import ProfilPihak from "@/components/ProfilPihak";
 
 export const metadata: Metadata = {
   title: "Belajar",
@@ -90,7 +91,7 @@ export default function Belajar() {
       <section id="kerja-mp" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 1 daripada 5
+            Bahagian 1 daripada 6
           </p>
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Apa kerja <span className="text-jalur-merah">Ahli Parlimen?</span>
@@ -120,7 +121,7 @@ export default function Belajar() {
       <section id="mp-vs-adun" className="scroll-mt-20 bg-kelabu-50 py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 2 daripada 5
+            Bahagian 2 daripada 6
           </p>
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Ahli Parlimen <span className="text-jalur-merah">vs ADUN</span>
@@ -166,7 +167,7 @@ export default function Belajar() {
       <section id="kertas-undi" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 3 daripada 5
+            Bahagian 3 daripada 6
           </p>
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Apa yang anda pilih dalam{" "}
@@ -184,11 +185,33 @@ export default function Belajar() {
 
       <JalurPembahagi />
 
-      {/* Isu & Rekod */}
-      <div className="bg-kelabu-50 py-14">
+      {/* Kenali pihak */}
+      <section
+        id="kenali-pihak"
+        aria-labelledby="kenali-pihak-tajuk"
+        className="scroll-mt-20 bg-kelabu-50 py-14"
+      >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 4 daripada 5
+            Bahagian 4 daripada 6
+          </p>
+          <h2
+            id="kenali-pihak-tajuk"
+            className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl"
+          >
+            Kenali <span className="text-jalur-merah">pihak</span>
+          </h2>
+          <ProfilPihak />
+        </div>
+      </section>
+
+      <JalurPembahagi />
+
+      {/* Isu & Rekod */}
+      <div className="bg-putih py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 5 daripada 6
           </p>
           <IsuRekod />
         </div>
@@ -197,15 +220,18 @@ export default function Belajar() {
       <JalurPembahagi />
 
       {/* Bandingkan Calon */}
-      <section id="bandingkan-calon" className="scroll-mt-20 bg-putih py-14">
+      <section
+        id="bandingkan-calon"
+        className="scroll-mt-20 bg-kelabu-50 py-14"
+      >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 5 daripada 5
+            Bahagian 6 daripada 6
           </p>
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Bandingkan <span className="text-jalur-merah">Calon</span>
           </h2>
-          <div className="mt-6 border border-kelabu-200 bg-kelabu-50 p-6 sm:p-8">
+          <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
             <div className="flex items-center gap-4">
               <Lock className="h-8 w-8 shrink-0 text-kelabu-600" aria-hidden />
               <p className="text-sm leading-relaxed text-kelabu-600 sm:text-base">

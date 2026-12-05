@@ -32,10 +32,11 @@ type Profil = {
 
 type IsuRekodData = {
   pihak: Pihak[];
+  label_pihak: string;
   profil: Profil;
 };
 
-const { pihak, profil } = data as IsuRekodData;
+const { pihak, label_pihak, profil } = data as IsuRekodData;
 
 function LinkSumber({ nama, url }: Sumber) {
   return (
@@ -119,7 +120,9 @@ function KadProfil({ item, namaPihak }: { item: ProfilPihakItem; namaPihak: stri
 export default function ProfilPihak() {
   return (
     <div className="mb-8">
-      <h3 className="text-xl font-bold text-jalur-biru">{profil.tajuk}</h3>
+      <p className="mt-6 text-sm uppercase tracking-wide text-kelabu-600">
+        {label_pihak}
+      </p>
       <p className="mt-1 text-sm text-kelabu-600">{profil.setakat}</p>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pihak.map((p) => {

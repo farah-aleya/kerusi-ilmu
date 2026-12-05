@@ -148,6 +148,219 @@
       ]
     },
     {
+      "id": "antilompat-parti",
+      "tajuk": "Undang-undang antilompat parti",
+      "kenapa_penting": "Menentukan sama ada wakil yang anda undi boleh bertukar parti selepas menang.",
+      "apa_yang_berlaku": [
+        {
+          "teks": "Pada 28 Julai 2022, Dewan Rakyat meluluskan pindaan Perlembagaan untuk melarang Ahli Parlimen bertukar parti. 209 Ahli Parlimen menyokong, tiada yang menentang, dan 11 tidak hadir.",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            },
+            {
+              "nama": "Berita Harian",
+              "url": "https://www.bharian.com.my/amp/berita/nasional/2022/07/981381/bhplus"
+            }
+          ]
+        },
+        {
+          "teks": "Ahli Parlimen yang keluar parti akan hilang kerusi, tetapi yang dipecat parti tidak hilang kerusi.",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "teks": "Senarai individu yang tidak hadir tidak disemak dalam laman ini.",
+          "sumber": []
+        }
+      ],
+      "rekod": [
+        {
+          "pihak": "BN",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "GPS",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "GRS",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "MUDA",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "PBM",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "PH",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        },
+        {
+          "pihak": "PN",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang. Pemimpin Bersatu menyatakan Ahli Parlimen Bersatu yang hadir mengundi menyokong.",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            },
+            {
+              "nama": "Utusan Malaysia",
+              "url": "https://www.utusan.com.my/nasional/2022/07/kami-pun-sokong-ruu-anti-lompat-parti-hamzah/"
+            }
+          ]
+        },
+        {
+          "pihak": "WARISAN",
+          "status": "rekod",
+          "teks": "Tiada Ahli Parlimen pihak ini mengundi menentang (keputusan: 209 sokong, 0 menentang, 11 tidak hadir).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/629981"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tawaran-belia",
+      "tajuk": "Tawaran untuk anak muda (manifesto PRU15)",
+      "kenapa_penting": "Janji yang khusus untuk golongan muda seperti anda.",
+      "apa_yang_berlaku": [
+        {
+          "teks": "Ini contoh janji manifesto PRU15 (2022) yang menyebut belia atau anak muda. Ia janji, bukan dasar yang sudah dilaksanakan. Setiap manifesto ada banyak lagi tawaran lain.",
+          "sumber": []
+        }
+      ],
+      "rekod": [
+        {
+          "pihak": "BN",
+          "status": "rekod",
+          "teks": "Janji: cuti bergaji pada hari lahir untuk setiap pekerja, disebut sebagai inisiatif membantu belia dan pekerja bergaji rendah.",
+          "sumber": [
+            {
+              "nama": "SAYS",
+              "url": "https://says.com/my/berita/pru15-bn-tawarkan-cuti-bergaji-pada-hari-lahir-untuk-setiap-pekerja"
+            }
+          ]
+        },
+        {
+          "pihak": "GPS",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "GRS",
+          "status": "rekod",
+          "teks": "Janji: peruntukan khas untuk keusahawanan belia dan sekurang-kurangnya 30% penglibatan belia dalam pembuatan dasar.",
+          "sumber": [
+            {
+              "nama": "Sinar Harian",
+              "url": "https://www.sinarharian.com.my/ampArticle/230096"
+            }
+          ]
+        },
+        {
+          "pihak": "MUDA",
+          "status": "rekod",
+          "teks": "Janji dalam manifesto \"Kertas Hitam\": sarapan percuma untuk semua murid sekolah rendah.",
+          "sumber": [
+            {
+              "nama": "CodeBlue",
+              "url": "https://codeblue.galencentre.org/2022/11/muda-manifesto-touts-universal-free-school-breakfast-programme/"
+            }
+          ]
+        },
+        {
+          "pihak": "PBM",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PH",
+          "status": "rekod",
+          "teks": "Tawaran anak muda: mansuhkan Akta Universiti dan Kolej Universiti (AUKU), program kembara siswa, penyediaan rumah, akta perubahan iklim dan keusahawanan.",
+          "sumber": [
+            {
+              "nama": "Sinar Harian",
+              "url": "https://www.sinarharian.com.my/article/228338/berita/politik/angkatan-muda-harapan-bentang-lima-tawaran-utama"
+            }
+          ]
+        },
+        {
+          "pihak": "PN",
+          "status": "rekod",
+          "teks": "Janji: kuota sekurang-kurangnya dua belia sebagai ahli Dewan Negara.",
+          "sumber": [
+            {
+              "nama": "Malaysiakini Newslab",
+              "url": "https://newslab.malaysiakini.com/ge15/en/manifesto/"
+            }
+          ]
+        },
+        {
+          "pihak": "WARISAN",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        }
+      ]
+    },
+    {
       "id": "ptptn",
       "tajuk": "Pinjaman pendidikan PTPTN",
       "kenapa_penting": "Ramai pelajar meminjam PTPTN untuk diploma atau ijazah.",
