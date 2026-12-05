@@ -84,6 +84,16 @@ Open http://localhost:3000
 
 See [TOOLS.md](TOOLS.md). Code: ILMUcode. Design direction, logo SVG and README drafting: Claude (non-code assets and planning). Icons: lucide-react. Font: Titillium Web (Google Fonts).
 
+## 🙏 Credits
+
+- Built with ILMUcode (YTL AI Labs) for ILMUcode: Jom Bina 2026; AI tutor uses the ILMU API (ilmu-mini-v3.3).
+- Map boundaries: Thevesh/analysis-election-msia (GitHub), simplified.
+- State flags: Wikimedia Commons (public domain), see public/bendera/SUMBER.md.
+- News headlines: Google News RSS, linked to original media.
+- Fonts: Titillium Web and Oxanium via Google Fonts (SIL Open Font License).
+- Election and representative data: SPR, DOSM and the news and reference sources linked on each item in the site.
+- Design assets, data research and planning support: Claude (Anthropic), logged in TOOLS.md.
+
 ## 👥 Team FOREFRONT
 
 - Nur Farah Aleya binti Mohamad Noor'Azlan

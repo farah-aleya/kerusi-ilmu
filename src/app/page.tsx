@@ -58,17 +58,6 @@ const umurCards = [
   },
 ];
 
-const angkaRows = [
-  { perkara: "Penduduk", nilai: "688 ribu", sumber: "DOSM, Banci 2020" },
-  {
-    perkara: "Kerusi DUN",
-    nilai: "3 (Kajang, Sungai Ramal, Balakong)",
-    sumber: "Warta SPR",
-  },
-  { perkara: "Umur layak mengundi", nilai: "18 tahun", sumber: "SPR" },
-  { perkara: "Pendaftaran pemilih", nilai: "Automatik", sumber: "SPR" },
-];
-
 export default async function Home() {
   return (
     <main>
@@ -242,7 +231,7 @@ export default async function Home() {
       </section>
 
       {/* 5b. Empat langkah */}
-      <section aria-labelledby="empat-langkah">
+      <section aria-labelledby="empat-langkah" className="bg-kelabu-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
           <h2
             id="empat-langkah"
@@ -255,7 +244,7 @@ export default async function Home() {
               <Link
                 key={step.href}
                 href={step.href}
-                className={`group border border-kelabu-200 border-t-4 bg-kelabu-50 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-jalur-biru ${step.border}`}
+                className={`group border border-kelabu-200 border-t-4 bg-putih p-6 transition-all duration-200 hover:-translate-y-1 hover:border-jalur-biru ${step.border}`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-jalur-merah">
@@ -271,47 +260,6 @@ export default async function Home() {
                 </p>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5d. Dalam angka */}
-      <section aria-labelledby="dalam-angka">
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2
-            id="dalam-angka"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl lg:text-4xl"
-          >
-            P102 Bangi <span className="text-jalur-merah">Dalam Angka</span>
-          </h2>
-          <div className="mt-10 overflow-x-auto border border-kelabu-200 bg-putih">
-            <table className="w-full min-w-[540px] text-left">
-              <thead>
-                <tr className="border-b border-kelabu-200">
-                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Perkara
-                  </th>
-                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Nilai
-                  </th>
-                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Sumber
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {angkaRows.map((row, i) => (
-                  <tr
-                    key={row.perkara}
-                    className={i === 0 ? "bg-jalur-kuning text-jalur-biru" : "text-jalur-biru"}
-                  >
-                    <td className="px-5 py-4 text-base font-semibold">{row.perkara}</td>
-                    <td className="px-5 py-4 text-base">{row.nilai}</td>
-                    <td className="px-5 py-4 text-base text-kelabu-600">{row.sumber}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

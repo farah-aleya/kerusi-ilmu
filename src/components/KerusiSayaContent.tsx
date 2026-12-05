@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PetaNegeri from "@/components/PetaNegeri";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
@@ -131,6 +131,58 @@ function barisPartiDun(negeri: WakilNegeri, dun: WakilDun): string {
 
 function slugNegeri(negeri: string): string {
   return negeri.toLowerCase().replaceAll(" ", "-");
+}
+
+function nilaiDun(
+  negeri: string,
+  negeriWakil: WakilNegeri | undefined,
+  kerusiDipilih: WakilKerusi | null,
+): string {
+  if (!negeriWakil?.ada_dun) {
+    if (negeri === "Sarawak") {
+      return "DUN dibubarkan, PRN 12 Disember 2026";
+    }
+    return "Tiada DUN";
+  }
+  const dun = kerusiDipilih?.dun ?? [];
+  return `${dun.length} (${dun.map((d) => d.nama).join(", ")})`;
+}
+
+type AngkaRow = { perkara: string; nilai: ReactNode; sumber: string };
+
+function angkaRows(
+  negeri: string,
+  negeriWakil: WakilNegeri | undefined,
+  kerusiDipilih: WakilKerusi | null,
+): AngkaRow[] {
+  const penduduk: ReactNode =
+    kerusiDipilih?.kod === "P.102" ? (
+      "688 ribu"
+    ) : (
+      <a
+        href="https://open.dosm.gov.my/dashboard/kawasanku"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+      >
+        Lihat di DOSM Kawasanku
+      </a>
+    );
+
+  return [
+    {
+      perkara: "Penduduk",
+      nilai: penduduk,
+      sumber: kerusiDipilih?.kod === "P.102" ? "DOSM, Banci 2020" : "DOSM",
+    },
+    {
+      perkara: "Kerusi DUN",
+      nilai: nilaiDun(negeri, negeriWakil, kerusiDipilih),
+      sumber: "Warta SPR",
+    },
+    { perkara: "Umur layak mengundi", nilai: "18 tahun", sumber: "SPR" },
+    { perkara: "Pendaftaran pemilih", nilai: "Automatik", sumber: "SPR" },
+  ];
 }
 
 export default function KerusiSayaContent() {
@@ -554,6 +606,54 @@ export default function KerusiSayaContent() {
           </p>
         )}
       </section>
+
+      {/* Dalam angka */}
+      {kerusiDipilih && (
+        <section aria-labelledby="dalam-angka" className="mt-12">
+          <h2
+            id="dalam-angka"
+            className="text-2xl font-bold text-jalur-biru sm:text-3xl"
+          >
+            {kerusiDipilih.kod} {kerusiDipilih.nama}{" "}
+            <span className="text-jalur-merah">Dalam Angka</span>
+          </h2>
+          <div className="mt-6 overflow-x-auto border border-kelabu-200 bg-putih">
+            <table className="w-full min-w-[540px] text-left">
+              <thead>
+                <tr className="border-b border-kelabu-200">
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                    Perkara
+                  </th>
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                    Nilai
+                  </th>
+                  <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
+                    Sumber
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {angkaRows(negeri, negeriWakil, kerusiDipilih).map((row, i) => (
+                  <tr
+                    key={row.perkara}
+                    className={
+                      i === 0 ? "bg-jalur-kuning text-jalur-biru" : "text-jalur-biru"
+                    }
+                  >
+                    <td className="px-5 py-4 text-base font-semibold">
+                      {row.perkara}
+                    </td>
+                    <td className="px-5 py-4 text-base">{row.nilai}</td>
+                    <td className="px-5 py-4 text-base text-kelabu-600">
+                      {row.sumber}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Seterusnya */}
       <section className="mt-12 border-t border-kelabu-200 pt-6">
