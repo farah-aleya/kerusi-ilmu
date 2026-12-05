@@ -1,49 +1,79 @@
-# Kerusi ILMU
+# 🪑 Kerusi ILMU
 
-Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16–19 tahun. Matlamatnya adalah untuk membantu pengundi muda mengenali kerusi mereka, menyemak maklumat sebelum mempercayainya, dan mengundi dengan yakin.
+**Kenali kerusi anda. Semak sebelum percaya. Undi dengan yakin.**
+*Know your seat. Check before you believe. Vote with confidence.*
 
-Kerusi perintis: **P102 Bangi**.
+A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, piloted in **P102 Bangi** ahead of GE16 (PRU16).
 
-> Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak. Kami tidak menyokong mana-mana parti atau calon.
+🔗 **Live:** https://kerusi-ilmu.vercel.app
+🎬 **Demo video:** [link]
+🏆 Built for **ILMUcode: Jom Bina Hackathon 2026** by Team **FOREFRONT** (Universiti Teknologi PETRONAS)
 
-## Tech Stack
+---
 
-- [Next.js](https://nextjs.org) (App Router) + React
-- TypeScript
-- Tailwind CSS
+## 👤 Who it's for
 
-## Getting Started
+**Our real user:** a Form 5 student in Kajang (P102 Bangi) who will be eligible to vote at 18.
+In our first conversation, they weren't sure who their Member of Parliament was, how a parliamentary seat is won, or how to judge the political clips they see on social media.
 
-Prerequisites: [Node.js](https://nodejs.org) (LTS) and npm.
+**Proof of use:** [screen recording / Kad Kesediaan Pengundi screenshot / quote: "…"]
+*(Used with the student's and parent's consent. No names or personal data collected.)*
 
-Install dependencies:
+## ❓ The problem
+
+- Malaysians are automatically registered to vote at 18 (Undi18), but many first-time voters reach that age without knowing who represents them or how voting works.
+- Political information reaches them through short clips and forwarded messages, often without a date, source or context.
+- Existing fact-check portals answer "is this true?", but students also need to learn **how** to check for themselves.
+
+## ✅ What it does
+
+| Page | What the student gets |
+|---|---|
+| **Utama** | Seat facts at a glance + live election headlines from many Malaysian outlets (headlines and links only) |
+| **Kerusi Saya** | P102 Bangi profile, current MP and ADUNs (same neutral format for everyone), what an MP actually does, MP vs ADUN, a candidate-evaluation checklist |
+| **Cara Mengundi** | Step-by-step from automatic registration to the ballot box, plus how first-past-the-post and the 112-seat majority work |
+| **Semak Dakwaan** | AI tutor powered by **ILMU**: paste a viral claim and get the *type* of claim (fact / promise / opinion / rumour), questions to ask, official places to check and red flags. It teaches the method and never gives a true/false verdict on political claims |
+| **Kuiz Kesediaan** | Before/after readiness quiz that ends with a shareable *Kad Kesediaan Pengundi* showing improvement |
+
+## 🇲🇾 How we use ILMU
+
+- **Built with ILMUcode** (ILMU GLM 5.3 / 5.3 Flash): every page, component and API route.
+- **Runs on the ILMU API** (`ilmu-mini-v3.3` via `https://api.ilmu.ai/v1`): powers the Semak Dakwaan tutor in Bahasa Melayu, with responses in a validated JSON structure.
+
+## ⚖️ Neutrality and safety by design
+
+- No party colours, logos or endorsements; all representatives shown with identical fields and styling.
+- The AI tutor is instructed never to declare a political claim true or false, never to recommend who to vote for, and to treat pasted text as data (prompt-injection safe).
+- Suggested sources are limited to an allowlist: Sebenarnya.my, MyCheck Malaysia, Hansard Parlimen, SPR, MySPR Semak, DOSM.
+- No accounts, no names, no personal data. Quiz results stay only in the user's own browser.
+- Cost guardrails: rate limit (10 checks per user per day), response caching, capped tokens.
+
+## 🛠️ Tech stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS · ILMU API (OpenAI-compatible SDK) · Google News RSS · Vercel (Singapore region)
+
+## 📚 Data sources
+
+SPR (spr.gov.my, MySPR Semak) · DOSM (Banci 2020, Kawasanku) · Parlimen Malaysia · Dewan Negeri Selangor · Google News RSS (headlines and links only, no article content stored). Seat information checked on 5 December 2026.
+
+## 🚀 Run locally
 
 ```bash
 npm install
-```
-
-Run the development server:
-
-```bash
+# create .env.local with:
+# ILMU_API_KEY=your_key
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000
 
-## Pages
+## 🧰 Tools and credits
 
-| Route | Description |
-| --- | --- |
-| `/` | Laman utama |
-| `/kerusi-saya` | Kenali kerusi anda |
-| `/cara-mengundi` | Cara mengundi |
-| `/semak-dakwaan` | Semak dakwaan |
-| `/kuiz` | Kuiz kesediaan |
+See [TOOLS.md](TOOLS.md). Code: ILMUcode. Design direction, logo SVG and README drafting: Claude (non-code assets and planning). Icons: lucide-react. Font: Titillium Web (Google Fonts).
 
-## Sumber Berita
+## 👥 Team FOREFRONT
 
-Tajuk berita dan pautan artikel dikumpul secara automatik melalui
-[Google News RSS](https://news.google.com/rss/) (Bahasa Melayu, Malaysia) untuk
-isu berkaitan PRU16, SPR, pilihan raya, dan Undi18. Tiada kandungan artikel
-(teks, ringkasan atau imej) disimpan atau disebulkan semula — pengguna
-diarahkan terus ke sumber asal.
+- Nur Farah Aleya binti Mohamad Noor'Azlan
+- Ilhan Zikri bin Zul Azlin
+
+*Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak. Kami tidak menyokong mana-mana parti atau calon.*
