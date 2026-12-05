@@ -7,8 +7,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import IlustrasiPelajar from "@/components/IlustrasiPelajar";
 
 type Kuiz = "awal" | "akhir";
 
@@ -410,14 +410,10 @@ export default function KuizKesediaan() {
         ref={bekasRef}
         className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
       >
-        <div className="lg:flex lg:items-start lg:gap-10">
-          <Image
-            src="/pelajar.svg"
-            alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
-            width={180}
-            height={150}
-            className="mx-auto mb-8 block h-auto w-[180px] lg:mb-0 lg:order-2 lg:shrink-0"
-          />
+        <div className="lg:flex lg:items-center lg:gap-10">
+          <div className="mx-auto mb-8 w-full max-w-[360px] lg:mb-0 lg:order-2 lg:shrink-0">
+            <IlustrasiPelajar />
+          </div>
           <div className="max-w-2xl border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-jalur-biru">
             Sebelum dan selepas: ukur{" "}
