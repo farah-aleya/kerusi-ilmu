@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PetaNegeri from "@/components/PetaNegeri";
+import angkaKerusiJson from "@/data/angka-kerusi.json";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
 import kerusiParlimen from "@/data/kerusi-parlimen.json";
 import wakilRakyatJson from "@/data/wakil-rakyat.json";
@@ -51,6 +52,22 @@ type WakilRakyat = {
   sumber: { nama: string; url: string }[];
   negeri: WakilNegeri[];
 };
+
+type AngkaKerusi = {
+  penduduk: number;
+  keluasan_km2: number;
+  pengundi_pru15: number;
+  pengundi_18_29: number;
+  peratus_18_29: number;
+};
+
+type AngkaKerusiData = {
+  sumber: { nama: string; url: string }[];
+  nota: string;
+  kerusi: Record<string, AngkaKerusi>;
+};
+
+const angkaKerusi = angkaKerusiJson as AngkaKerusiData;
 
 const daerah: DaerahMengundi[] = (
   daerahMengundi as { daerah_mengundi: DaerahMengundi[] }
@@ -150,30 +167,50 @@ function nilaiDun(
 
 type AngkaRow = { perkara: string; nilai: ReactNode; sumber: string };
 
+const TIADA_DATA = "Tiada data";
+
+function nombor(nilai: number): string {
+  return nilai.toLocaleString("en-MY");
+}
+
 function angkaRows(
   negeri: string,
   negeriWakil: WakilNegeri | undefined,
   kerusiDipilih: WakilKerusi | null,
 ): AngkaRow[] {
-  const penduduk: ReactNode =
-    kerusiDipilih?.kod === "P.102" ? (
-      "688 ribu"
-    ) : (
-      <a
-        href="https://open.dosm.gov.my/dashboard/kawasanku"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
-      >
-        Lihat di DOSM Kawasanku
-      </a>
-    );
+  const angka = kerusiDipilih
+    ? angkaKerusi.kerusi[kerusiDipilih.kod]
+    : undefined;
 
   return [
     {
       perkara: "Penduduk",
-      nilai: penduduk,
-      sumber: kerusiDipilih?.kod === "P.102" ? "DOSM, Banci 2020" : "DOSM",
+      nilai: angka ? nombor(angka.penduduk) : TIADA_DATA,
+      sumber: "DOSM, Banci 2020",
+    },
+    {
+      perkara: "Keluasan",
+      nilai: angka ? `${angka.keluasan_km2} km²` : TIADA_DATA,
+      sumber: "DOSM, Banci 2020",
+    },
+    {
+      perkara: "Pengundi berdaftar",
+      nilai: angka ? nombor(angka.pengundi_pru15) : TIADA_DATA,
+      sumber: "SPR, PRU15 (2022)",
+    },
+    {
+      perkara: "Pengundi muda (18 hingga 29 tahun)",
+      nilai: angka ? (
+        <>
+          {nombor(angka.pengundi_18_29)}{" "}
+          <span className="font-bold text-jalur-merah">
+            ({angka.peratus_18_29}%)
+          </span>
+        </>
+      ) : (
+        TIADA_DATA
+      ),
+      sumber: "SPR, PRU15 (2022)",
     },
     {
       perkara: "Kerusi DUN",
@@ -652,6 +689,24 @@ export default function KerusiSayaContent() {
               </tbody>
             </table>
           </div>
+          <p className="mt-4 text-sm text-kelabu-600">{angkaKerusi.nota}</p>
+          <p className="mt-1 text-sm text-kelabu-600">
+            Sumber:{" "}
+            {angkaKerusi.sumber.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 ? ", " : ""}
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+                >
+                  {s.nama}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
         </section>
       )}
 

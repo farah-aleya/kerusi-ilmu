@@ -1,0 +1,1573 @@
+{
+ "sumber": [
+  {
+   "nama": "DOSM, Banci Penduduk 2020 (OpenDOSM Kawasanku)",
+   "url": "https://open.dosm.gov.my/dashboard/kawasanku"
+  },
+  {
+   "nama": "SPR, daftar pemilih PRU15 (2022)",
+   "url": "https://dashboard.spr.gov.my"
+  },
+  {
+   "nama": "Data dihimpun oleh Thevesh/analysis-election-msia",
+   "url": "https://github.com/Thevesh/analysis-election-msia"
+  }
+ ],
+ "nota": "Penduduk dan keluasan daripada Banci 2020. Jumlah pengundi dan pengundi berumur 18 hingga 29 tahun daripada daftar pemilih PRU15 (2022). Angka semasa mungkin berbeza.",
+ "kerusi": {
+  "P.001": {
+   "penduduk": 86798,
+   "keluasan_km2": 450,
+   "pengundi_pru15": 60192,
+   "pengundi_18_29": 16420,
+   "peratus_18_29": 27.3
+  },
+  "P.002": {
+   "penduduk": 100755,
+   "keluasan_km2": 141,
+   "pengundi_pru15": 74859,
+   "pengundi_18_29": 20782,
+   "peratus_18_29": 27.8
+  },
+  "P.003": {
+   "penduduk": 97332,
+   "keluasan_km2": 222,
+   "pengundi_pru15": 60876,
+   "pengundi_18_29": 16001,
+   "peratus_18_29": 26.3
+  },
+  "P.004": {
+   "penduduk": 94138,
+   "keluasan_km2": 469,
+   "pengundi_pru15": 66777,
+   "pengundi_18_29": 22657,
+   "peratus_18_29": 33.9
+  },
+  "P.005": {
+   "penduduk": 66086,
+   "keluasan_km2": 316,
+   "pengundi_pru15": 67601,
+   "pengundi_18_29": 16938,
+   "peratus_18_29": 25.1
+  },
+  "P.006": {
+   "penduduk": 171375,
+   "keluasan_km2": 634,
+   "pengundi_pru15": 108217,
+   "pengundi_18_29": 34497,
+   "peratus_18_29": 31.9
+  },
+  "P.007": {
+   "penduduk": 65986,
+   "keluasan_km2": 1357,
+   "pengundi_pru15": 59806,
+   "pengundi_18_29": 17042,
+   "peratus_18_29": 28.5
+  },
+  "P.008": {
+   "penduduk": 133057,
+   "keluasan_km2": 322,
+   "pengundi_pru15": 114838,
+   "pengundi_18_29": 31039,
+   "peratus_18_29": 27.0
+  },
+  "P.009": {
+   "penduduk": 119010,
+   "keluasan_km2": 111,
+   "pengundi_pru15": 105994,
+   "pengundi_18_29": 25863,
+   "peratus_18_29": 24.4
+  },
+  "P.010": {
+   "penduduk": 172099,
+   "keluasan_km2": 233,
+   "pengundi_pru15": 132500,
+   "pengundi_18_29": 36476,
+   "peratus_18_29": 27.5
+  },
+  "P.011": {
+   "penduduk": 99363,
+   "keluasan_km2": 629,
+   "pengundi_pru15": 94547,
+   "pengundi_18_29": 25453,
+   "peratus_18_29": 26.9
+  },
+  "P.012": {
+   "penduduk": 126200,
+   "keluasan_km2": 458,
+   "pengundi_pru15": 105001,
+   "pengundi_18_29": 29158,
+   "peratus_18_29": 27.8
+  },
+  "P.013": {
+   "penduduk": 67640,
+   "keluasan_km2": 1645,
+   "pengundi_pru15": 63126,
+   "pengundi_18_29": 17325,
+   "peratus_18_29": 27.4
+  },
+  "P.014": {
+   "penduduk": 216357,
+   "keluasan_km2": 451,
+   "pengundi_pru15": 132444,
+   "pengundi_18_29": 43343,
+   "peratus_18_29": 32.7
+  },
+  "P.015": {
+   "penduduk": 275439,
+   "keluasan_km2": 261,
+   "pengundi_pru15": 168847,
+   "pengundi_18_29": 53676,
+   "peratus_18_29": 31.8
+  },
+  "P.016": {
+   "penduduk": 142530,
+   "keluasan_km2": 1540,
+   "pengundi_pru15": 132099,
+   "pengundi_18_29": 37441,
+   "peratus_18_29": 28.3
+  },
+  "P.017": {
+   "penduduk": 261937,
+   "keluasan_km2": 343,
+   "pengundi_pru15": 133867,
+   "pengundi_18_29": 47689,
+   "peratus_18_29": 35.6
+  },
+  "P.018": {
+   "penduduk": 120210,
+   "keluasan_km2": 690,
+   "pengundi_pru15": 90141,
+   "pengundi_18_29": 25381,
+   "peratus_18_29": 28.2
+  },
+  "P.019": {
+   "penduduk": 179944,
+   "keluasan_km2": 180,
+   "pengundi_pru15": 149371,
+   "pengundi_18_29": 45222,
+   "peratus_18_29": 30.3
+  },
+  "P.020": {
+   "penduduk": 159674,
+   "keluasan_km2": 85,
+   "pengundi_pru15": 106982,
+   "pengundi_18_29": 35988,
+   "peratus_18_29": 33.6
+  },
+  "P.021": {
+   "penduduk": 130801,
+   "keluasan_km2": 33,
+   "pengundi_pru15": 115450,
+   "pengundi_18_29": 30377,
+   "peratus_18_29": 26.3
+  },
+  "P.022": {
+   "penduduk": 113476,
+   "keluasan_km2": 176,
+   "pengundi_pru15": 94544,
+   "pengundi_18_29": 27664,
+   "peratus_18_29": 29.3
+  },
+  "P.023": {
+   "penduduk": 116948,
+   "keluasan_km2": 392,
+   "pengundi_pru15": 93248,
+   "pengundi_18_29": 28420,
+   "peratus_18_29": 30.5
+  },
+  "P.024": {
+   "penduduk": 156627,
+   "keluasan_km2": 141,
+   "pengundi_pru15": 113640,
+   "pengundi_18_29": 37463,
+   "peratus_18_29": 33.0
+  },
+  "P.025": {
+   "penduduk": 157291,
+   "keluasan_km2": 279,
+   "pengundi_pru15": 123183,
+   "pengundi_18_29": 38883,
+   "peratus_18_29": 31.6
+  },
+  "P.026": {
+   "penduduk": 108448,
+   "keluasan_km2": 141,
+   "pengundi_pru15": 85281,
+   "pengundi_18_29": 26375,
+   "peratus_18_29": 30.9
+  },
+  "P.027": {
+   "penduduk": 126470,
+   "keluasan_km2": 687,
+   "pengundi_pru15": 98782,
+   "pengundi_18_29": 29943,
+   "peratus_18_29": 30.3
+  },
+  "P.028": {
+   "penduduk": 135823,
+   "keluasan_km2": 423,
+   "pengundi_pru15": 113070,
+   "pengundi_18_29": 35163,
+   "peratus_18_29": 31.1
+  },
+  "P.029": {
+   "penduduk": 110545,
+   "keluasan_km2": 528,
+   "pengundi_pru15": 88825,
+   "pengundi_18_29": 26314,
+   "peratus_18_29": 29.6
+  },
+  "P.030": {
+   "penduduk": 78952,
+   "keluasan_km2": 1500,
+   "pengundi_pru15": 59798,
+   "pengundi_18_29": 18110,
+   "peratus_18_29": 30.3
+  },
+  "P.031": {
+   "penduduk": 105007,
+   "keluasan_km2": 2288,
+   "pengundi_pru15": 92335,
+   "pengundi_18_29": 28674,
+   "peratus_18_29": 31.1
+  },
+  "P.032": {
+   "penduduk": 112495,
+   "keluasan_km2": 8174,
+   "pengundi_pru15": 70254,
+   "pengundi_18_29": 24793,
+   "peratus_18_29": 35.3
+  },
+  "P.033": {
+   "penduduk": 127825,
+   "keluasan_km2": 1027,
+   "pengundi_pru15": 111650,
+   "pengundi_18_29": 36328,
+   "peratus_18_29": 32.5
+  },
+  "P.034": {
+   "penduduk": 122390,
+   "keluasan_km2": 1672,
+   "pengundi_pru15": 107294,
+   "pengundi_18_29": 33967,
+   "peratus_18_29": 31.7
+  },
+  "P.035": {
+   "penduduk": 144220,
+   "keluasan_km2": 331,
+   "pengundi_pru15": 105952,
+   "pengundi_18_29": 34436,
+   "peratus_18_29": 32.5
+  },
+  "P.036": {
+   "penduduk": 129031,
+   "keluasan_km2": 57,
+   "pengundi_pru15": 123305,
+   "pengundi_18_29": 32229,
+   "peratus_18_29": 26.1
+  },
+  "P.037": {
+   "penduduk": 162312,
+   "keluasan_km2": 714,
+   "pengundi_pru15": 131756,
+   "pengundi_18_29": 41847,
+   "peratus_18_29": 31.8
+  },
+  "P.038": {
+   "penduduk": 91855,
+   "keluasan_km2": 3973,
+   "pengundi_pru15": 87917,
+   "pengundi_18_29": 25200,
+   "peratus_18_29": 28.7
+  },
+  "P.039": {
+   "penduduk": 156225,
+   "keluasan_km2": 2687,
+   "pengundi_pru15": 115559,
+   "pengundi_18_29": 36999,
+   "peratus_18_29": 32.0
+  },
+  "P.040": {
+   "penduduk": 215582,
+   "keluasan_km2": 2540,
+   "pengundi_pru15": 139423,
+   "pengundi_18_29": 44382,
+   "peratus_18_29": 31.8
+  },
+  "P.041": {
+   "penduduk": 117043,
+   "keluasan_km2": 138,
+   "pengundi_pru15": 83081,
+   "pengundi_18_29": 25605,
+   "peratus_18_29": 30.8
+  },
+  "P.042": {
+   "penduduk": 106899,
+   "keluasan_km2": 109,
+   "pengundi_pru15": 80868,
+   "pengundi_18_29": 23326,
+   "peratus_18_29": 28.8
+  },
+  "P.043": {
+   "penduduk": 112712,
+   "keluasan_km2": 20,
+   "pengundi_pru15": 89447,
+   "pengundi_18_29": 18893,
+   "peratus_18_29": 21.1
+  },
+  "P.044": {
+   "penduduk": 159989,
+   "keluasan_km2": 98,
+   "pengundi_pru15": 107186,
+   "pengundi_18_29": 29101,
+   "peratus_18_29": 27.2
+  },
+  "P.045": {
+   "penduduk": 162947,
+   "keluasan_km2": 78,
+   "pengundi_pru15": 120819,
+   "pengundi_18_29": 31414,
+   "peratus_18_29": 26.0
+  },
+  "P.046": {
+   "penduduk": 164468,
+   "keluasan_km2": 129,
+   "pengundi_pru15": 88812,
+   "pengundi_18_29": 23718,
+   "peratus_18_29": 26.7
+  },
+  "P.047": {
+   "penduduk": 122034,
+   "keluasan_km2": 178,
+   "pengundi_pru15": 100062,
+   "pengundi_18_29": 29647,
+   "peratus_18_29": 29.6
+  },
+  "P.048": {
+   "penduduk": 123827,
+   "keluasan_km2": 65,
+   "pengundi_pru15": 92521,
+   "pengundi_18_29": 15866,
+   "peratus_18_29": 17.1
+  },
+  "P.049": {
+   "penduduk": 34809,
+   "keluasan_km2": 6,
+   "pengundi_pru15": 52803,
+   "pengundi_18_29": 5531,
+   "peratus_18_29": 10.5
+  },
+  "P.050": {
+   "penduduk": 113725,
+   "keluasan_km2": 10,
+   "pengundi_pru15": 93989,
+   "pengundi_18_29": 18242,
+   "peratus_18_29": 19.4
+  },
+  "P.051": {
+   "penduduk": 201005,
+   "keluasan_km2": 32,
+   "pengundi_pru15": 117134,
+   "pengundi_18_29": 25479,
+   "peratus_18_29": 21.8
+  },
+  "P.052": {
+   "penduduk": 188603,
+   "keluasan_km2": 41,
+   "pengundi_pru15": 119640,
+   "pengundi_18_29": 29324,
+   "peratus_18_29": 24.5
+  },
+  "P.053": {
+   "penduduk": 132344,
+   "keluasan_km2": 147,
+   "pengundi_pru15": 80264,
+   "pengundi_18_29": 22857,
+   "peratus_18_29": 28.5
+  },
+  "P.054": {
+   "penduduk": 56810,
+   "keluasan_km2": 4521,
+   "pengundi_pru15": 47565,
+   "pengundi_18_29": 15090,
+   "peratus_18_29": 31.7
+  },
+  "P.055": {
+   "penduduk": 37428,
+   "keluasan_km2": 1793,
+   "pengundi_pru15": 36950,
+   "pengundi_18_29": 9181,
+   "peratus_18_29": 24.8
+  },
+  "P.056": {
+   "penduduk": 66020,
+   "keluasan_km2": 1129,
+   "pengundi_pru15": 65719,
+   "pengundi_18_29": 18120,
+   "peratus_18_29": 27.6
+  },
+  "P.057": {
+   "penduduk": 73366,
+   "keluasan_km2": 145,
+   "pengundi_pru15": 68502,
+   "pengundi_18_29": 17150,
+   "peratus_18_29": 25.0
+  },
+  "P.058": {
+   "penduduk": 92986,
+   "keluasan_km2": 770,
+   "pengundi_pru15": 80293,
+   "pengundi_18_29": 22117,
+   "peratus_18_29": 27.5
+  },
+  "P.059": {
+   "penduduk": 107813,
+   "keluasan_km2": 833,
+   "pengundi_pru15": 94253,
+   "pengundi_18_29": 25388,
+   "peratus_18_29": 26.9
+  },
+  "P.060": {
+   "penduduk": 130712,
+   "keluasan_km2": 118,
+   "pengundi_pru15": 121566,
+   "pengundi_18_29": 28777,
+   "peratus_18_29": 23.7
+  },
+  "P.061": {
+   "penduduk": 38294,
+   "keluasan_km2": 395,
+   "pengundi_pru15": 38686,
+   "pengundi_18_29": 9394,
+   "peratus_18_29": 24.3
+  },
+  "P.062": {
+   "penduduk": 86815,
+   "keluasan_km2": 1850,
+   "pengundi_pru15": 72395,
+   "pengundi_18_29": 18088,
+   "peratus_18_29": 25.0
+  },
+  "P.063": {
+   "penduduk": 259166,
+   "keluasan_km2": 535,
+   "pengundi_pru15": 160558,
+   "pengundi_18_29": 48403,
+   "peratus_18_29": 30.1
+  },
+  "P.064": {
+   "penduduk": 134700,
+   "keluasan_km2": 43,
+   "pengundi_pru15": 118178,
+   "pengundi_18_29": 21156,
+   "peratus_18_29": 17.9
+  },
+  "P.065": {
+   "penduduk": 134978,
+   "keluasan_km2": 37,
+   "pengundi_pru15": 114654,
+   "pengundi_18_29": 23982,
+   "peratus_18_29": 20.9
+  },
+  "P.066": {
+   "penduduk": 137227,
+   "keluasan_km2": 216,
+   "pengundi_pru15": 111896,
+   "pengundi_18_29": 25558,
+   "peratus_18_29": 22.8
+  },
+  "P.067": {
+   "penduduk": 51789,
+   "keluasan_km2": 576,
+   "pengundi_pru15": 46985,
+   "pengundi_18_29": 11754,
+   "peratus_18_29": 25.0
+  },
+  "P.068": {
+   "penduduk": 119756,
+   "keluasan_km2": 754,
+   "pengundi_pru15": 108249,
+   "pengundi_18_29": 26400,
+   "peratus_18_29": 24.4
+  },
+  "P.069": {
+   "penduduk": 60988,
+   "keluasan_km2": 560,
+   "pengundi_pru15": 47915,
+   "pengundi_18_29": 13065,
+   "peratus_18_29": 27.3
+  },
+  "P.070": {
+   "penduduk": 104552,
+   "keluasan_km2": 547,
+   "pengundi_pru15": 89894,
+   "pengundi_18_29": 18847,
+   "peratus_18_29": 21.0
+  },
+  "P.071": {
+   "penduduk": 216236,
+   "keluasan_km2": 577,
+   "pengundi_pru15": 143657,
+   "pengundi_18_29": 40721,
+   "peratus_18_29": 28.3
+  },
+  "P.072": {
+   "penduduk": 79093,
+   "keluasan_km2": 893,
+   "pengundi_pru15": 61946,
+   "pengundi_18_29": 15621,
+   "peratus_18_29": 25.2
+  },
+  "P.073": {
+   "penduduk": 80485,
+   "keluasan_km2": 1064,
+   "pengundi_pru15": 74761,
+   "pengundi_18_29": 20406,
+   "peratus_18_29": 27.3
+  },
+  "P.074": {
+   "penduduk": 124320,
+   "keluasan_km2": 343,
+   "pengundi_pru15": 92972,
+   "pengundi_18_29": 28411,
+   "peratus_18_29": 30.6
+  },
+  "P.075": {
+   "penduduk": 76495,
+   "keluasan_km2": 635,
+   "pengundi_pru15": 58183,
+   "pengundi_18_29": 14078,
+   "peratus_18_29": 24.2
+  },
+  "P.076": {
+   "penduduk": 103065,
+   "keluasan_km2": 774,
+   "pengundi_pru15": 87222,
+   "pengundi_18_29": 21077,
+   "peratus_18_29": 24.2
+  },
+  "P.077": {
+   "penduduk": 122947,
+   "keluasan_km2": 1882,
+   "pengundi_pru15": 93873,
+   "pengundi_18_29": 23352,
+   "peratus_18_29": 24.9
+  },
+  "P.078": {
+   "penduduk": 68001,
+   "keluasan_km2": 3114,
+   "pengundi_pru15": 46020,
+   "pengundi_18_29": 13772,
+   "peratus_18_29": 29.9
+  },
+  "P.079": {
+   "penduduk": 67853,
+   "keluasan_km2": 3004,
+   "pengundi_pru15": 47124,
+   "pengundi_18_29": 13206,
+   "peratus_18_29": 28.0
+  },
+  "P.080": {
+   "penduduk": 95909,
+   "keluasan_km2": 2296,
+   "pengundi_pru15": 75064,
+   "pengundi_18_29": 18396,
+   "peratus_18_29": 24.5
+  },
+  "P.081": {
+   "penduduk": 104771,
+   "keluasan_km2": 7273,
+   "pengundi_pru15": 87051,
+   "pengundi_18_29": 23768,
+   "peratus_18_29": 27.3
+  },
+  "P.082": {
+   "penduduk": 248946,
+   "keluasan_km2": 392,
+   "pengundi_pru15": 120549,
+   "pengundi_18_29": 41506,
+   "peratus_18_29": 34.4
+  },
+  "P.083": {
+   "penduduk": 128247,
+   "keluasan_km2": 165,
+   "pengundi_pru15": 87597,
+   "pengundi_18_29": 24695,
+   "peratus_18_29": 28.2
+  },
+  "P.084": {
+   "penduduk": 128041,
+   "keluasan_km2": 2218,
+   "pengundi_pru15": 79744,
+   "pengundi_18_29": 24049,
+   "peratus_18_29": 30.2
+  },
+  "P.085": {
+   "penduduk": 161106,
+   "keluasan_km2": 3846,
+   "pengundi_pru15": 119443,
+   "pengundi_18_29": 36992,
+   "peratus_18_29": 31.0
+  },
+  "P.086": {
+   "penduduk": 61932,
+   "keluasan_km2": 1609,
+   "pengundi_pru15": 53128,
+   "pengundi_18_29": 13715,
+   "peratus_18_29": 25.8
+  },
+  "P.087": {
+   "penduduk": 68047,
+   "keluasan_km2": 1391,
+   "pengundi_pru15": 60537,
+   "pengundi_18_29": 15317,
+   "peratus_18_29": 25.3
+  },
+  "P.088": {
+   "penduduk": 141781,
+   "keluasan_km2": 1181,
+   "pengundi_pru15": 106829,
+   "pengundi_18_29": 32623,
+   "peratus_18_29": 30.5
+  },
+  "P.089": {
+   "penduduk": 117801,
+   "keluasan_km2": 1866,
+   "pengundi_pru15": 87058,
+   "pengundi_18_29": 21265,
+   "peratus_18_29": 24.4
+  },
+  "P.090": {
+   "penduduk": 97963,
+   "keluasan_km2": 2205,
+   "pengundi_pru15": 77669,
+   "pengundi_18_29": 20299,
+   "peratus_18_29": 26.1
+  },
+  "P.091": {
+   "penduduk": 100897,
+   "keluasan_km2": 5390,
+   "pengundi_pru15": 89131,
+   "pengundi_18_29": 26077,
+   "peratus_18_29": 29.3
+  },
+  "P.092": {
+   "penduduk": 48104,
+   "keluasan_km2": 344,
+   "pengundi_pru15": 51609,
+   "pengundi_18_29": 13771,
+   "peratus_18_29": 26.7
+  },
+  "P.093": {
+   "penduduk": 58955,
+   "keluasan_km2": 639,
+   "pengundi_pru15": 64382,
+   "pengundi_18_29": 18153,
+   "peratus_18_29": 28.2
+  },
+  "P.094": {
+   "penduduk": 239978,
+   "keluasan_km2": 1712,
+   "pengundi_pru15": 154317,
+   "pengundi_18_29": 51713,
+   "peratus_18_29": 33.5
+  },
+  "P.095": {
+   "penduduk": 59862,
+   "keluasan_km2": 779,
+   "pengundi_pru15": 62194,
+   "pengundi_18_29": 17018,
+   "peratus_18_29": 27.4
+  },
+  "P.096": {
+   "penduduk": 171266,
+   "keluasan_km2": 434,
+   "pengundi_pru15": 102951,
+   "pengundi_18_29": 33559,
+   "peratus_18_29": 32.6
+  },
+  "P.097": {
+   "penduduk": 363289,
+   "keluasan_km2": 285,
+   "pengundi_pru15": 181539,
+   "pengundi_18_29": 61119,
+   "peratus_18_29": 33.7
+  },
+  "P.098": {
+   "penduduk": 349207,
+   "keluasan_km2": 265,
+   "pengundi_pru15": 206744,
+   "pengundi_18_29": 58761,
+   "peratus_18_29": 28.4
+  },
+  "P.099": {
+   "penduduk": 204469,
+   "keluasan_km2": 51,
+   "pengundi_pru15": 133494,
+   "pengundi_18_29": 36599,
+   "peratus_18_29": 27.4
+  },
+  "P.100": {
+   "penduduk": 227413,
+   "keluasan_km2": 20,
+   "pengundi_pru15": 148730,
+   "pengundi_18_29": 38296,
+   "peratus_18_29": 25.7
+  },
+  "P.101": {
+   "penduduk": 347569,
+   "keluasan_km2": 620,
+   "pengundi_pru15": 166902,
+   "pengundi_18_29": 58270,
+   "peratus_18_29": 34.9
+  },
+  "P.102": {
+   "penduduk": 687609,
+   "keluasan_km2": 184,
+   "pengundi_pru15": 303430,
+   "pengundi_18_29": 104519,
+   "peratus_18_29": 34.4
+  },
+  "P.103": {
+   "penduduk": 375181,
+   "keluasan_km2": 78,
+   "pengundi_pru15": 152861,
+   "pengundi_18_29": 46957,
+   "peratus_18_29": 30.7
+  },
+  "P.104": {
+   "penduduk": 478154,
+   "keluasan_km2": 69,
+   "pengundi_pru15": 230940,
+   "pengundi_18_29": 64806,
+   "peratus_18_29": 28.1
+  },
+  "P.105": {
+   "penduduk": 362290,
+   "keluasan_km2": 55,
+   "pengundi_pru15": 195148,
+   "pengundi_18_29": 44490,
+   "peratus_18_29": 22.8
+  },
+  "P.106": {
+   "penduduk": 468939,
+   "keluasan_km2": 65,
+   "pengundi_pru15": 239103,
+   "pengundi_18_29": 56079,
+   "peratus_18_29": 23.5
+  },
+  "P.107": {
+   "penduduk": 347092,
+   "keluasan_km2": 133,
+   "pengundi_pru15": 158090,
+   "pengundi_18_29": 57855,
+   "peratus_18_29": 36.6
+  },
+  "P.108": {
+   "penduduk": 438745,
+   "keluasan_km2": 140,
+   "pengundi_pru15": 165744,
+   "pengundi_18_29": 52525,
+   "peratus_18_29": 31.7
+  },
+  "P.109": {
+   "penduduk": 314033,
+   "keluasan_km2": 362,
+   "pengundi_pru15": 189369,
+   "pengundi_18_29": 64152,
+   "peratus_18_29": 33.9
+  },
+  "P.110": {
+   "penduduk": 297837,
+   "keluasan_km2": 162,
+   "pengundi_pru15": 208913,
+   "pengundi_18_29": 50205,
+   "peratus_18_29": 24.0
+  },
+  "P.111": {
+   "penduduk": 523094,
+   "keluasan_km2": 141,
+   "pengundi_pru15": 244712,
+   "pengundi_18_29": 85619,
+   "peratus_18_29": 35.0
+  },
+  "P.112": {
+   "penduduk": 247093,
+   "keluasan_km2": 582,
+   "pengundi_pru15": 148637,
+   "pengundi_18_29": 46596,
+   "peratus_18_29": 31.3
+  },
+  "P.113": {
+   "penduduk": 384244,
+   "keluasan_km2": 841,
+   "pengundi_pru15": 168039,
+   "pengundi_18_29": 57658,
+   "peratus_18_29": 34.3
+  },
+  "P.126": {
+   "penduduk": 64200,
+   "keluasan_km2": 1717,
+   "pengundi_pru15": 59561,
+   "pengundi_18_29": 12907,
+   "peratus_18_29": 21.7
+  },
+  "P.127": {
+   "penduduk": 108379,
+   "keluasan_km2": 1125,
+   "pengundi_pru15": 95813,
+   "pengundi_18_29": 23363,
+   "peratus_18_29": 24.4
+  },
+  "P.128": {
+   "penduduk": 272520,
+   "keluasan_km2": 493,
+   "pengundi_pru15": 157244,
+   "pengundi_18_29": 43746,
+   "peratus_18_29": 27.8
+  },
+  "P.129": {
+   "penduduk": 71004,
+   "keluasan_km2": 1026,
+   "pengundi_pru15": 63247,
+   "pengundi_18_29": 14687,
+   "peratus_18_29": 23.2
+  },
+  "P.130": {
+   "penduduk": 256585,
+   "keluasan_km2": 234,
+   "pengundi_pru15": 155896,
+   "pengundi_18_29": 45425,
+   "peratus_18_29": 29.1
+  },
+  "P.131": {
+   "penduduk": 210209,
+   "keluasan_km2": 635,
+   "pengundi_pru15": 133555,
+   "pengundi_18_29": 42248,
+   "peratus_18_29": 31.6
+  },
+  "P.132": {
+   "penduduk": 128954,
+   "keluasan_km2": 571,
+   "pengundi_pru15": 104450,
+   "pengundi_18_29": 29212,
+   "peratus_18_29": 28.0
+  },
+  "P.133": {
+   "penduduk": 88123,
+   "keluasan_km2": 861,
+   "pengundi_pru15": 81099,
+   "pengundi_18_29": 20791,
+   "peratus_18_29": 25.6
+  },
+  "P.134": {
+   "penduduk": 95689,
+   "keluasan_km2": 325,
+   "pengundi_pru15": 69174,
+   "pengundi_18_29": 19788,
+   "peratus_18_29": 28.6
+  },
+  "P.135": {
+   "penduduk": 171073,
+   "keluasan_km2": 560,
+   "pengundi_pru15": 93311,
+   "pengundi_18_29": 25494,
+   "peratus_18_29": 27.3
+  },
+  "P.136": {
+   "penduduk": 198033,
+   "keluasan_km2": 121,
+   "pengundi_pru15": 115998,
+   "pengundi_18_29": 37276,
+   "peratus_18_29": 32.1
+  },
+  "P.137": {
+   "penduduk": 183693,
+   "keluasan_km2": 116,
+   "pengundi_pru15": 118493,
+   "pengundi_18_29": 33388,
+   "peratus_18_29": 28.2
+  },
+  "P.138": {
+   "penduduk": 215409,
+   "keluasan_km2": 66,
+   "pengundi_pru15": 164140,
+   "pengundi_18_29": 39726,
+   "peratus_18_29": 24.2
+  },
+  "P.139": {
+   "penduduk": 134531,
+   "keluasan_km2": 479,
+   "pengundi_pru15": 96208,
+   "pengundi_18_29": 27408,
+   "peratus_18_29": 28.5
+  },
+  "P.140": {
+   "penduduk": 76011,
+   "keluasan_km2": 941,
+   "pengundi_pru15": 69360,
+   "pengundi_18_29": 16286,
+   "peratus_18_29": 23.5
+  },
+  "P.141": {
+   "penduduk": 79347,
+   "keluasan_km2": 550,
+   "pengundi_pru15": 63981,
+   "pengundi_18_29": 17275,
+   "peratus_18_29": 27.0
+  },
+  "P.142": {
+   "penduduk": 42404,
+   "keluasan_km2": 1374,
+   "pengundi_pru15": 49846,
+   "pengundi_18_29": 11321,
+   "peratus_18_29": 22.7
+  },
+  "P.143": {
+   "penduduk": 95202,
+   "keluasan_km2": 1258,
+   "pengundi_pru15": 69939,
+   "pengundi_18_29": 18542,
+   "peratus_18_29": 26.5
+  },
+  "P.144": {
+   "penduduk": 147579,
+   "keluasan_km2": 653,
+   "pengundi_pru15": 104577,
+   "pengundi_18_29": 28553,
+   "peratus_18_29": 27.3
+  },
+  "P.145": {
+   "penduduk": 135179,
+   "keluasan_km2": 191,
+   "pengundi_pru15": 97335,
+   "pengundi_18_29": 24087,
+   "peratus_18_29": 24.7
+  },
+  "P.146": {
+   "penduduk": 100265,
+   "keluasan_km2": 268,
+   "pengundi_pru15": 68925,
+   "pengundi_18_29": 18470,
+   "peratus_18_29": 26.8
+  },
+  "P.147": {
+   "penduduk": 82399,
+   "keluasan_km2": 468,
+   "pengundi_pru15": 79484,
+   "pengundi_18_29": 20872,
+   "peratus_18_29": 26.3
+  },
+  "P.148": {
+   "penduduk": 71785,
+   "keluasan_km2": 747,
+   "pengundi_pru15": 61041,
+   "pengundi_18_29": 16746,
+   "peratus_18_29": 27.4
+  },
+  "P.149": {
+   "penduduk": 175154,
+   "keluasan_km2": 300,
+   "pengundi_pru15": 78602,
+   "pengundi_18_29": 25051,
+   "peratus_18_29": 31.9
+  },
+  "P.150": {
+   "penduduk": 166000,
+   "keluasan_km2": 446,
+   "pengundi_pru15": 133910,
+   "pengundi_18_29": 34789,
+   "peratus_18_29": 26.0
+  },
+  "P.151": {
+   "penduduk": 76286,
+   "keluasan_km2": 751,
+   "pengundi_pru15": 59033,
+   "pengundi_18_29": 16039,
+   "peratus_18_29": 27.2
+  },
+  "P.152": {
+   "penduduk": 183855,
+   "keluasan_km2": 256,
+   "pengundi_pru15": 132342,
+   "pengundi_18_29": 35575,
+   "peratus_18_29": 26.9
+  },
+  "P.153": {
+   "penduduk": 63621,
+   "keluasan_km2": 1865,
+   "pengundi_pru15": 54982,
+   "pengundi_18_29": 12981,
+   "peratus_18_29": 23.6
+  },
+  "P.154": {
+   "penduduk": 78195,
+   "keluasan_km2": 2849,
+   "pengundi_pru15": 66275,
+   "pengundi_18_29": 17392,
+   "peratus_18_29": 26.2
+  },
+  "P.155": {
+   "penduduk": 94174,
+   "keluasan_km2": 1152,
+   "pengundi_pru15": 67294,
+   "pengundi_18_29": 21229,
+   "peratus_18_29": 31.5
+  },
+  "P.156": {
+   "penduduk": 57377,
+   "keluasan_km2": 1446,
+   "pengundi_pru15": 61291,
+   "pengundi_18_29": 14304,
+   "peratus_18_29": 23.3
+  },
+  "P.157": {
+   "penduduk": 70831,
+   "keluasan_km2": 885,
+   "pengundi_pru15": 55316,
+   "pengundi_18_29": 13011,
+   "peratus_18_29": 23.5
+  },
+  "P.158": {
+   "penduduk": 475267,
+   "keluasan_km2": 502,
+   "pengundi_pru15": 223301,
+   "pengundi_18_29": 82056,
+   "peratus_18_29": 36.7
+  },
+  "P.159": {
+   "penduduk": 360621,
+   "keluasan_km2": 148,
+   "pengundi_pru15": 198485,
+   "pengundi_18_29": 63736,
+   "peratus_18_29": 32.1
+  },
+  "P.160": {
+   "penduduk": 177823,
+   "keluasan_km2": 35,
+   "pengundi_pru15": 136368,
+   "pengundi_18_29": 27162,
+   "peratus_18_29": 19.9
+  },
+  "P.161": {
+   "penduduk": 291876,
+   "keluasan_km2": 73,
+   "pengundi_pru15": 165313,
+   "pengundi_18_29": 46299,
+   "peratus_18_29": 28.0
+  },
+  "P.162": {
+   "penduduk": 447697,
+   "keluasan_km2": 294,
+   "pengundi_pru15": 222437,
+   "pengundi_18_29": 69493,
+   "peratus_18_29": 31.2
+  },
+  "P.163": {
+   "penduduk": 287404,
+   "keluasan_km2": 737,
+   "pengundi_pru15": 151247,
+   "pengundi_18_29": 47020,
+   "peratus_18_29": 31.1
+  },
+  "P.164": {
+   "penduduk": 81778,
+   "keluasan_km2": 444,
+   "pengundi_pru15": 75212,
+   "pengundi_18_29": 19434,
+   "peratus_18_29": 25.8
+  },
+  "P.165": {
+   "penduduk": 91540,
+   "keluasan_km2": 486,
+   "pengundi_pru15": 70679,
+   "pengundi_18_29": 18541,
+   "peratus_18_29": 26.2
+  },
+  "P.167": {
+   "penduduk": 92554,
+   "keluasan_km2": 2300,
+   "pengundi_pru15": 75724,
+   "pengundi_18_29": 23654,
+   "peratus_18_29": 31.2
+  },
+  "P.168": {
+   "penduduk": 99998,
+   "keluasan_km2": 2282,
+   "pengundi_pru15": 80735,
+   "pengundi_18_29": 27211,
+   "peratus_18_29": 33.7
+  },
+  "P.169": {
+   "penduduk": 107243,
+   "keluasan_km2": 1372,
+   "pengundi_pru15": 79885,
+   "pengundi_18_29": 23459,
+   "peratus_18_29": 29.4
+  },
+  "P.170": {
+   "penduduk": 134976,
+   "keluasan_km2": 1126,
+   "pengundi_pru15": 83419,
+   "pengundi_18_29": 25072,
+   "peratus_18_29": 30.1
+  },
+  "P.171": {
+   "penduduk": 336253,
+   "keluasan_km2": 317,
+   "pengundi_pru15": 108370,
+   "pengundi_18_29": 39109,
+   "peratus_18_29": 36.1
+  },
+  "P.172": {
+   "penduduk": 114202,
+   "keluasan_km2": 26,
+   "pengundi_pru15": 74059,
+   "pengundi_18_29": 12875,
+   "peratus_18_29": 17.4
+  },
+  "P.173": {
+   "penduduk": 115203,
+   "keluasan_km2": 58,
+   "pengundi_pru15": 63173,
+   "pengundi_18_29": 19146,
+   "peratus_18_29": 30.3
+  },
+  "P.174": {
+   "penduduk": 178499,
+   "keluasan_km2": 492,
+   "pengundi_pru15": 77214,
+   "pengundi_18_29": 22352,
+   "peratus_18_29": 28.9
+  },
+  "P.175": {
+   "penduduk": 106765,
+   "keluasan_km2": 610,
+   "pengundi_pru15": 59942,
+   "pengundi_18_29": 17838,
+   "peratus_18_29": 29.8
+  },
+  "P.176": {
+   "penduduk": 50408,
+   "keluasan_km2": 949,
+   "pengundi_pru15": 40763,
+   "pengundi_18_29": 10791,
+   "peratus_18_29": 26.5
+  },
+  "P.177": {
+   "penduduk": 52107,
+   "keluasan_km2": 871,
+   "pengundi_pru15": 43248,
+   "pengundi_18_29": 10439,
+   "peratus_18_29": 24.1
+  },
+  "P.178": {
+   "penduduk": 66583,
+   "keluasan_km2": 3715,
+   "pengundi_pru15": 45871,
+   "pengundi_18_29": 13332,
+   "peratus_18_29": 29.1
+  },
+  "P.179": {
+   "penduduk": 86084,
+   "keluasan_km2": 3891,
+   "pengundi_pru15": 66517,
+   "pengundi_18_29": 21236,
+   "peratus_18_29": 31.9
+  },
+  "P.180": {
+   "penduduk": 129882,
+   "keluasan_km2": 2231,
+   "pengundi_pru15": 87588,
+   "pengundi_18_29": 30104,
+   "peratus_18_29": 34.4
+  },
+  "P.181": {
+   "penduduk": 50230,
+   "keluasan_km2": 2457,
+   "pengundi_pru15": 42045,
+   "pengundi_18_29": 12601,
+   "peratus_18_29": 30.0
+  },
+  "P.182": {
+   "penduduk": 82499,
+   "keluasan_km2": 8897,
+   "pengundi_pru15": 55672,
+   "pengundi_18_29": 21048,
+   "peratus_18_29": 37.8
+  },
+  "P.183": {
+   "penduduk": 101066,
+   "keluasan_km2": 7448,
+   "pengundi_pru15": 44727,
+   "pengundi_18_29": 15402,
+   "peratus_18_29": 34.4
+  },
+  "P.184": {
+   "penduduk": 171452,
+   "keluasan_km2": 930,
+   "pengundi_pru15": 72332,
+   "pengundi_18_29": 25126,
+   "peratus_18_29": 34.7
+  },
+  "P.185": {
+   "penduduk": 119698,
+   "keluasan_km2": 454,
+   "pengundi_pru15": 43916,
+   "pengundi_18_29": 13633,
+   "peratus_18_29": 31.0
+  },
+  "P.186": {
+   "penduduk": 121672,
+   "keluasan_km2": 23,
+   "pengundi_pru15": 55542,
+   "pengundi_18_29": 16054,
+   "peratus_18_29": 28.9
+  },
+  "P.187": {
+   "penduduk": 216087,
+   "keluasan_km2": 18068,
+   "pengundi_pru15": 44773,
+   "pengundi_18_29": 15413,
+   "peratus_18_29": 34.4
+  },
+  "P.188": {
+   "penduduk": 299550,
+   "keluasan_km2": 8594,
+   "pengundi_pru15": 100256,
+   "pengundi_18_29": 36628,
+   "peratus_18_29": 36.5
+  },
+  "P.189": {
+   "penduduk": 166587,
+   "keluasan_km2": 1126,
+   "pengundi_pru15": 72169,
+   "pengundi_18_29": 25337,
+   "peratus_18_29": 35.1
+  },
+  "P.190": {
+   "penduduk": 230531,
+   "keluasan_km2": 1332,
+   "pengundi_pru15": 87477,
+   "pengundi_18_29": 26334,
+   "peratus_18_29": 30.1
+  },
+  "P.191": {
+   "penduduk": 188656,
+   "keluasan_km2": 4551,
+   "pengundi_pru15": 83970,
+   "pengundi_18_29": 29148,
+   "peratus_18_29": 34.7
+  },
+  "P.192": {
+   "penduduk": 51434,
+   "keluasan_km2": 1481,
+   "pengundi_pru15": 47171,
+   "pengundi_18_29": 13174,
+   "peratus_18_29": 27.9
+  },
+  "P.193": {
+   "penduduk": 117751,
+   "keluasan_km2": 1501,
+   "pengundi_pru15": 79540,
+   "pengundi_18_29": 26493,
+   "peratus_18_29": 33.3
+  },
+  "P.194": {
+   "penduduk": 150813,
+   "keluasan_km2": 126,
+   "pengundi_pru15": 109809,
+   "pengundi_18_29": 34397,
+   "peratus_18_29": 31.3
+  },
+  "P.195": {
+   "penduduk": 116280,
+   "keluasan_km2": 35,
+   "pengundi_pru15": 109710,
+   "pengundi_18_29": 17670,
+   "peratus_18_29": 16.1
+  },
+  "P.196": {
+   "penduduk": 212217,
+   "keluasan_km2": 194,
+   "pengundi_pru15": 121009,
+   "pengundi_18_29": 35073,
+   "peratus_18_29": 29.0
+  },
+  "P.197": {
+   "penduduk": 158521,
+   "keluasan_km2": 745,
+   "pengundi_pru15": 82229,
+   "pengundi_18_29": 27618,
+   "peratus_18_29": 33.6
+  },
+  "P.198": {
+   "penduduk": 80780,
+   "keluasan_km2": 1328,
+   "pengundi_pru15": 79969,
+   "pengundi_18_29": 21721,
+   "peratus_18_29": 27.2
+  },
+  "P.199": {
+   "penduduk": 61744,
+   "keluasan_km2": 1463,
+   "pengundi_pru15": 65273,
+   "pengundi_18_29": 17110,
+   "peratus_18_29": 26.2
+  },
+  "P.200": {
+   "penduduk": 33694,
+   "keluasan_km2": 1031,
+   "pengundi_pru15": 32640,
+   "pengundi_18_29": 8616,
+   "peratus_18_29": 26.4
+  },
+  "P.201": {
+   "penduduk": 38339,
+   "keluasan_km2": 1990,
+   "pengundi_pru15": 43072,
+   "pengundi_18_29": 11558,
+   "peratus_18_29": 26.8
+  },
+  "P.202": {
+   "penduduk": 62863,
+   "keluasan_km2": 2678,
+   "pengundi_pru15": 50164,
+   "pengundi_18_29": 13453,
+   "peratus_18_29": 26.8
+  },
+  "P.203": {
+   "penduduk": 26780,
+   "keluasan_km2": 3294,
+   "pengundi_pru15": 28995,
+   "pengundi_18_29": 6789,
+   "peratus_18_29": 23.4
+  },
+  "P.204": {
+   "penduduk": 34630,
+   "keluasan_km2": 1398,
+   "pengundi_pru15": 41743,
+   "pengundi_18_29": 11168,
+   "peratus_18_29": 26.8
+  },
+  "P.205": {
+   "penduduk": 41339,
+   "keluasan_km2": 1666,
+   "pengundi_pru15": 44531,
+   "pengundi_18_29": 12177,
+   "peratus_18_29": 27.3
+  },
+  "P.206": {
+   "penduduk": 32768,
+   "keluasan_km2": 2024,
+   "pengundi_pru15": 32948,
+   "pengundi_18_29": 9665,
+   "peratus_18_29": 29.3
+  },
+  "P.207": {
+   "penduduk": 27388,
+   "keluasan_km2": 2206,
+   "pengundi_pru15": 28290,
+   "pengundi_18_29": 8396,
+   "peratus_18_29": 29.7
+  },
+  "P.208": {
+   "penduduk": 43119,
+   "keluasan_km2": 712,
+   "pengundi_pru15": 55018,
+   "pengundi_18_29": 13699,
+   "peratus_18_29": 24.9
+  },
+  "P.209": {
+   "penduduk": 35126,
+   "keluasan_km2": 2858,
+   "pengundi_pru15": 34850,
+   "pengundi_18_29": 9329,
+   "peratus_18_29": 26.8
+  },
+  "P.210": {
+   "penduduk": 24700,
+   "keluasan_km2": 2187,
+   "pengundi_pru15": 30988,
+   "pengundi_18_29": 7973,
+   "peratus_18_29": 25.7
+  },
+  "P.211": {
+   "penduduk": 104930,
+   "keluasan_km2": 722,
+   "pengundi_pru15": 87356,
+   "pengundi_18_29": 23646,
+   "peratus_18_29": 27.1
+  },
+  "P.212": {
+   "penduduk": 141574,
+   "keluasan_km2": 1399,
+   "pengundi_pru15": 105875,
+   "pengundi_18_29": 29182,
+   "peratus_18_29": 27.6
+  },
+  "P.213": {
+   "penduduk": 60805,
+   "keluasan_km2": 2985,
+   "pengundi_pru15": 46964,
+   "pengundi_18_29": 13380,
+   "peratus_18_29": 28.5
+  },
+  "P.214": {
+   "penduduk": 51335,
+   "keluasan_km2": 9193,
+   "pengundi_pru15": 45743,
+   "pengundi_18_29": 13386,
+   "peratus_18_29": 29.3
+  },
+  "P.215": {
+   "penduduk": 43981,
+   "keluasan_km2": 6331,
+   "pengundi_pru15": 45210,
+   "pengundi_18_29": 12520,
+   "peratus_18_29": 27.7
+  },
+  "P.216": {
+   "penduduk": 43394,
+   "keluasan_km2": 34080,
+   "pengundi_pru15": 43438,
+   "pengundi_18_29": 13148,
+   "peratus_18_29": 30.3
+  },
+  "P.217": {
+   "penduduk": 235099,
+   "keluasan_km2": 8300,
+   "pengundi_pru15": 113599,
+   "pengundi_18_29": 36759,
+   "peratus_18_29": 32.4
+  },
+  "P.218": {
+   "penduduk": 70984,
+   "keluasan_km2": 1576,
+   "pengundi_pru15": 58522,
+   "pengundi_18_29": 18052,
+   "peratus_18_29": 30.8
+  },
+  "P.219": {
+   "penduduk": 206125,
+   "keluasan_km2": 771,
+   "pengundi_pru15": 143229,
+   "pengundi_18_29": 41972,
+   "peratus_18_29": 29.3
+  },
+  "P.220": {
+   "penduduk": 63499,
+   "keluasan_km2": 22075,
+   "pengundi_pru15": 59535,
+   "pengundi_18_29": 15163,
+   "peratus_18_29": 25.5
+  },
+  "P.221": {
+   "penduduk": 45061,
+   "keluasan_km2": 4211,
+   "pengundi_pru15": 41999,
+   "pengundi_18_29": 11522,
+   "peratus_18_29": 27.4
+  },
+  "P.222": {
+   "penduduk": 36604,
+   "keluasan_km2": 3889,
+   "pengundi_pru15": 33655,
+   "pengundi_18_29": 9870,
+   "peratus_18_29": 29.3
+  },
+  "P.114": {
+   "penduduk": 106199,
+   "keluasan_km2": 12,
+   "pengundi_pru15": 94285,
+   "pengundi_18_29": 17929,
+   "peratus_18_29": 19.0
+  },
+  "P.115": {
+   "penduduk": 219132,
+   "keluasan_km2": 20,
+   "pengundi_pru15": 113863,
+   "pengundi_18_29": 29801,
+   "peratus_18_29": 26.2
+  },
+  "P.116": {
+   "penduduk": 215600,
+   "keluasan_km2": 16,
+   "pengundi_pru15": 120323,
+   "pengundi_18_29": 29549,
+   "peratus_18_29": 24.6
+  },
+  "P.117": {
+   "penduduk": 253715,
+   "keluasan_km2": 51,
+   "pengundi_pru15": 119652,
+   "pengundi_18_29": 28377,
+   "peratus_18_29": 23.7
+  },
+  "P.118": {
+   "penduduk": 147095,
+   "keluasan_km2": 16,
+   "pengundi_pru15": 95753,
+   "pengundi_18_29": 24635,
+   "peratus_18_29": 25.7
+  },
+  "P.119": {
+   "penduduk": 122096,
+   "keluasan_km2": 15,
+   "pengundi_pru15": 80747,
+   "pengundi_18_29": 17955,
+   "peratus_18_29": 22.2
+  },
+  "P.120": {
+   "penduduk": 120529,
+   "keluasan_km2": 21,
+   "pengundi_pru15": 79782,
+   "pengundi_18_29": 9771,
+   "peratus_18_29": 12.2
+  },
+  "P.121": {
+   "penduduk": 148094,
+   "keluasan_km2": 20,
+   "pengundi_pru15": 101828,
+   "pengundi_18_29": 20191,
+   "peratus_18_29": 19.8
+  },
+  "P.122": {
+   "penduduk": 322511,
+   "keluasan_km2": 31,
+   "pengundi_pru15": 124805,
+   "pengundi_18_29": 27435,
+   "peratus_18_29": 22.0
+  },
+  "P.123": {
+   "penduduk": 135823,
+   "keluasan_km2": 16,
+   "pengundi_pru15": 101184,
+   "pengundi_18_29": 17753,
+   "peratus_18_29": 17.5
+  },
+  "P.124": {
+   "penduduk": 191318,
+   "keluasan_km2": 25,
+   "pengundi_pru15": 119185,
+   "pengundi_18_29": 33056,
+   "peratus_18_29": 27.7
+  },
+  "P.125": {
+   "penduduk": 109202,
+   "keluasan_km2": 49,
+   "pengundi_pru15": 42881,
+   "pengundi_18_29": 12578,
+   "peratus_18_29": 29.3
+  },
+  "P.166": {
+   "penduduk": 95120,
+   "keluasan_km2": 96,
+   "pengundi_pru15": 44484,
+   "pengundi_18_29": 13707,
+   "peratus_18_29": 30.8
+  }
+ }
+}

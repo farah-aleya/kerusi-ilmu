@@ -88,6 +88,7 @@ See [TOOLS.md](TOOLS.md). Code: ILMUcode. Design direction, logo SVG and README 
 
 - Built with ILMUcode (YTL AI Labs) for ILMUcode: Jom Bina 2026; AI tutor uses the ILMU API (ilmu-mini-v3.3).
 - Map boundaries: Thevesh/analysis-election-msia (GitHub), simplified.
+- Seat statistics: DOSM Census 2020 and SPR PRU15 voter roll, compiled by Thevesh/analysis-election-msia.
 - State flags: Wikimedia Commons (public domain), see public/bendera/SUMBER.md.
 - News headlines: Google News RSS, linked to original media.
 - Fonts: Titillium Web and Oxanium via Google Fonts (SIL Open Font License).
