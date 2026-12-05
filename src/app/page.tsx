@@ -71,7 +71,7 @@ const angkaRows = [
 ];
 
 export default async function Home() {
-  const news = await getNewsItems();
+  const news = await getNewsItems(3, 1);
 
   return (
     <main>
@@ -266,9 +266,7 @@ export default async function Home() {
             Berita Pilihan Raya <span className="text-jalur-merah">Terkini</span>
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-kelabu-600 sm:text-lg">
-            Tajuk berita dikumpul secara automatik daripada pelbagai media.
-            Kerusi ILMU tidak menyunting atau menyokong mana-mana kandungan.
-            Sentiasa baca sumber asal.
+            Tajuk berita dikumpul secara automatik. Sentiasa baca sumber asal.
           </p>
           <Link
             href="/semak-dakwaan"
@@ -298,12 +296,18 @@ export default async function Home() {
                     {item.title}
                   </h3>
                   <span className="mt-auto pt-4 text-sm text-kelabu-600">
-                    {item.relativeDate}
+                    {`${item.dateLabel} · ${item.timeLabel}`}
                   </span>
                 </a>
               ))}
             </div>
           )}
+          <Link
+            href="/berita"
+            className="mt-10 inline-block border-2 border-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-jalur-biru hover:text-putih"
+          >
+            Lihat semua berita →
+          </Link>
         </div>
       </section>
 

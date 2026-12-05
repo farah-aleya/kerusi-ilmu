@@ -10,7 +10,7 @@ const belajarLinks = [
 const semakLinks = [
   { href: "/semak-dakwaan", label: "Semak Dakwaan" },
   { href: "/kuiz", label: "Kuiz" },
-  { href: "/#berita", label: "Berita" },
+  { href: "/berita", label: "Berita" },
 ];
 
 const sumberLinks = [

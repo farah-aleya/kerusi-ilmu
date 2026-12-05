@@ -13,7 +13,7 @@ const navItems = [
   { href: "/cara-mengundi", label: "Cara Mengundi" },
   { href: "/semak-dakwaan", label: "Semak Dakwaan" },
   { href: "/kuiz", label: "Kuiz" },
-  { href: "/#berita", label: "Berita" },
+  { href: "/berita", label: "Berita" },
 ];
 
 export default function Header() {
