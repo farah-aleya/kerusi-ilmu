@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import data from "@/data/isu-rekod.json";
+import ProfilPihak from "@/components/ProfilPihak";
 
 type Sumber = {
   nama: string;
@@ -157,6 +158,8 @@ export default function IsuRekod() {
       <p className="mt-4 text-sm uppercase tracking-wide text-kelabu-600">
         {isuRekod.label_pihak}
       </p>
+
+      <ProfilPihak />
 
       <div className="mt-4">
         {isuRekod.isu.map((isu) => {

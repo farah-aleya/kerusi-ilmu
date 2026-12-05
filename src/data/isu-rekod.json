@@ -9,14 +9,38 @@
   ],
   "dikemaskini": "2026-12-05",
   "pihak": [
-    { "kod": "BN", "nama": "Barisan Nasional" },
-    { "kod": "GPS", "nama": "Gabungan Parti Sarawak" },
-    { "kod": "GRS", "nama": "Gabungan Rakyat Sabah" },
-    { "kod": "MUDA", "nama": "Ikatan Demokratik Malaysia" },
-    { "kod": "PBM", "nama": "Parti Bangsa Malaysia" },
-    { "kod": "PH", "nama": "Pakatan Harapan" },
-    { "kod": "PN", "nama": "Perikatan Nasional" },
-    { "kod": "WARISAN", "nama": "Parti Warisan" }
+    {
+      "kod": "BN",
+      "nama": "Barisan Nasional"
+    },
+    {
+      "kod": "GPS",
+      "nama": "Gabungan Parti Sarawak"
+    },
+    {
+      "kod": "GRS",
+      "nama": "Gabungan Rakyat Sabah"
+    },
+    {
+      "kod": "MUDA",
+      "nama": "Ikatan Demokratik Malaysia"
+    },
+    {
+      "kod": "PBM",
+      "nama": "Parti Bangsa Malaysia"
+    },
+    {
+      "kod": "PH",
+      "nama": "Pakatan Harapan"
+    },
+    {
+      "kod": "PN",
+      "nama": "Perikatan Nasional"
+    },
+    {
+      "kod": "WARISAN",
+      "nama": "Parti Warisan"
+    }
   ],
   "isu": [
     {
@@ -27,26 +51,100 @@
         {
           "teks": "Pada 16 Julai 2019, Dewan Rakyat meluluskan pindaan Perlembagaan untuk menurunkan umur mengundi kepada 18 tahun. 211 Ahli Parlimen menyokong, tiada yang membantah.",
           "sumber": [
-            { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/484099" },
-            { "nama": "The Edge", "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill" }
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/484099"
+            },
+            {
+              "nama": "The Edge",
+              "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill"
+            }
           ]
         },
         {
           "teks": "Dewan Negara kemudian meluluskan pindaan yang sama.",
           "sumber": [
-            { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/485442" }
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/485442"
+            }
           ]
         }
       ],
       "rekod": [
-        { "pihak": "BN", "status": "rekod", "teks": "Ahli Parlimen BN mengundi menyokong pindaan Undi18 (2019).", "sumber": [ { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/484099" } ] },
-        { "pihak": "GPS", "status": "rekod", "teks": "Ahli Parlimen GPS mengundi menyokong pindaan Undi18 (2019).", "sumber": [ { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/484099" } ] },
-        { "pihak": "GRS", "status": "belum_wujud", "teks": "Gabungan ini ditubuhkan selepas undian 2019.", "sumber": [] },
-        { "pihak": "MUDA", "status": "belum_wujud", "teks": "Parti ini ditubuhkan selepas undian 2019.", "sumber": [] },
-        { "pihak": "PBM", "status": "belum_wujud", "teks": "Parti ini ditubuhkan selepas undian 2019.", "sumber": [] },
-        { "pihak": "PH", "status": "rekod", "teks": "Ahli Parlimen PH mengundi menyokong pindaan Undi18 (2019).", "sumber": [ { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/484099" } ] },
-        { "pihak": "PN", "status": "belum_wujud", "teks": "PN ditubuhkan selepas undian 2019. Ahli Parlimen PAS yang hadir mengundi menyokong.", "sumber": [ { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/484099" } ] },
-        { "pihak": "WARISAN", "status": "rekod", "teks": "Ahli Parlimen Warisan yang hadir mengundi menyokong pindaan Undi18 (2019).", "sumber": [ { "nama": "The Edge", "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill" } ] }
+        {
+          "pihak": "BN",
+          "status": "rekod",
+          "teks": "Ahli Parlimen BN mengundi menyokong pindaan Undi18 (2019).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/484099"
+            }
+          ]
+        },
+        {
+          "pihak": "GPS",
+          "status": "rekod",
+          "teks": "Ahli Parlimen GPS mengundi menyokong pindaan Undi18 (2019).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/484099"
+            }
+          ]
+        },
+        {
+          "pihak": "GRS",
+          "status": "belum_wujud",
+          "teks": "Gabungan ini ditubuhkan selepas undian 2019.",
+          "sumber": []
+        },
+        {
+          "pihak": "MUDA",
+          "status": "belum_wujud",
+          "teks": "Parti ini ditubuhkan selepas undian 2019.",
+          "sumber": []
+        },
+        {
+          "pihak": "PBM",
+          "status": "belum_wujud",
+          "teks": "Parti ini ditubuhkan selepas undian 2019.",
+          "sumber": []
+        },
+        {
+          "pihak": "PH",
+          "status": "rekod",
+          "teks": "Ahli Parlimen PH mengundi menyokong pindaan Undi18 (2019).",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/484099"
+            }
+          ]
+        },
+        {
+          "pihak": "PN",
+          "status": "belum_wujud",
+          "teks": "PN ditubuhkan selepas undian 2019. Ahli Parlimen PAS yang hadir mengundi menyokong.",
+          "sumber": [
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/484099"
+            }
+          ]
+        },
+        {
+          "pihak": "WARISAN",
+          "status": "rekod",
+          "teks": "Ahli Parlimen Warisan yang hadir mengundi menyokong pindaan Undi18 (2019).",
+          "sumber": [
+            {
+              "nama": "The Edge",
+              "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill"
+            }
+          ]
+        }
       ]
     },
     {
@@ -60,14 +158,77 @@
         }
       ],
       "rekod": [
-        { "pihak": "BN", "status": "rekod", "teks": "Janji: bayaran balik PTPTN mengikut pendapatan selepas setahun bekerja, dan pendidikan tinggi percuma untuk pelajar B40.", "sumber": [ { "nama": "Utusan Malaysia", "url": "https://www.utusan.com.my/berita/2022/11/tiada-janji-bulan-bintang" }, { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/643002" } ] },
-        { "pihak": "GPS", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "GRS", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "MUDA", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "PBM", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "PH", "status": "rekod", "teks": "Janji: penghapusan hutang PTPTN secara bersasar, dan lebih banyak biasiswa untuk pelajar B40.", "sumber": [ { "nama": "Sinar Harian", "url": "https://www.sinarharian.com.my/article/228931/berita/politik/ph-lancar-tawaran-harapan-pru15" } ] },
-        { "pihak": "PN", "status": "rekod", "teks": "Janji: diskaun 25% bayaran balik PTPTN untuk graduan ijazah dan diploma.", "sumber": [ { "nama": "The Rakyat Post", "url": "https://www.therakyatpost.com/trpbm/pru15/2022/11/09/pru15-perikatan-nasional-pn-tawar-pelbagai-manifesto-untuk-pikat-hati-rakyat/" }, { "nama": "Utusan Malaysia", "url": "https://www.utusan.com.my/nasional/2022/11/tawaran-diskaun-25-peratus-ptptn-realistik/" } ] },
-        { "pihak": "WARISAN", "status": "tiada_sumber", "teks": "", "sumber": [] }
+        {
+          "pihak": "BN",
+          "status": "rekod",
+          "teks": "Janji: bayaran balik PTPTN mengikut pendapatan selepas setahun bekerja, dan pendidikan tinggi percuma untuk pelajar B40.",
+          "sumber": [
+            {
+              "nama": "Utusan Malaysia",
+              "url": "https://www.utusan.com.my/berita/2022/11/tiada-janji-bulan-bintang"
+            },
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/643002"
+            }
+          ]
+        },
+        {
+          "pihak": "GPS",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "GRS",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "MUDA",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PBM",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PH",
+          "status": "rekod",
+          "teks": "Janji: penghapusan hutang PTPTN secara bersasar, dan lebih banyak biasiswa untuk pelajar B40.",
+          "sumber": [
+            {
+              "nama": "Sinar Harian",
+              "url": "https://www.sinarharian.com.my/article/228931/berita/politik/ph-lancar-tawaran-harapan-pru15"
+            }
+          ]
+        },
+        {
+          "pihak": "PN",
+          "status": "rekod",
+          "teks": "Janji: diskaun 25% bayaran balik PTPTN untuk graduan ijazah dan diploma.",
+          "sumber": [
+            {
+              "nama": "The Rakyat Post",
+              "url": "https://www.therakyatpost.com/trpbm/pru15/2022/11/09/pru15-perikatan-nasional-pn-tawar-pelbagai-manifesto-untuk-pikat-hati-rakyat/"
+            },
+            {
+              "nama": "Utusan Malaysia",
+              "url": "https://www.utusan.com.my/nasional/2022/11/tawaran-diskaun-25-peratus-ptptn-realistik/"
+            }
+          ]
+        },
+        {
+          "pihak": "WARISAN",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        }
       ]
     },
     {
@@ -78,14 +239,23 @@
         {
           "teks": "Kerajaan menguatkuasakan had umur ini mulai 1 Jun 2026 untuk platform yang mempunyai sekurang-kurangnya 8 juta pengguna.",
           "sumber": [
-            { "nama": "Dawn", "url": "https://www.dawn.com/news/2004358" },
-            { "nama": "Malaysiakini", "url": "https://www.malaysiakini.com/news/761516" }
+            {
+              "nama": "Dawn",
+              "url": "https://www.dawn.com/news/2004358"
+            },
+            {
+              "nama": "Malaysiakini",
+              "url": "https://www.malaysiakini.com/news/761516"
+            }
           ]
         },
         {
           "teks": "Akaun yang diuruskan oleh ibu bapa masih dibenarkan.",
           "sumber": [
-            { "nama": "Bernama", "url": "https://bernama.com/bm/am/news.php?id=2530494" }
+            {
+              "nama": "Bernama",
+              "url": "https://bernama.com/bm/am/news.php?id=2530494"
+            }
           ]
         },
         {
@@ -94,15 +264,224 @@
         }
       ],
       "rekod": [
-        { "pihak": "BN", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "GPS", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "GRS", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "MUDA", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "PBM", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "PH", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "PN", "status": "tiada_sumber", "teks": "", "sumber": [] },
-        { "pihak": "WARISAN", "status": "tiada_sumber", "teks": "", "sumber": [] }
+        {
+          "pihak": "BN",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "GPS",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "GRS",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "MUDA",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PBM",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PH",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "PN",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        },
+        {
+          "pihak": "WARISAN",
+          "status": "tiada_sumber",
+          "teks": "",
+          "sumber": []
+        }
       ]
     }
-  ]
+  ],
+  "profil": {
+    "tajuk": "Kenali pihak",
+    "setakat": "Maklumat setakat Disember 2026",
+    "nota_kerusi": "Kerusi Parlimen dimenangi dalam PRU15 (2022), termasuk kerusi yang diundi kemudian (Padang Serai dan Baram).",
+    "nota_parti_baharu": "Parti baharu selepas PRU15 tidak disenaraikan kerana tiada rekod PRU15.",
+    "sumber_kerusi": [
+      {
+        "nama": "SPR",
+        "url": "https://www.spr.gov.my/sites/default/files/KM%20BIL%2053%202022%20%20KEPUTUSAN%20%20PRU%20KE%2015%20BAHAGIAN%20PILIHAN%20RAYA%20PARLIMEN%20P017%20PADANG%20SERAI%20DAN%20N42%20TIOMAN%20PAHANG.pdf"
+      }
+    ],
+    "senarai": [
+      {
+        "pihak": "BN",
+        "jenis": "Gabungan",
+        "kawasan": null,
+        "anggota": [
+          "UMNO",
+          "MCA",
+          "MIC",
+          "PBRS",
+          "PPP"
+        ],
+        "ketua": "Ahmad Zahid Hamidi",
+        "jawatan_ketua": "Pengerusi",
+        "kerusi_pru15": 30,
+        "sumber": [
+          {
+            "nama": "Berita Harian",
+            "url": "https://www.bharian.com.my/amp/berita/nasional/2026/01/1498236/bhplus"
+          }
+        ]
+      },
+      {
+        "pihak": "GPS",
+        "jenis": "Gabungan",
+        "kawasan": "Sarawak",
+        "anggota": [
+          "PBB",
+          "SUPP",
+          "PRS",
+          "PDP"
+        ],
+        "ketua": "Abang Johari Openg",
+        "jawatan_ketua": "Pengerusi",
+        "kerusi_pru15": 23,
+        "sumber": [
+          {
+            "nama": "NST",
+            "url": "https://www.nst.com.my/amp/news/regional/2026/11/1585535/gps-names-11-newcomers-full-82-candidate-line-sarawak-polls"
+          }
+        ]
+      },
+      {
+        "pihak": "GRS",
+        "jenis": "Gabungan",
+        "kawasan": "Sabah",
+        "anggota": [
+          "Gagasan Rakyat",
+          "PBS",
+          "LDP",
+          "PHRS",
+          "Parti Cinta Sabah",
+          "UPKO"
+        ],
+        "ketua": "Hajiji Noor",
+        "jawatan_ketua": "Pengerusi",
+        "kerusi_pru15": 6,
+        "sumber": [
+          {
+            "nama": "Bernama",
+            "url": "https://www.bernama.com/bm/news.php?id=2570401"
+          }
+        ]
+      },
+      {
+        "pihak": "MUDA",
+        "jenis": "Parti",
+        "kawasan": null,
+        "anggota": [],
+        "ketua": "Amira Aisya Abd Aziz",
+        "jawatan_ketua": "Presiden",
+        "kerusi_pru15": 1,
+        "sumber": [
+          {
+            "nama": "Bernama",
+            "url": "https://bernama.com/en/news.php?id=2534540"
+          }
+        ]
+      },
+      {
+        "pihak": "PBM",
+        "jenis": "Parti",
+        "kawasan": "Sarawak",
+        "anggota": [],
+        "ketua": "Larry Sng",
+        "jawatan_ketua": "Presiden",
+        "kerusi_pru15": 1,
+        "sumber": [
+          {
+            "nama": "Berita Harian",
+            "url": "https://www.bharian.com.my/amp/berita/nasional/2026/09/1616081/bhplus"
+          }
+        ]
+      },
+      {
+        "pihak": "PH",
+        "jenis": "Gabungan",
+        "kawasan": null,
+        "anggota": [
+          "PKR",
+          "DAP",
+          "Amanah"
+        ],
+        "ketua": "Anwar Ibrahim",
+        "jawatan_ketua": "Pengerusi",
+        "kerusi_pru15": 81,
+        "sumber": [
+          {
+            "nama": "The Sun",
+            "url": "https://thesun.my/news/malaysia-news/politics/upko-exits-pakatan-harapan-over-sabah-rights-dispute/"
+          },
+          {
+            "nama": "Bernama",
+            "url": "https://bernama.com/radio/news.php?id=2633355"
+          }
+        ]
+      },
+      {
+        "pihak": "PN",
+        "jenis": "Gabungan",
+        "kawasan": null,
+        "anggota": [
+          "Bersatu",
+          "PAS",
+          "Gerakan",
+          "MIPP"
+        ],
+        "ketua": "Ahmad Samsuri Mokhtar",
+        "jawatan_ketua": "Pengerusi",
+        "kerusi_pru15": 74,
+        "sumber": [
+          {
+            "nama": "Malaysiakini",
+            "url": "https://www.malaysiakini.com/news/766542"
+          },
+          {
+            "nama": "Bernama",
+            "url": "https://www.bernama.com/en/news.php?id=2526364"
+          }
+        ]
+      },
+      {
+        "pihak": "WARISAN",
+        "jenis": "Parti",
+        "kawasan": "Sabah",
+        "anggota": [],
+        "ketua": "Mohd Shafie Apdal",
+        "jawatan_ketua": "Presiden",
+        "kerusi_pru15": 3,
+        "sumber": [
+          {
+            "nama": "The Star",
+            "url": "https://www.thestar.com.my/news/nation/2026/10/13/shafie-leiking-returned-unopposed-as-warisan-top-leaders"
+          }
+        ]
+      }
+    ]
+  }
 }
