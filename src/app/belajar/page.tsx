@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
 import PageTitleBand from "@/components/PageTitleBand";
 import IsuRekod from "@/components/IsuRekod";
+import SectionMenu from "@/components/SectionMenu";
 
 export const metadata: Metadata = {
   title: "Belajar",
@@ -64,6 +65,27 @@ const soalanCalon = [
   "Isu mana paling penting bagi anda: kos sara hidup, pendidikan, pekerjaan, alam sekitar, pengangkutan?",
 ];
 
+function JalurPembahagi() {
+  return (
+    <div className="flex h-1.5 w-full" aria-hidden>
+      <div className="w-1/3 bg-jalur-biru" />
+      <div className="w-1/3 bg-jalur-kuning" />
+      <div className="w-1/3 bg-jalur-merah" />
+    </div>
+  );
+}
+
+function Seterusnya({ href, nama }: { href: string; nama: string }) {
+  return (
+    <a
+      href={href}
+      className="mt-10 inline-block text-sm font-semibold text-jalur-biru underline decoration-jalur-merah"
+    >
+      Seterusnya: {nama} ↓
+    </a>
+  );
+}
+
 export default function Belajar() {
   return (
     <main>
@@ -76,13 +98,15 @@ export default function Belajar() {
         subtitle="Faham peranan wakil rakyat dan cara menilai calon."
       />
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        {/* Apa kerja Ahli Parlimen? */}
-        <section aria-labelledby="kerja-ap">
-          <h2
-            id="kerja-ap"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl"
-          >
+      <SectionMenu />
+
+      {/* Apa kerja Ahli Parlimen? */}
+      <section id="kerja-mp" className="scroll-mt-32 bg-putih py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 1 daripada 5
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Apa kerja <span className="text-jalur-merah">Ahli Parlimen?</span>
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -101,14 +125,19 @@ export default function Belajar() {
               </div>
             ))}
           </div>
-        </section>
+          <Seterusnya href="#mp-vs-adun" nama="MP vs ADUN" />
+        </div>
+      </section>
 
-        {/* Ahli Parlimen vs ADUN */}
-        <section aria-labelledby="ap-vs-adun" className="mt-12">
-          <h2
-            id="ap-vs-adun"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl"
-          >
+      <JalurPembahagi />
+
+      {/* Ahli Parlimen vs ADUN */}
+      <section id="mp-vs-adun" className="scroll-mt-32 bg-kelabu-50 py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 2 daripada 5
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Ahli Parlimen <span className="text-jalur-merah">vs ADUN</span>
           </h2>
           <div className="mt-6 overflow-x-auto border border-kelabu-200 bg-putih">
@@ -143,14 +172,19 @@ export default function Belajar() {
               </tbody>
             </table>
           </div>
-        </section>
+          <Seterusnya href="#kertas-undi" nama="Kertas undi" />
+        </div>
+      </section>
 
-        {/* Apa yang anda pilih dalam PRU16? */}
-        <section aria-labelledby="pilih-pru16" className="mt-12">
-          <h2
-            id="pilih-pru16"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl"
-          >
+      <JalurPembahagi />
+
+      {/* Apa yang anda pilih dalam PRU16? */}
+      <section id="kertas-undi" className="scroll-mt-32 bg-putih py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 3 daripada 5
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Apa yang anda pilih dalam{" "}
             <span className="text-jalur-merah">PRU16?</span>
           </h2>
@@ -161,17 +195,32 @@ export default function Belajar() {
               terakhir Ogos 2023), kecuali jika DUN dibubarkan serentak.
             </p>
           </div>
-        </section>
+          <Seterusnya href="#isu-rekod" nama="Isu dan rekod" />
+        </div>
+      </section>
 
-        {/* Isu & Rekod */}
-        <IsuRekod />
+      <JalurPembahagi />
 
-        {/* Bandingkan Calon */}
-        <section aria-labelledby="bandingkan-calon" className="mt-12">
-          <h2
-            id="bandingkan-calon"
-            className="text-2xl font-bold text-jalur-biru sm:text-3xl"
-          >
+      {/* Isu & Rekod */}
+      <div className="bg-kelabu-50 py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 4 daripada 5
+          </p>
+          <IsuRekod />
+          <Seterusnya href="#bandingkan-calon" nama="Bandingkan calon" />
+        </div>
+      </div>
+
+      <JalurPembahagi />
+
+      {/* Bandingkan Calon */}
+      <section id="bandingkan-calon" className="scroll-mt-32 bg-putih py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
+            Bahagian 5 daripada 5
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
             Bandingkan <span className="text-jalur-merah">Calon</span>
           </h2>
           <div className="mt-6 border border-kelabu-200 bg-kelabu-50 p-6 sm:p-8">
@@ -201,18 +250,22 @@ export default function Belajar() {
               ))}
             </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Seterusnya */}
-        <section className="mt-12 border-t border-kelabu-200 pt-6">
+      <JalurPembahagi />
+
+      {/* Seterusnya */}
+      <section className="bg-putih py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <Link
             href="/cara-mengundi"
             className="inline-block bg-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
           >
             Seterusnya: Cara Mengundi →
           </Link>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

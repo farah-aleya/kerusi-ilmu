@@ -145,7 +145,7 @@ export default function IsuRekod() {
   const [isuTerbuka, setIsuTerbuka] = useState<string | null>(null);
 
   return (
-    <section id="isu-rekod" aria-labelledby="isu-rekod-tajuk" className="mt-12">
+    <section id="isu-rekod" aria-labelledby="isu-rekod-tajuk" className="scroll-mt-32">
       <h2
         id="isu-rekod-tajuk"
         className="text-2xl font-bold text-jalur-biru sm:text-3xl"
