@@ -1,14 +1,30 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
+import {
+  Scale,
+  Calculator,
+  Mic,
+  Users,
+  Lock,
+  CheckCircle2,
+  ChevronDown,
+} from "lucide-react";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
+import kerusiParlimen from "@/data/kerusi-parlimen.json";
 
 type DaerahMengundi = {
   kod: string;
   nama: string;
   dun: string;
   parlimen: string;
+};
+
+type KerusiParlimen = {
+  kod: string;
+  nama: string;
+  negeri: string;
+  ahliParlimen: string | null;
 };
 
 const daerah: DaerahMengundi[] = (
@@ -19,45 +35,54 @@ const daerahSorted = [...daerah].sort((a, b) =>
   a.nama.localeCompare(b.nama, "ms"),
 );
 
+const kerusiDewanRakyat: KerusiParlimen[] = (
+  kerusiParlimen as { kerusi: KerusiParlimen[] }
+).kerusi;
+
 const TIADA_DALAM_SENARAI = "tiada-dalam-senarai";
 
 const negeriList = [
-  "Johor",
+  "Perlis",
   "Kedah",
   "Kelantan",
-  "Melaka",
-  "Negeri Sembilan",
-  "Pahang",
-  "Perak",
-  "Perlis",
+  "Terengganu",
   "Pulau Pinang",
+  "Perak",
+  "Pahang",
+  "Selangor",
+  "WP Kuala Lumpur",
+  "WP Putrajaya",
+  "Negeri Sembilan",
+  "Melaka",
+  "Johor",
+  "WP Labuan",
   "Sabah",
   "Sarawak",
-  "Selangor",
-  "Terengganu",
-  "WP Kuala Lumpur",
-  "WP Labuan",
-  "WP Putrajaya",
 ];
+
+const kerusiMengikutNegeri = negeriList.map((negeri) => ({
+  negeri,
+  kerusi: kerusiDewanRakyat.filter((k) => k.negeri === negeri),
+}));
 
 const adunRows = [
   {
     dun: "N25 Kajang",
     nama: "David Cheong Kian Young",
     parti: "PH-PKR",
-    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+    pilihan: "Dipilih: PRN Selangor 2023",
   },
   {
     dun: "N26 Sungai Ramal",
     nama: "Mohd Shafie Ngah",
     parti: "PN-PAS",
-    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+    pilihan: "Dipilih: PRN Selangor 2023",
   },
   {
     dun: "N27 Balakong",
     nama: "Wayne Ong Chun Wei",
     parti: "PH-DAP",
-    pilihan: "Dipilih: PRN Selangor, 12 Ogos 2023",
+    pilihan: "Dipilih: PRN Selangor 2023",
   },
 ];
 
@@ -125,6 +150,7 @@ export default function KerusiSayaContent() {
   const [negeri, setNegeri] = useState<string>("");
   const [pilihan, setPilihan] = useState<string>("");
   const [kilat, setKilat] = useState<boolean>(false);
+  const [negeriTerbuka, setNegeriTerbuka] = useState<string>("");
   const kadHasilRef = useRef<HTMLDivElement>(null);
   const kilatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -147,6 +173,15 @@ export default function KerusiSayaContent() {
         kadHasilRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     }
+  }
+
+  function bukaNegeriDiLayari(nilai: string) {
+    setNegeriTerbuka(nilai);
+    requestAnimationFrame(() => {
+      document
+        .getElementById("layari")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   const kilatKelas = kilat
@@ -196,7 +231,8 @@ export default function KerusiSayaContent() {
           <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
             <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
               Kerusi ILMU sedang dalam fasa perintis di P102 Bangi, Selangor.
-              Untuk {negeri}, semak kerusi anda di MySPR Semak.
+              Untuk {negeri}, lihat senarai kerusi di bawah atau semak kerusi
+              anda di MySPR Semak.
             </p>
             <a
               href="https://mysprsemak.spr.gov.my"
@@ -206,11 +242,23 @@ export default function KerusiSayaContent() {
             >
               Semak di MySPR Semak
             </a>
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => bukaNegeriDiLayari(negeri)}
+                className="text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+              >
+                Lihat kerusi di {negeri} ↓
+              </button>
+            </div>
           </div>
         )}
 
         {pilihSelangor && (
           <div className="mt-6">
+            <p className="text-sm text-kelabu-600">
+              Fasa perintis: carian kawasan hanya untuk P102 Bangi.
+            </p>
             <label
               htmlFor="pilih-kawasan"
               className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
@@ -388,10 +436,16 @@ export default function KerusiSayaContent() {
           id="wakil-anda"
           className="text-2xl font-bold text-jalur-biru sm:text-3xl"
         >
-          Siapa wakil anda{" "}
-          <span className="text-jalur-merah">
-            {adaHasil ? "?" : "sekarang?"}
-          </span>
+          {adaHasil ? (
+            <>
+              Siapa wakil <span className="text-jalur-merah">anda?</span>
+            </>
+          ) : (
+            <>
+              Siapa wakil di{" "}
+              <span className="text-jalur-merah">P102 Bangi?</span>
+            </>
+          )}
         </h2>
         {adaHasil ? (
           <>
@@ -425,7 +479,8 @@ export default function KerusiSayaContent() {
                   {adunRows.find((r) => r.dun === dipilih?.dun)?.parti ?? "-"}
                 </p>
                 <p className="mt-1 text-base text-kelabu-600">
-                  Dipilih: PRN Selangor, 12 Ogos 2023
+                  {adunRows.find((r) => r.dun === dipilih?.dun)?.pilihan ??
+                    "Dipilih: PRN Selangor 2023"}
                 </p>
               </div>
             </div>
@@ -484,7 +539,7 @@ export default function KerusiSayaContent() {
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
               <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-                Siapa wakil di P102 Bangi?
+                AHLI PARLIMEN · P102 BANGI
               </h3>
               <p className="mt-3 text-lg font-semibold text-jalur-biru">
                 Syahredzan Johan
@@ -537,6 +592,121 @@ export default function KerusiSayaContent() {
         )}
         <p className="mt-4 text-sm text-kelabu-600">
           Sumber: Parlimen Malaysia, Dewan Negeri Selangor.
+        </p>
+      </section>
+
+      {/* Layari mengikut negeri */}
+      <section id="layari" aria-labelledby="layari-negeri" className="mt-12">
+        <h2
+          id="layari-negeri"
+          className="text-2xl font-bold text-jalur-biru sm:text-3xl"
+        >
+          Layari mengikut <span className="text-jalur-merah">negeri</span>
+        </h2>
+        <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
+          Semua 222 kerusi Dewan Rakyat dan Ahli Parlimen semasa.
+        </p>
+
+        <div className="mt-6 space-y-3">
+          {kerusiMengikutNegeri.map(({ negeri: namaNegeri, kerusi }) => {
+            const terbuka = negeriTerbuka === namaNegeri;
+            return (
+              <div
+                key={namaNegeri}
+                className="border border-kelabu-200 bg-putih"
+              >
+                <button
+                  type="button"
+                  aria-expanded={terbuka}
+                  onClick={() => setNegeriTerbuka(terbuka ? "" : namaNegeri)}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-kelabu-50 sm:px-6"
+                >
+                  <span className="text-base font-semibold text-jalur-biru sm:text-lg">
+                    {namaNegeri}
+                    <span className="ml-2 text-sm font-normal text-kelabu-600">
+                      {kerusi.length} kerusi
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-jalur-biru transition-transform duration-300 ${
+                      terbuka ? "rotate-180" : ""
+                    }`}
+                    aria-hidden
+                  />
+                </button>
+                {terbuka && (
+                  <div className="grid grid-cols-1 gap-x-6 border-t border-kelabu-200 px-5 py-5 sm:grid-cols-2 sm:px-6">
+                    {kerusi.map((k) => {
+                      const perintis = k.kod === "P.102";
+                      return perintis ? (
+                        <button
+                          key={k.kod}
+                          type="button"
+                          onClick={() => {
+                            setNegeri("Selangor");
+                            setPilihan("");
+                            requestAnimationFrame(() => {
+                              document
+                                .getElementById("cari")
+                                ?.scrollIntoView({
+                                  behavior: "smooth",
+                                  block: "start",
+                                });
+                            });
+                          }}
+                          className="mb-3 flex items-start justify-between gap-3 border border-kelabu-200 bg-jalur-kuning p-4 text-left transition-colors hover:bg-[#ffd633]"
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold text-kelabu-600">
+                              {k.kod}
+                            </span>
+                            <span className="mt-1 block text-base font-semibold text-jalur-biru">
+                              {k.nama}
+                            </span>
+                            <span className="mt-1 block text-base text-kelabu-600">
+                              {k.ahliParlimen ?? "Kosong"}
+                            </span>
+                          </span>
+                          <span className="shrink-0 bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
+                            Perintis
+                          </span>
+                        </button>
+                      ) : (
+                        <div
+                          key={k.kod}
+                          className="mb-3 border-b border-kelabu-200 pb-3"
+                        >
+                          <p className="text-sm font-semibold text-kelabu-600">
+                            {k.kod}
+                          </p>
+                          <p className="mt-1 text-base font-semibold text-jalur-biru">
+                            {k.nama}
+                          </p>
+                          <p className="mt-1 text-base text-kelabu-600">
+                            {k.ahliParlimen ?? "Kosong"}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="mt-4 text-sm text-kelabu-600">
+          Sumber: senarai Ahli Dewan Rakyat Parlimen ke-15 (Wikipedia),
+          disemak 5 Disember 2026. Mungkin terdapat perubahan; rujuk{" "}
+          <a
+            href="https://www.parlimen.gov.my"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+          >
+            parlimen.gov.my
+          </a>
+          .
         </p>
       </section>
 

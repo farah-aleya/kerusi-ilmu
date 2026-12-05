@@ -1,0 +1,1338 @@
+{
+  "sumber": "Wikipedia: Members of the Dewan Rakyat, 15th Malaysian Parliament",
+  "disemak": "2026-12-05",
+  "kerusi": [
+    {
+      "kod": "P.001",
+      "nama": "Padang Besar",
+      "negeri": "Perlis",
+      "ahliParlimen": "Rushdan Rusmi"
+    },
+    {
+      "kod": "P.002",
+      "nama": "Kangar",
+      "negeri": "Perlis",
+      "ahliParlimen": "Zakri Hassan"
+    },
+    {
+      "kod": "P.003",
+      "nama": "Arau",
+      "negeri": "Perlis",
+      "ahliParlimen": "Shahidan Kassim"
+    },
+    {
+      "kod": "P.004",
+      "nama": "Langkawi",
+      "negeri": "Kedah",
+      "ahliParlimen": "Mohd Suhaimi Abdullah"
+    },
+    {
+      "kod": "P.005",
+      "nama": "Jerlun",
+      "negeri": "Kedah",
+      "ahliParlimen": "Abd Ghani Ahmad"
+    },
+    {
+      "kod": "P.006",
+      "nama": "Kubang Pasu",
+      "negeri": "Kedah",
+      "ahliParlimen": "Ku Abd Rahman Ku Ismail"
+    },
+    {
+      "kod": "P.007",
+      "nama": "Padang Terap",
+      "negeri": "Kedah",
+      "ahliParlimen": "Nurul Amin Hamid"
+    },
+    {
+      "kod": "P.008",
+      "nama": "Pokok Sena",
+      "negeri": "Kedah",
+      "ahliParlimen": "Ahmad Saad @ Yahaya"
+    },
+    {
+      "kod": "P.009",
+      "nama": "Alor Setar",
+      "negeri": "Kedah",
+      "ahliParlimen": "Afnan Hamimi Taib Azamudden"
+    },
+    {
+      "kod": "P.010",
+      "nama": "Kuala Kedah",
+      "negeri": "Kedah",
+      "ahliParlimen": "Ahmad Fakhruddin Fakhrurazi"
+    },
+    {
+      "kod": "P.011",
+      "nama": "Pendang",
+      "negeri": "Kedah",
+      "ahliParlimen": "Awang Hashim"
+    },
+    {
+      "kod": "P.012",
+      "nama": "Jerai",
+      "negeri": "Kedah",
+      "ahliParlimen": "Sabri Azit"
+    },
+    {
+      "kod": "P.013",
+      "nama": "Sik",
+      "negeri": "Kedah",
+      "ahliParlimen": "Ahmad Tarmizi Sulaiman"
+    },
+    {
+      "kod": "P.014",
+      "nama": "Merbok",
+      "negeri": "Kedah",
+      "ahliParlimen": "Mohd Nazri Abu Hassan"
+    },
+    {
+      "kod": "P.015",
+      "nama": "Sungai Petani",
+      "negeri": "Kedah",
+      "ahliParlimen": "Mohammed Taufiq Johari"
+    },
+    {
+      "kod": "P.016",
+      "nama": "Baling",
+      "negeri": "Kedah",
+      "ahliParlimen": "Hassan Saad"
+    },
+    {
+      "kod": "P.017",
+      "nama": "Padang Serai",
+      "negeri": "Kedah",
+      "ahliParlimen": "Azman Nasrudin"
+    },
+    {
+      "kod": "P.018",
+      "nama": "Kulim-Bandar Baharu",
+      "negeri": "Kedah",
+      "ahliParlimen": "Roslan Hashim"
+    },
+    {
+      "kod": "P.019",
+      "nama": "Tumpat",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Mumtaz Md Nawi"
+    },
+    {
+      "kod": "P.020",
+      "nama": "Pengkalan Chepa",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Ahmad Marzuk Shaary"
+    },
+    {
+      "kod": "P.021",
+      "nama": "Kota Bharu",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Takiyuddin Hassan"
+    },
+    {
+      "kod": "P.022",
+      "nama": "Pasir Mas",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Ahmad Fadhli Shaari"
+    },
+    {
+      "kod": "P.023",
+      "nama": "Rantau Panjang",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Siti Zailah Mohd Yusoff"
+    },
+    {
+      "kod": "P.024",
+      "nama": "Kubang Kerian",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Tuan Ibrahim Tuan Man"
+    },
+    {
+      "kod": "P.025",
+      "nama": "Bachok",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Mohd Syahir Che Sulaiman"
+    },
+    {
+      "kod": "P.026",
+      "nama": "Ketereh",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Khlir Mohd Nor"
+    },
+    {
+      "kod": "P.027",
+      "nama": "Tanah Merah",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Ikmal Hisham Abdul Aziz"
+    },
+    {
+      "kod": "P.028",
+      "nama": "Pasir Puteh",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Nik Muhammad Zawawi Salleh"
+    },
+    {
+      "kod": "P.029",
+      "nama": "Machang",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Wan Ahmad Fayhsal Wan Ahmad Kamal"
+    },
+    {
+      "kod": "P.030",
+      "nama": "Jeli",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Zahari Kechik"
+    },
+    {
+      "kod": "P.031",
+      "nama": "Kuala Krai",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Abdul Latiff Abdul Rahman"
+    },
+    {
+      "kod": "P.032",
+      "nama": "Gua Musang",
+      "negeri": "Kelantan",
+      "ahliParlimen": "Mohd Azizi Abu Naim"
+    },
+    {
+      "kod": "P.033",
+      "nama": "Besut",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Che Mohamad Zulkifly Jusoh"
+    },
+    {
+      "kod": "P.034",
+      "nama": "Setiu",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Shaharizukirnain Abdul Kadir"
+    },
+    {
+      "kod": "P.035",
+      "nama": "Kuala Nerus",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Alias Razak"
+    },
+    {
+      "kod": "P.036",
+      "nama": "Kuala Terengganu",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Ahmad Amzad Hashim"
+    },
+    {
+      "kod": "P.037",
+      "nama": "Marang",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Abdul Hadi Awang"
+    },
+    {
+      "kod": "P.038",
+      "nama": "Hulu Terengganu",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Rosol Wahid"
+    },
+    {
+      "kod": "P.039",
+      "nama": "Dungun",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Wan Hassan Mohd Ramli"
+    },
+    {
+      "kod": "P.040",
+      "nama": "Kemaman",
+      "negeri": "Terengganu",
+      "ahliParlimen": "Ahmad Samsuri Mokhtar"
+    },
+    {
+      "kod": "P.041",
+      "nama": "Kepala Batas",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Siti Mastura Muhammad"
+    },
+    {
+      "kod": "P.042",
+      "nama": "Tasek Gelugor",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Wan Saifulruddin Wan Jan"
+    },
+    {
+      "kod": "P.043",
+      "nama": "Bagan",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Lim Guan Eng"
+    },
+    {
+      "kod": "P.044",
+      "nama": "Permatang Pauh",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Muhammad Fawwaz Mohamad Jan"
+    },
+    {
+      "kod": "P.045",
+      "nama": "Bukit Mertajam",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Steven Sim Chee Keong"
+    },
+    {
+      "kod": "P.046",
+      "nama": "Batu Kawan",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Chow Kon Yeow"
+    },
+    {
+      "kod": "P.047",
+      "nama": "Nibong Tebal",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Fadhlina Sidek"
+    },
+    {
+      "kod": "P.048",
+      "nama": "Bukit Bendera",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Syerleena Abdul Rashid"
+    },
+    {
+      "kod": "P.049",
+      "nama": "Tanjong",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Lim Hui Ying"
+    },
+    {
+      "kod": "P.050",
+      "nama": "Jelutong",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Sanisvara Nethaji Rayer s/o Rajaji"
+    },
+    {
+      "kod": "P.051",
+      "nama": "Bukit Gelugor",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Ramkarpal Singh"
+    },
+    {
+      "kod": "P.052",
+      "nama": "Bayan Baru",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Sim Tze Tzin"
+    },
+    {
+      "kod": "P.053",
+      "nama": "Balik Pulau",
+      "negeri": "Pulau Pinang",
+      "ahliParlimen": "Muhammad Bakhtiar Wan Chik"
+    },
+    {
+      "kod": "P.054",
+      "nama": "Gerik",
+      "negeri": "Perak",
+      "ahliParlimen": "Fathul Huzir Ayob"
+    },
+    {
+      "kod": "P.055",
+      "nama": "Lenggong",
+      "negeri": "Perak",
+      "ahliParlimen": "Shamsul Anuar Nasarah"
+    },
+    {
+      "kod": "P.056",
+      "nama": "Larut",
+      "negeri": "Perak",
+      "ahliParlimen": "Hamzah Zainudin (Opposition Leader)"
+    },
+    {
+      "kod": "P.057",
+      "nama": "Parit Buntar",
+      "negeri": "Perak",
+      "ahliParlimen": "Mohd Misbahul Munir Masduki"
+    },
+    {
+      "kod": "P.058",
+      "nama": "Bagan Serai",
+      "negeri": "Perak",
+      "ahliParlimen": "Idris Ahmad"
+    },
+    {
+      "kod": "P.059",
+      "nama": "Bukit Gantang",
+      "negeri": "Perak",
+      "ahliParlimen": "Syed Abu Hussin Hafiz Syed Abdul Fasal"
+    },
+    {
+      "kod": "P.060",
+      "nama": "Taiping",
+      "negeri": "Perak",
+      "ahliParlimen": "Wong Kah Woh"
+    },
+    {
+      "kod": "P.061",
+      "nama": "Padang Rengas",
+      "negeri": "Perak",
+      "ahliParlimen": "Azahari Hasan"
+    },
+    {
+      "kod": "P.062",
+      "nama": "Sungai Siput",
+      "negeri": "Perak",
+      "ahliParlimen": "Kesavan Subramaniam"
+    },
+    {
+      "kod": "P.063",
+      "nama": "Tambun",
+      "negeri": "Perak",
+      "ahliParlimen": "Anwar Ibrahim (Prime Minister)"
+    },
+    {
+      "kod": "P.064",
+      "nama": "Ipoh Timor",
+      "negeri": "Perak",
+      "ahliParlimen": "Howard Lee Chuan How"
+    },
+    {
+      "kod": "P.065",
+      "nama": "Ipoh Barat",
+      "negeri": "Perak",
+      "ahliParlimen": "Kulasegaran Murugeson"
+    },
+    {
+      "kod": "P.066",
+      "nama": "Batu Gajah",
+      "negeri": "Perak",
+      "ahliParlimen": "Sivakumar Varatharaju Naidu"
+    },
+    {
+      "kod": "P.067",
+      "nama": "Kuala Kangsar",
+      "negeri": "Perak",
+      "ahliParlimen": "Iskandar Dzulkarnain Abdul Khalid"
+    },
+    {
+      "kod": "P.068",
+      "nama": "Beruas",
+      "negeri": "Perak",
+      "ahliParlimen": "Ngeh Koo Ham"
+    },
+    {
+      "kod": "P.069",
+      "nama": "Parit",
+      "negeri": "Perak",
+      "ahliParlimen": "Muhammad Ismi Mat Taib"
+    },
+    {
+      "kod": "P.070",
+      "nama": "Kampar",
+      "negeri": "Perak",
+      "ahliParlimen": "Chong Zhemin"
+    },
+    {
+      "kod": "P.071",
+      "nama": "Gopeng",
+      "negeri": "Perak",
+      "ahliParlimen": "Tan Kar Hing"
+    },
+    {
+      "kod": "P.072",
+      "nama": "Tapah",
+      "negeri": "Perak",
+      "ahliParlimen": "Saravanan Murugan"
+    },
+    {
+      "kod": "P.073",
+      "nama": "Pasir Salak",
+      "negeri": "Perak",
+      "ahliParlimen": "Jamaludin Yahya"
+    },
+    {
+      "kod": "P.074",
+      "nama": "Lumut",
+      "negeri": "Perak",
+      "ahliParlimen": "Nordin Ahmad Ismail"
+    },
+    {
+      "kod": "P.075",
+      "nama": "Bagan Datuk",
+      "negeri": "Perak",
+      "ahliParlimen": "Ahmad Zahid Hamidi (First Deputy Prime Minister)"
+    },
+    {
+      "kod": "P.076",
+      "nama": "Teluk Intan",
+      "negeri": "Perak",
+      "ahliParlimen": "Nga Kor Ming"
+    },
+    {
+      "kod": "P.077",
+      "nama": "Tanjong Malim",
+      "negeri": "Perak",
+      "ahliParlimen": "Chang Lih Kang"
+    },
+    {
+      "kod": "P.078",
+      "nama": "Cameron Highlands",
+      "negeri": "Pahang",
+      "ahliParlimen": "Ramli Mohd Nor (First Deputy Speaker)"
+    },
+    {
+      "kod": "P.079",
+      "nama": "Lipis",
+      "negeri": "Pahang",
+      "ahliParlimen": "Abdul Rahman Mohamad"
+    },
+    {
+      "kod": "P.080",
+      "nama": "Raub",
+      "negeri": "Pahang",
+      "ahliParlimen": "Chow Yu Hui"
+    },
+    {
+      "kod": "P.081",
+      "nama": "Jerantut",
+      "negeri": "Pahang",
+      "ahliParlimen": "Khairil Nizam Khirudin"
+    },
+    {
+      "kod": "P.082",
+      "nama": "Indera Mahkota",
+      "negeri": "Pahang",
+      "ahliParlimen": "Saifuddin Abdullah"
+    },
+    {
+      "kod": "P.083",
+      "nama": "Kuantan",
+      "negeri": "Pahang",
+      "ahliParlimen": "Wan Razali Wan Nor"
+    },
+    {
+      "kod": "P.084",
+      "nama": "Paya Besar",
+      "negeri": "Pahang",
+      "ahliParlimen": "Mohd Shahar Abdullah"
+    },
+    {
+      "kod": "P.085",
+      "nama": "Pekan",
+      "negeri": "Pahang",
+      "ahliParlimen": "Sh Mohmed Puzi Sh Ali"
+    },
+    {
+      "kod": "P.086",
+      "nama": "Maran",
+      "negeri": "Pahang",
+      "ahliParlimen": "Ismail Abdul Muttalib"
+    },
+    {
+      "kod": "P.087",
+      "nama": "Kuala Krau",
+      "negeri": "Pahang",
+      "ahliParlimen": "Kamal Ashaari"
+    },
+    {
+      "kod": "P.088",
+      "nama": "Temerloh",
+      "negeri": "Pahang",
+      "ahliParlimen": "Salamiah Mohd Nor"
+    },
+    {
+      "kod": "P.089",
+      "nama": "Bentong",
+      "negeri": "Pahang",
+      "ahliParlimen": "Young Syefura Othman"
+    },
+    {
+      "kod": "P.090",
+      "nama": "Bera",
+      "negeri": "Pahang",
+      "ahliParlimen": "Ismail Sabri Yaakob"
+    },
+    {
+      "kod": "P.091",
+      "nama": "Rompin",
+      "negeri": "Pahang",
+      "ahliParlimen": "Abdul Khalib Abdullah"
+    },
+    {
+      "kod": "P.092",
+      "nama": "Sabak Bernam",
+      "negeri": "Selangor",
+      "ahliParlimen": "Kalam Salan"
+    },
+    {
+      "kod": "P.093",
+      "nama": "Sungai Besar",
+      "negeri": "Selangor",
+      "ahliParlimen": "Muslimin Yahaya"
+    },
+    {
+      "kod": "P.094",
+      "nama": "Hulu Selangor",
+      "negeri": "Selangor",
+      "ahliParlimen": "Mohd Hasnizan Harun"
+    },
+    {
+      "kod": "P.095",
+      "nama": "Tanjong Karang",
+      "negeri": "Selangor",
+      "ahliParlimen": "Zulkafperi Hanapi"
+    },
+    {
+      "kod": "P.096",
+      "nama": "Kuala Selangor",
+      "negeri": "Selangor",
+      "ahliParlimen": "Dzulkefly Ahmad"
+    },
+    {
+      "kod": "P.097",
+      "nama": "Selayang",
+      "negeri": "Selangor",
+      "ahliParlimen": "William Leong Jee Keen"
+    },
+    {
+      "kod": "P.098",
+      "nama": "Gombak",
+      "negeri": "Selangor",
+      "ahliParlimen": "Amirudin Shari"
+    },
+    {
+      "kod": "P.099",
+      "nama": "Ampang",
+      "negeri": "Selangor",
+      "ahliParlimen": "Rodziah Ismail"
+    },
+    {
+      "kod": "P.100",
+      "nama": "Pandan",
+      "negeri": "Selangor",
+      "ahliParlimen": null
+    },
+    {
+      "kod": "P.101",
+      "nama": "Hulu Langat",
+      "negeri": "Selangor",
+      "ahliParlimen": "Mohd Sany Hamzan"
+    },
+    {
+      "kod": "P.102",
+      "nama": "Bangi",
+      "negeri": "Selangor",
+      "ahliParlimen": "Syahredzan Johan"
+    },
+    {
+      "kod": "P.103",
+      "nama": "Puchong",
+      "negeri": "Selangor",
+      "ahliParlimen": "Yeo Bee Yin"
+    },
+    {
+      "kod": "P.104",
+      "nama": "Subang",
+      "negeri": "Selangor",
+      "ahliParlimen": null
+    },
+    {
+      "kod": "P.105",
+      "nama": "Petaling Jaya",
+      "negeri": "Selangor",
+      "ahliParlimen": null
+    },
+    {
+      "kod": "P.106",
+      "nama": "Damansara",
+      "negeri": "Selangor",
+      "ahliParlimen": "Gobind Singh Deo"
+    },
+    {
+      "kod": "P.107",
+      "nama": "Sungai Buloh",
+      "negeri": "Selangor",
+      "ahliParlimen": "Ramanan Ramakrishnan"
+    },
+    {
+      "kod": "P.108",
+      "nama": "Shah Alam",
+      "negeri": "Selangor",
+      "ahliParlimen": "Azli Yusof"
+    },
+    {
+      "kod": "P.109",
+      "nama": "Kapar",
+      "negeri": "Selangor",
+      "ahliParlimen": "Halimah Ali"
+    },
+    {
+      "kod": "P.110",
+      "nama": "Klang",
+      "negeri": "Selangor",
+      "ahliParlimen": "Ganabatirau Veraman"
+    },
+    {
+      "kod": "P.111",
+      "nama": "Kota Raja",
+      "negeri": "Selangor",
+      "ahliParlimen": "Mohamad Sabu"
+    },
+    {
+      "kod": "P.112",
+      "nama": "Kuala Langat",
+      "negeri": "Selangor",
+      "ahliParlimen": "Ahmad Yunus Hairi"
+    },
+    {
+      "kod": "P.113",
+      "nama": "Sepang",
+      "negeri": "Selangor",
+      "ahliParlimen": "Aiman Athirah Sabu"
+    },
+    {
+      "kod": "P.114",
+      "nama": "Kepong",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Lim Lip Eng"
+    },
+    {
+      "kod": "P.115",
+      "nama": "Batu",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Prabakaran Parameswaran"
+    },
+    {
+      "kod": "P.116",
+      "nama": "Wangsa Maju",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Zahir Hassan"
+    },
+    {
+      "kod": "P.117",
+      "nama": "Segambut",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Hannah Yeoh Tseow Suan"
+    },
+    {
+      "kod": "P.118",
+      "nama": "Setiawangsa",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": null
+    },
+    {
+      "kod": "P.119",
+      "nama": "Titiwangsa",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Johari Abdul Ghani"
+    },
+    {
+      "kod": "P.120",
+      "nama": "Bukit Bintang",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Fong Kui Lun"
+    },
+    {
+      "kod": "P.121",
+      "nama": "Lembah Pantai",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Ahmad Fahmi Mohamed Fadzil"
+    },
+    {
+      "kod": "P.122",
+      "nama": "Seputeh",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Teresa Kok Suh Sim"
+    },
+    {
+      "kod": "P.123",
+      "nama": "Cheras",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Tan Kok Wai"
+    },
+    {
+      "kod": "P.124",
+      "nama": "Bandar Tun Razak",
+      "negeri": "WP Kuala Lumpur",
+      "ahliParlimen": "Wan Azizah Wan Ismail"
+    },
+    {
+      "kod": "P.125",
+      "nama": "Putrajaya",
+      "negeri": "WP Putrajaya",
+      "ahliParlimen": "Mohd Radzi Md Jidin"
+    },
+    {
+      "kod": "P.126",
+      "nama": "Jelebu",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Jalaluddin Alias"
+    },
+    {
+      "kod": "P.127",
+      "nama": "Jempol",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Shamshulkahar Mohd Deli"
+    },
+    {
+      "kod": "P.128",
+      "nama": "Seremban",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Loke Siew Fook"
+    },
+    {
+      "kod": "P.129",
+      "nama": "Kuala Pilah",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Adnan Abu Hassan"
+    },
+    {
+      "kod": "P.130",
+      "nama": "Rasah",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Cha Kee Chin"
+    },
+    {
+      "kod": "P.131",
+      "nama": "Rembau",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Mohamad Hasan"
+    },
+    {
+      "kod": "P.132",
+      "nama": "Port Dickson",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Aminuddin Harun"
+    },
+    {
+      "kod": "P.133",
+      "nama": "Tampin",
+      "negeri": "Negeri Sembilan",
+      "ahliParlimen": "Mohd Isam Mohd Isa"
+    },
+    {
+      "kod": "P.134",
+      "nama": "Masjid Tanah",
+      "negeri": "Melaka",
+      "ahliParlimen": "Mas Ermieyati Samsudin"
+    },
+    {
+      "kod": "P.135",
+      "nama": "Alor Gajah",
+      "negeri": "Melaka",
+      "ahliParlimen": "Adly Zahari"
+    },
+    {
+      "kod": "P.136",
+      "nama": "Tangga Batu",
+      "negeri": "Melaka",
+      "ahliParlimen": "Bakri Jamaluddin"
+    },
+    {
+      "kod": "P.137",
+      "nama": "Hang Tuah Jaya",
+      "negeri": "Melaka",
+      "ahliParlimen": "Adam Adli Abdul Halim"
+    },
+    {
+      "kod": "P.138",
+      "nama": "Kota Melaka",
+      "negeri": "Melaka",
+      "ahliParlimen": "Khoo Poay Tiong"
+    },
+    {
+      "kod": "P.139",
+      "nama": "Jasin",
+      "negeri": "Melaka",
+      "ahliParlimen": "Zulkifli Ismail"
+    },
+    {
+      "kod": "P.140",
+      "nama": "Segamat",
+      "negeri": "Johor",
+      "ahliParlimen": "Yuneswaran Ramaraj"
+    },
+    {
+      "kod": "P.141",
+      "nama": "Sekijang",
+      "negeri": "Johor",
+      "ahliParlimen": "Zaliha Mustafa"
+    },
+    {
+      "kod": "P.142",
+      "nama": "Labis",
+      "negeri": "Johor",
+      "ahliParlimen": "Pang Hok Liong"
+    },
+    {
+      "kod": "P.143",
+      "nama": "Pagoh",
+      "negeri": "Johor",
+      "ahliParlimen": "Muhyiddin Yassin"
+    },
+    {
+      "kod": "P.144",
+      "nama": "Ledang",
+      "negeri": "Johor",
+      "ahliParlimen": "Syed Ibrahim Syed Noh"
+    },
+    {
+      "kod": "P.145",
+      "nama": "Bakri",
+      "negeri": "Johor",
+      "ahliParlimen": "Tan Hong Pin"
+    },
+    {
+      "kod": "P.146",
+      "nama": "Muar",
+      "negeri": "Johor",
+      "ahliParlimen": "Syed Saddiq Syed Abdul Rahman"
+    },
+    {
+      "kod": "P.147",
+      "nama": "Parit Sulong",
+      "negeri": "Johor",
+      "ahliParlimen": "Noraini Ahmad"
+    },
+    {
+      "kod": "P.148",
+      "nama": "Ayer Hitam",
+      "negeri": "Johor",
+      "ahliParlimen": "Wee Ka Siong"
+    },
+    {
+      "kod": "P.149",
+      "nama": "Sri Gading",
+      "negeri": "Johor",
+      "ahliParlimen": "Aminolhuda Hassan"
+    },
+    {
+      "kod": "P.150",
+      "nama": "Batu Pahat",
+      "negeri": "Johor",
+      "ahliParlimen": "Onn Abu Bakar"
+    },
+    {
+      "kod": "P.151",
+      "nama": "Simpang Renggam",
+      "negeri": "Johor",
+      "ahliParlimen": "Hasni Mohammad"
+    },
+    {
+      "kod": "P.152",
+      "nama": "Kluang",
+      "negeri": "Johor",
+      "ahliParlimen": "Wong Shu Qi"
+    },
+    {
+      "kod": "P.153",
+      "nama": "Sembrong",
+      "negeri": "Johor",
+      "ahliParlimen": "Hishammuddin Hussein"
+    },
+    {
+      "kod": "P.154",
+      "nama": "Mersing",
+      "negeri": "Johor",
+      "ahliParlimen": "Muhammad Islahuddin Abas"
+    },
+    {
+      "kod": "P.155",
+      "nama": "Tenggara",
+      "negeri": "Johor",
+      "ahliParlimen": "Manndzri Nasib"
+    },
+    {
+      "kod": "P.156",
+      "nama": "Kota Tinggi",
+      "negeri": "Johor",
+      "ahliParlimen": "Mohamed Khaled Nordin"
+    },
+    {
+      "kod": "P.157",
+      "nama": "Pengerang",
+      "negeri": "Johor",
+      "ahliParlimen": "Azalina Othman Said"
+    },
+    {
+      "kod": "P.158",
+      "nama": "Tebrau",
+      "negeri": "Johor",
+      "ahliParlimen": "Jimmy Puah Wee Tse"
+    },
+    {
+      "kod": "P.159",
+      "nama": "Pasir Gudang",
+      "negeri": "Johor",
+      "ahliParlimen": "Hassan Abdul Karim"
+    },
+    {
+      "kod": "P.160",
+      "nama": "Johor Bahru",
+      "negeri": "Johor",
+      "ahliParlimen": "Akmal Nasrullah Mohd Nasir"
+    },
+    {
+      "kod": "P.161",
+      "nama": "Pulai",
+      "negeri": "Johor",
+      "ahliParlimen": "Suhaizan Kayat"
+    },
+    {
+      "kod": "P.162",
+      "nama": "Iskandar Puteri",
+      "negeri": "Johor",
+      "ahliParlimen": "Liew Chin Tong"
+    },
+    {
+      "kod": "P.163",
+      "nama": "Kulai",
+      "negeri": "Johor",
+      "ahliParlimen": "Teo Nie Ching"
+    },
+    {
+      "kod": "P.164",
+      "nama": "Pontian",
+      "negeri": "Johor",
+      "ahliParlimen": "Ahmad Maslan"
+    },
+    {
+      "kod": "P.165",
+      "nama": "Tanjung Piai",
+      "negeri": "Johor",
+      "ahliParlimen": "Wee Jeck Seng"
+    },
+    {
+      "kod": "P.166",
+      "nama": "Labuan",
+      "negeri": "WP Labuan",
+      "ahliParlimen": "Suhaili Abdul Rahman"
+    },
+    {
+      "kod": "P.167",
+      "nama": "Kudat",
+      "negeri": "Sabah",
+      "ahliParlimen": "Verdon Bahanda"
+    },
+    {
+      "kod": "P.168",
+      "nama": "Kota Marudu",
+      "negeri": "Sabah",
+      "ahliParlimen": "Wetrom Bahanda"
+    },
+    {
+      "kod": "P.169",
+      "nama": "Kota Belud",
+      "negeri": "Sabah",
+      "ahliParlimen": "Isnaraissah Munirah Majilis"
+    },
+    {
+      "kod": "P.170",
+      "nama": "Tuaran",
+      "negeri": "Sabah",
+      "ahliParlimen": "Wilfred Madius Tangau"
+    },
+    {
+      "kod": "P.171",
+      "nama": "Sepanggar",
+      "negeri": "Sabah",
+      "ahliParlimen": "Mustapha @ Mohd Yunus Sakmud"
+    },
+    {
+      "kod": "P.172",
+      "nama": "Kota Kinabalu",
+      "negeri": "Sabah",
+      "ahliParlimen": "Chan Foong Hin"
+    },
+    {
+      "kod": "P.173",
+      "nama": "Putatan",
+      "negeri": "Sabah",
+      "ahliParlimen": "Shahelmey Yahya"
+    },
+    {
+      "kod": "P.174",
+      "nama": "Penampang",
+      "negeri": "Sabah",
+      "ahliParlimen": "Ewon Benedick"
+    },
+    {
+      "kod": "P.175",
+      "nama": "Papar",
+      "negeri": "Sabah",
+      "ahliParlimen": "Armizan Mohd Ali"
+    },
+    {
+      "kod": "P.176",
+      "nama": "Kimanis",
+      "negeri": "Sabah",
+      "ahliParlimen": "Mohamad Alamin"
+    },
+    {
+      "kod": "P.177",
+      "nama": "Beaufort",
+      "negeri": "Sabah",
+      "ahliParlimen": "Siti Aminah Aching"
+    },
+    {
+      "kod": "P.178",
+      "nama": "Sipitang",
+      "negeri": "Sabah",
+      "ahliParlimen": "Matbali Musah"
+    },
+    {
+      "kod": "P.179",
+      "nama": "Ranau",
+      "negeri": "Sabah",
+      "ahliParlimen": "Jonathan Yasin"
+    },
+    {
+      "kod": "P.180",
+      "nama": "Keningau",
+      "negeri": "Sabah",
+      "ahliParlimen": "Jeffrey Kitingan"
+    },
+    {
+      "kod": "P.181",
+      "nama": "Tenom",
+      "negeri": "Sabah",
+      "ahliParlimen": "Riduan Rubin"
+    },
+    {
+      "kod": "P.182",
+      "nama": "Pensiangan",
+      "negeri": "Sabah",
+      "ahliParlimen": "Arthur Joseph Kurup"
+    },
+    {
+      "kod": "P.183",
+      "nama": "Beluran",
+      "negeri": "Sabah",
+      "ahliParlimen": "Ronald Kiandee"
+    },
+    {
+      "kod": "P.184",
+      "nama": "Libaran",
+      "negeri": "Sabah",
+      "ahliParlimen": "Suhaimi Nasir"
+    },
+    {
+      "kod": "P.185",
+      "nama": "Batu Sapi",
+      "negeri": "Sabah",
+      "ahliParlimen": "Khairul Firdaus Akbar Khan"
+    },
+    {
+      "kod": "P.186",
+      "nama": "Sandakan",
+      "negeri": "Sabah",
+      "ahliParlimen": "Vivian Wong Shir Yee"
+    },
+    {
+      "kod": "P.187",
+      "nama": "Kinabatangan",
+      "negeri": "Sabah",
+      "ahliParlimen": "Mohd Kurniawan Naim Moktar"
+    },
+    {
+      "kod": "P.188",
+      "nama": "Lahad Datu",
+      "negeri": "Sabah",
+      "ahliParlimen": "Mohammad Yusof Apdal"
+    },
+    {
+      "kod": "P.189",
+      "nama": "Semporna",
+      "negeri": "Sabah",
+      "ahliParlimen": "Mohd Shafie Apdal"
+    },
+    {
+      "kod": "P.190",
+      "nama": "Tawau",
+      "negeri": "Sabah",
+      "ahliParlimen": "Lo Su Fui"
+    },
+    {
+      "kod": "P.191",
+      "nama": "Kalabakan",
+      "negeri": "Sabah",
+      "ahliParlimen": "Andi Muhammad Suryady Bandy"
+    },
+    {
+      "kod": "P.192",
+      "nama": "Mas Gading",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Mordi Bimol"
+    },
+    {
+      "kod": "P.193",
+      "nama": "Santubong",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Nancy Shukri"
+    },
+    {
+      "kod": "P.194",
+      "nama": "Petra Jaya",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Fadillah Yusof (Second Deputy Prime Minister)"
+    },
+    {
+      "kod": "P.195",
+      "nama": "Bandar Kuching",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Kelvin Yii Lee Wuen"
+    },
+    {
+      "kod": "P.196",
+      "nama": "Stampin",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Chong Chieng Jen"
+    },
+    {
+      "kod": "P.197",
+      "nama": "Kota Samarahan",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Rubiah Wang"
+    },
+    {
+      "kod": "P.198",
+      "nama": "Puncak Borneo",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Willie Mongin"
+    },
+    {
+      "kod": "P.199",
+      "nama": "Serian",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Richard Riot Jaem"
+    },
+    {
+      "kod": "P.200",
+      "nama": "Batang Sadong",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Rodiyah Sapiee"
+    },
+    {
+      "kod": "P.201",
+      "nama": "Batang Lupar",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Mohamad Shafizan Kepli"
+    },
+    {
+      "kod": "P.202",
+      "nama": "Sri Aman",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Doris Sophia Brodi"
+    },
+    {
+      "kod": "P.203",
+      "nama": "Lubok Antu",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Roy Angau Gingkoi"
+    },
+    {
+      "kod": "P.204",
+      "nama": "Betong",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Richard Rapu"
+    },
+    {
+      "kod": "P.205",
+      "nama": "Saratok",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Ali Biju"
+    },
+    {
+      "kod": "P.206",
+      "nama": "Tanjong Manis",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Yusuf Abd Wahab"
+    },
+    {
+      "kod": "P.207",
+      "nama": "Igan",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Ahmad Johnie Zawawi"
+    },
+    {
+      "kod": "P.208",
+      "nama": "Sarikei",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Huang Tiong Sii"
+    },
+    {
+      "kod": "P.209",
+      "nama": "Julau",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Larry Sng Wei Shien"
+    },
+    {
+      "kod": "P.210",
+      "nama": "Kanowit",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Aaron Ago Dagang"
+    },
+    {
+      "kod": "P.211",
+      "nama": "Lanang",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Alice Lau Kiong Yieng (Deputy Speaker)"
+    },
+    {
+      "kod": "P.212",
+      "nama": "Sibu",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Oscar Ling Chai Yew"
+    },
+    {
+      "kod": "P.213",
+      "nama": "Mukah",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Hanifah Hajar Taib"
+    },
+    {
+      "kod": "P.214",
+      "nama": "Selangau",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Edwin Banta"
+    },
+    {
+      "kod": "P.215",
+      "nama": "Kapit",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Alexander Nanta Linggi"
+    },
+    {
+      "kod": "P.216",
+      "nama": "Hulu Rajang",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Wilson Ugak Kumbong"
+    },
+    {
+      "kod": "P.217",
+      "nama": "Bintulu",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Tiong King Sing"
+    },
+    {
+      "kod": "P.218",
+      "nama": "Sibuti",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Lukanisman Awang Sauni"
+    },
+    {
+      "kod": "P.219",
+      "nama": "Miri",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Chiew Choon Man"
+    },
+    {
+      "kod": "P.220",
+      "nama": "Baram",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Anyi Ngau"
+    },
+    {
+      "kod": "P.221",
+      "nama": "Limbang",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Hasbi Habibollah"
+    },
+    {
+      "kod": "P.222",
+      "nama": "Lawas",
+      "negeri": "Sarawak",
+      "ahliParlimen": "Henry Sum Agong"
+    }
+  ]
+}
