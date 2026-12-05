@@ -184,15 +184,33 @@ export default async function Home() {
       {/* Untuk siapa Kerusi ILMU? */}
       <section aria-labelledby="untuk-siapa">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-20">
-          <div className="flex justify-center lg:justify-start">
-            <Image
-              src="/pelajar.svg"
-              alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
-              width={360}
-              height={300}
-              priority
-              className="h-auto w-[260px] lg:w-[360px]"
+          <div className="relative mx-auto aspect-square w-full max-w-[360px] lg:max-w-[520px]">
+            <div
+              aria-hidden
+              className="absolute inset-0 rounded-full bg-kelabu-50"
             />
+            <div
+              aria-hidden
+              className="absolute inset-[12%] rounded-full border-2 border-dashed border-kelabu-200"
+            />
+            <div
+              aria-hidden
+              className="absolute top-[6%] right-[6%] h-10 w-10 rotate-12 bg-jalur-kuning"
+            />
+            <div
+              aria-hidden
+              className="absolute bottom-[6%] left-[6%] h-4 w-4 rounded-full bg-jalur-merah"
+            />
+            <div className="relative z-10 flex h-full w-full items-center justify-center">
+              <Image
+                src="/pelajar.svg"
+                alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
+                width={520}
+                height={433}
+                priority
+                className="h-auto w-full"
+              />
+            </div>
           </div>
           <div>
             <h2

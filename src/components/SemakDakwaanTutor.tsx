@@ -176,10 +176,11 @@ export default function SemakDakwaanTutor() {
           memberi jawapan benar atau palsu.
         </p>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+        <div className="mt-6 bg-kelabu-50 p-4 sm:p-6">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
           {/* Kolum kiri: input, melekat semasa skrol */}
           <div className="lg:sticky lg:top-24">
-            <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
+            <div className="border-2 border-jalur-biru border-t-[6px] border-t-jalur-kuning bg-putih p-6 shadow-[8px_8px_0_0_#E5E7EB] sm:p-8">
               <label
                 htmlFor="dakwaan"
                 className="block text-sm font-semibold text-jalur-biru"
@@ -194,7 +195,7 @@ export default function SemakDakwaanTutor() {
                 onChange={(e) => setDakwaan(e.target.value)}
                 placeholder="Tampal mesej tular di sini…"
                 aria-describedby="dakwaan-bilang"
-                className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none sm:text-lg"
+                className="mt-3 w-full min-h-40 border-2 border-jalur-kuning bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:ring-4 focus:ring-jalur-kuning/40 focus:outline-none sm:text-lg"
               />
               <p
                 id="dakwaan-bilang"
@@ -458,6 +459,7 @@ export default function SemakDakwaanTutor() {
                 ))}
               </ol>
             </section>
+          </div>
           </div>
         </div>
       </section>

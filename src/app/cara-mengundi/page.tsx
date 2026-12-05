@@ -78,7 +78,7 @@ export default function CaraMengundi() {
                 <span className="w-12 shrink-0 text-left text-4xl font-bold text-jalur-merah sm:text-5xl">
                   {i + 1}
                 </span>
-                <div className="border border-kelabu-200 bg-putih p-5 sm:p-6">
+                <div className="border border-kelabu-200 bg-putih p-5 shadow-[6px_6px_0_0_#E5E7EB] sm:p-6">
                   <h3 className="text-xl font-bold text-jalur-biru sm:text-xl">
                     {step.title}
                   </h3>
@@ -114,7 +114,7 @@ export default function CaraMengundi() {
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Card 1: Undi terbanyak menang */}
-            <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
+            <div className="border border-kelabu-200 bg-putih p-6 shadow-[6px_6px_0_0_#E5E7EB] sm:p-8">
               <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
                 Undi terbanyak menang
               </h3>
@@ -157,7 +157,7 @@ export default function CaraMengundi() {
             </div>
 
             {/* Card 2: Membentuk kerajaan */}
-            <div className="border border-kelabu-200 bg-putih p-6 sm:p-8">
+            <div className="border border-kelabu-200 bg-putih p-6 shadow-[6px_6px_0_0_#E5E7EB] sm:p-8">
               <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
                 Membentuk kerajaan
               </h3>
