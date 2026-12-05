@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Kerusi ILMU",
   },
   description:
-    "Platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16-19 tahun. Liputan penuh: Selangor, Kuala Lumpur dan Putrajaya.",
+    "Platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16-19 tahun. Liputan semua 222 kerusi Parlimen dan ADUN setiap negeri.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

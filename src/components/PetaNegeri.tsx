@@ -14,7 +14,23 @@ const peta = petaNegeri as PetaData;
 const [VX, VY, VW, VH] = peta.viewBox.split(" ").map(Number);
 const NISBAH = VW / VH; // 1000:383
 
-const LIPUTAN_PENUH = ["Selangor", "WP Kuala Lumpur", "WP Putrajaya"];
+const LIPUTAN_PENUH = [
+  "Perlis",
+  "Kedah",
+  "Kelantan",
+  "Terengganu",
+  "Pulau Pinang",
+  "Perak",
+  "Pahang",
+  "Selangor",
+  "WP Kuala Lumpur",
+  "WP Putrajaya",
+  "Negeri Sembilan",
+  "Melaka",
+  "Johor",
+  "WP Labuan",
+  "Sabah",
+];
 
 const PILLS: {
   nama: string;
@@ -374,7 +390,8 @@ export default function PetaNegeri({
             className="inline-block h-3 w-3 border border-kelabu-200"
             style={{ backgroundColor: "#B8BCD9" }}
           />
-          Liputan penuh (Ahli Parlimen dan ADUN)
+          Ahli Parlimen dan ADUN (atau Ahli Parlimen sahaja di Wilayah
+          Persekutuan)
         </span>
         <span className="flex items-center gap-2">
           <span
@@ -382,7 +399,7 @@ export default function PetaNegeri({
             className="inline-block h-3 w-3 border border-kelabu-200"
             style={{ backgroundColor: "#E5E7EB" }}
           />
-          Ahli Parlimen sahaja
+          Ahli Parlimen sahaja (DUN Sarawak dibubarkan)
         </span>
       </p>
     </div>

@@ -1,0 +1,4642 @@
+{
+ "tajuk": "Wakil rakyat setiap negeri",
+ "setakat": "Maklumat setakat Disember 2026",
+ "nota_wp": "Wilayah Persekutuan tiada Dewan Undangan Negeri, jadi tiada ADUN. Anda hanya memilih Ahli Parlimen.",
+ "sumber": [
+  {
+   "nama": "Kosmo (keputusan penuh PRN Selangor 2023)",
+   "url": "https://www.kosmo.com.my/2023/08/13/prn-senarai-penuh-keputusan-dun-selangor/"
+  },
+  {
+   "nama": "SPR (keputusan PRK Kuala Kubu Baharu 2024)",
+   "url": "https://www.spr.gov.my/sites/default/files/KM%20BIL%2013%202024%20%20KEPUTUSAN%20%20PRK%20DN%20N06%20KUALA%20KUBU%20BAHARU%20SELANGOR.pdf"
+  },
+  {
+   "nama": "Bernama (tiada kerusi DUN Selangor dikosongkan, Ogos 2026)",
+   "url": "https://bernama.com/en/news.php?id=2593957"
+  }
+ ],
+ "negeri": [
+  {
+   "nama": "Perlis",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut Senarai ADUN terkini (PRN 2022, termasuk kekosongan). Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.001",
+     "nama": "Padang Besar",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Titi Tinggi",
+       "adun": "Izizam Ibrahim",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Beseri",
+       "adun": "Haziq Asyraf Dun",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Chuping",
+       "adun": null,
+       "tiket": "",
+       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Mata Ayer",
+       "adun": null,
+       "tiket": "",
+       "catatan": "Kerusi kosong sejak 31 Oktober 2026"
+      },
+      {
+       "kod": "N.05",
+       "nama": "Santan",
+       "adun": "Azmir Azizan",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.002",
+     "nama": "Kangar",
+     "dun": [
+      {
+       "kod": "N.06",
+       "nama": "Bintong",
+       "adun": null,
+       "tiket": "",
+       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Sena",
+       "adun": "Marzita Mansor",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Indera Kayangan",
+       "adun": "Gan Ay Ling",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Kuala Perlis",
+       "adun": "Abu Bakar Hamzah",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Kayang",
+       "adun": "Asrul Aimran Abd Jalil",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.003",
+     "nama": "Arau",
+     "dun": [
+      {
+       "kod": "N.11",
+       "nama": "Pauh",
+       "adun": "Megat Hashirat Hassan",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Tambun Tulang",
+       "adun": "Wan Zikri Afthar Ishak",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Guar Sanji",
+       "adun": null,
+       "tiket": "",
+       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Simpang Empat",
+       "adun": "Razali Saad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Sanglang",
+       "adun": "Mohd Shukri Ramli",
+       "tiket": "PN-PAS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kedah",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Kedah 2023, termasuk perubahan selepas itu. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.004",
+     "nama": "Langkawi",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Ayer Hangat",
+       "adun": "Shamsilah Siru",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Kuah",
+       "adun": "Amar Pared Mahamud",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.005",
+     "nama": "Jerlun",
+     "dun": [
+      {
+       "kod": "N.03",
+       "nama": "Kota Siputeh",
+       "adun": "Mohd Ashraf Mustaqim Badrul Munir",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Ayer Hitam",
+       "adun": "Azhar Ibrahim",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.006",
+     "nama": "Kubang Pasu",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Bukit Kayu Hitam",
+       "adun": "Halimaton Shaadiah Saad",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Jitra",
+       "adun": "Haim Hilman Abdullah",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.007",
+     "nama": "Padang Terap",
+     "dun": [
+      {
+       "kod": "N.07",
+       "nama": "Kuala Nerang",
+       "adun": "Mohamad Yusoff Zakaria",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Pedu",
+       "adun": "Mohd Radzi Md Amin",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.008",
+     "nama": "Pokok Sena",
+     "dun": [
+      {
+       "kod": "N.09",
+       "nama": "Bukit Lada",
+       "adun": "Salim Mahmood",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Bukit Pinang",
+       "adun": "Wan Romani Wan Salim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Derga",
+       "adun": "Muhamad Amri Wahab",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.009",
+     "nama": "Alor Setar",
+     "dun": [
+      {
+       "kod": "N.12",
+       "nama": "Suka Menanti",
+       "adun": "Dzowahir Ab Ghani",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Kota Darul Aman",
+       "adun": "Teh Swee Leong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Alor Mengkudu",
+       "adun": "Muhamad Radhi Mat Din",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.010",
+     "nama": "Kuala Kedah",
+     "dun": [
+      {
+       "kod": "N.15",
+       "nama": "Anak Bukit",
+       "adun": "Rashidi Razak",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Kubang Rotan",
+       "adun": "Mohd Salleh Saidin",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Pengkalan Kundor",
+       "adun": "Mardhiyyah Johari",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.011",
+     "nama": "Pendang",
+     "dun": [
+      {
+       "kod": "N.18",
+       "nama": "Tokai",
+       "adun": "Mohd Hayati Othman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.19",
+       "nama": "Sungai Tiang",
+       "adun": "Abdul Razak Khamis",
+       "tiket": "PN-Wawasan"
+      }
+     ]
+    },
+    {
+     "kod": "P.012",
+     "nama": "Jerai",
+     "dun": [
+      {
+       "kod": "N.20",
+       "nama": "Sungai Limau",
+       "adun": "Mohd Azam Abd Samat",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Guar Chempedak",
+       "adun": "Abdul Ghafar Saad",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Gurun",
+       "adun": "Baddrol Bakhtiar",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.013",
+     "nama": "Sik",
+     "dun": [
+      {
+       "kod": "N.23",
+       "nama": "Belantek",
+       "adun": "Ahmad Sulaiman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Jeneri",
+       "adun": "Muhammad Sanusi Md Nor",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.014",
+     "nama": "Merbok",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Bukit Selambau",
+       "adun": "Azizan Hamzah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Tanjong Dawai",
+       "adun": "Hanif Ghazali",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.015",
+     "nama": "Sungai Petani",
+     "dun": [
+      {
+       "kod": "N.27",
+       "nama": "Pantai Merdeka",
+       "adun": "Sharir Long",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Bakar Arang",
+       "adun": "Adam Loh Wei Chai",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Sidam",
+       "adun": "Bau Wong Bau Ek",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.016",
+     "nama": "Baling",
+     "dun": [
+      {
+       "kod": "N.30",
+       "nama": "Bayu",
+       "adun": "Mohd Taufik Yaacob",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Kupang",
+       "adun": "Najmi Ahmad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Kuala Ketil",
+       "adun": "Mansor Zakaria",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.017",
+     "nama": "Padang Serai",
+     "dun": [
+      {
+       "kod": "N.33",
+       "nama": "Merbau Pulas",
+       "adun": "Siti Aishah Ghazali",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.34",
+       "nama": "Lunas",
+       "adun": "Khairul Anuar Ramli",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.018",
+     "nama": "Kulim-Bandar Baharu",
+     "dun": [
+      {
+       "kod": "N.35",
+       "nama": "Kulim",
+       "adun": "Wong Chia Zhen",
+       "tiket": "PN-Gerakan"
+      },
+      {
+       "kod": "N.36",
+       "nama": "Bandar Baharu",
+       "adun": "Mohd Suffian Yusoff",
+       "tiket": "PN-PAS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kelantan",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Kelantan 2023, termasuk PRK Nenggiri 2024. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.019",
+     "nama": "Tumpat",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Pengkalan Kubor",
+       "adun": "Wan Roslan Wan Hamat",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Kelaboran",
+       "adun": "Mohd Adenan Hassan",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Pasir Pekan",
+       "adun": "Ahmad Yaakob",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Wakaf Bharu",
+       "adun": "Mohd Rusli Abdullah",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.020",
+     "nama": "Pengkalan Chepa",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Kijang",
+       "adun": "Izani Husin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Chempaka",
+       "adun": "Nik Asma' Bahrum Nik Abdullah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Panchor",
+       "adun": "Nik Mohd Amar Nik Abdullah",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.021",
+     "nama": "Kota Bharu",
+     "dun": [
+      {
+       "kod": "N.08",
+       "nama": "Tanjong Mas",
+       "adun": "Rohani Ibrahim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Kota Lama",
+       "adun": "Hafidzah Mustakim",
+       "tiket": "PH-Amanah"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Bunut Payong",
+       "adun": "Shaari Mat Yaman",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.022",
+     "nama": "Pasir Mas",
+     "dun": [
+      {
+       "kod": "N.11",
+       "nama": "Tendong",
+       "adun": "Rozi Muhamad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Pengkalan Pasir",
+       "adun": "Mohd Nasriff Daud",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Meranti",
+       "adun": "Mohd Nassuruddin Daud",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.023",
+     "nama": "Rantau Panjang",
+     "dun": [
+      {
+       "kod": "N.14",
+       "nama": "Chetok",
+       "adun": "Zuraidin Abdullah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Gual Periok",
+       "adun": "Kamaruzaman Mohamad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Apam Putra",
+       "adun": "Zamakhsaei Muhamad",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.024",
+     "nama": "Kubang Kerian",
+     "dun": [
+      {
+       "kod": "N.17",
+       "nama": "Salor",
+       "adun": "Saizol Ismail",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Pasir Tumboh",
+       "adun": "Abd Rahman Yunus",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.19",
+       "nama": "Demit",
+       "adun": "Mohd Asri Mat Daud",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.025",
+     "nama": "Bachok",
+     "dun": [
+      {
+       "kod": "N.20",
+       "nama": "Tawang",
+       "adun": "Harun Ismail",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Pantai Irama",
+       "adun": "Mohd Huzaimy Che Husin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Jelawat",
+       "adun": "Zameri Mat Nawang",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.026",
+     "nama": "Ketereh",
+     "dun": [
+      {
+       "kod": "N.23",
+       "nama": "Melor",
+       "adun": "Wan Rohimi Wan Daud",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Kadok",
+       "adun": "Azami Mohd Nor",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.25",
+       "nama": "Kok Lanas",
+       "adun": "Mohamed Farid Mohamed Zawawi",
+       "tiket": "Bebas"
+      }
+     ]
+    },
+    {
+     "kod": "P.027",
+     "nama": "Tanah Merah",
+     "dun": [
+      {
+       "kod": "N.26",
+       "nama": "Bukit Panau",
+       "adun": "Abdul Fattah Mahmood",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Gual Ipoh",
+       "adun": "Bahari Mohamad Nor",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Kemahang",
+       "adun": "Md Anizam Ab Rahman",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.028",
+     "nama": "Pasir Puteh",
+     "dun": [
+      {
+       "kod": "N.29",
+       "nama": "Selising",
+       "adun": "Tuan Mohd Saripuddin Tuan Ismail",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.30",
+       "nama": "Limbongan",
+       "adun": "Nor Asilah Mohamed Zin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Semerak",
+       "adun": "Nor Sham Sulaiman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Gaal",
+       "adun": "Mohd Rodzi Ja'afar",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.029",
+     "nama": "Machang",
+     "dun": [
+      {
+       "kod": "N.33",
+       "nama": "Pulai Chondong",
+       "adun": "Azhar Salleh",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.34",
+       "nama": "Temangan",
+       "adun": "Mohamed Fadzli Hassan",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Kemuning",
+       "adun": "Ahmad Zakhran Mat Noor",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.030",
+     "nama": "Jeli",
+     "dun": [
+      {
+       "kod": "N.36",
+       "nama": "Bukit Bunga",
+       "adun": "Mohd Almidi Jaafar",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Air Lanas",
+       "adun": "Kamarudin Md Nor",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.38",
+       "nama": "Kuala Balah",
+       "adun": "Abdul Hadi Awang Kechil",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.031",
+     "nama": "Kuala Krai",
+     "dun": [
+      {
+       "kod": "N.39",
+       "nama": "Mengkebang",
+       "adun": "Zubir Abu Bakar",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.40",
+       "nama": "Guchil",
+       "adun": "Hilmi Abdullah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.41",
+       "nama": "Manek Urai",
+       "adun": "Mohd Fauzi Abdullah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.42",
+       "nama": "Dabong",
+       "adun": "Ku Mohd Zaki Ku Hussien",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.032",
+     "nama": "Gua Musang",
+     "dun": [
+      {
+       "kod": "N.43",
+       "nama": "Nenggiri",
+       "adun": "Mohd Azmawi Fikri Abdul Ghani",
+       "tiket": "BN-UMNO",
+       "catatan": "Menang PRK 2024"
+      },
+      {
+       "kod": "N.44",
+       "nama": "Paloh",
+       "adun": "Shaari Mat Hussain",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.45",
+       "nama": "Galas",
+       "adun": "Mohd Syahbuddin Hashim",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Terengganu",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Terengganu 2023. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.033",
+     "nama": "Besut",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Kuala Besut",
+       "adun": "Azbi Salleh",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Kota Putera",
+       "adun": "Mohd Nurkhuzaini Ab Rahman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Jertih",
+       "adun": "Riduan Mohamad Nor",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Hulu Besut",
+       "adun": "Mohd Husaimi Hussin",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.034",
+     "nama": "Setiu",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Jabi",
+       "adun": "Azman Ibrahim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Permaisuri",
+       "adun": "Mohd Yusop Majid",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Langkap",
+       "adun": "Azmi Maarof",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Batu Rakit",
+       "adun": "Mohd Shafizi Ismail",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.035",
+     "nama": "Kuala Nerus",
+     "dun": [
+      {
+       "kod": "N.09",
+       "nama": "Tepuh",
+       "adun": "Hishamuddin Abdul Karim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Buluh Gading",
+       "adun": "Ridzuan Hashim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Seberang Takir",
+       "adun": "Khazan Che Mat",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Bukit Tunggal",
+       "adun": "Zaharudin Zahid",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.036",
+     "nama": "Kuala Terengganu",
+     "dun": [
+      {
+       "kod": "N.13",
+       "nama": "Wakaf Mempelam",
+       "adun": "Wan Sukairi Wan Abdullah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Bandar",
+       "adun": "Ahmad Shah Muhamed",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Ladang",
+       "adun": "Zuraida Md Noor",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Batu Buruk",
+       "adun": "Muhammad Khalil Abdul Hadi",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.037",
+     "nama": "Marang",
+     "dun": [
+      {
+       "kod": "N.17",
+       "nama": "Alur Limbat",
+       "adun": "Ariffin Deraman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Bukit Payung",
+       "adun": "Mohd Nor Hamzah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.19",
+       "nama": "Ru Rendang",
+       "adun": "Ahmad Samsuri Mokhtar",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Pengkalan Berangan",
+       "adun": "Sulaiman Sulong",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.038",
+     "nama": "Hulu Terengganu",
+     "dun": [
+      {
+       "kod": "N.21",
+       "nama": "Telemung",
+       "adun": "Mohd Zawawi Ismail",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Manir",
+       "adun": "Hilmi Harun",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Kuala Berang",
+       "adun": "Mamad Puteh",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Ajil",
+       "adun": "Maliaman Kassim",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.039",
+     "nama": "Dungun",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Bukit Besi",
+       "adun": "Ghazali Sulaiman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Rantau Abang",
+       "adun": "Mohd Fadhli Rahmi Zulkifli",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Sura",
+       "adun": "Tengku Muhammad Fakhruddin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Paka",
+       "adun": "Satiful Bahri Mamat",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.040",
+     "nama": "Kemaman",
+     "dun": [
+      {
+       "kod": "N.29",
+       "nama": "Kemasik",
+       "adun": "Saiful Azmi Suhaili",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.30",
+       "nama": "Kijal",
+       "adun": "Razali Idris",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Cukai",
+       "adun": "Hanafiah Mat",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Air Putih",
+       "adun": "Mohd Hafiz Adam",
+       "tiket": "PN-PAS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Pulau Pinang",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Pulau Pinang 2023, termasuk PRK Sungai Bakap 2024. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.041",
+     "nama": "Kepala Batas",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Penaga",
+       "adun": "Mohd Yusni Mat Piah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Bertam",
+       "adun": "Reezal Merican Naina Merican",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Pinang Tunggal",
+       "adun": "Bukhori Ghazali",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.042",
+     "nama": "Tasek Gelugor",
+     "dun": [
+      {
+       "kod": "N.04",
+       "nama": "Permatang Berangan",
+       "adun": "Mohd Sobri Saleh",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.05",
+       "nama": "Sungai Dua",
+       "adun": "Muhammad Fauzi Yusoff",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Telok Ayer Tawar",
+       "adun": "Azmi Alang",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.043",
+     "nama": "Bagan",
+     "dun": [
+      {
+       "kod": "N.07",
+       "nama": "Sungai Puyu",
+       "adun": "Phee Syn Tze",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Bagan Jermal",
+       "adun": "Chee Yeeh Keen",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Bagan Dalam",
+       "adun": "Kumaran Krishnan",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.044",
+     "nama": "Permatang Pauh",
+     "dun": [
+      {
+       "kod": "N.10",
+       "nama": "Seberang Jaya",
+       "adun": "Izhar Shah Arif Shah",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Permatang Pasir",
+       "adun": "Amir Hamzah Abdul Hashim",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Penanti",
+       "adun": "Zulkefli Bakar",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.045",
+     "nama": "Bukit Mertajam",
+     "dun": [
+      {
+       "kod": "N.13",
+       "nama": "Berapit",
+       "adun": "Heng Lee Lee",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Machang Bubuk",
+       "adun": "Lee Khai Loon",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Padang Lalang",
+       "adun": "Daniel Gooi Zi Sen",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.046",
+     "nama": "Batu Kawan",
+     "dun": [
+      {
+       "kod": "N.16",
+       "nama": "Perai",
+       "adun": "Sundarajoo Somu",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Bukit Tengah",
+       "adun": "Gooi Hsiao Leung",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Bukit Tambun",
+       "adun": "Goh Choon Aik",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.047",
+     "nama": "Nibong Tebal",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Jawi",
+       "adun": "Jason H'ng Mooi Lye",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Sungai Bakap",
+       "adun": "Abidin Ismail",
+       "tiket": "PN-PAS",
+       "catatan": "Menang PRK 2024"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Sungai Acheh",
+       "adun": "Rashidi Zinol",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.048",
+     "nama": "Bukit Bendera",
+     "dun": [
+      {
+       "kod": "N.22",
+       "nama": "Tanjong Bunga",
+       "adun": "Zairil Khir Johari",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Air Putih",
+       "adun": "Lim Guan Eng",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Kebun Bunga",
+       "adun": "Lee Boon Heng",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.25",
+       "nama": "Pulau Tikus",
+       "adun": "Joshua Woo Sze Zeng",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.049",
+     "nama": "Tanjong",
+     "dun": [
+      {
+       "kod": "N.26",
+       "nama": "Padang Kota",
+       "adun": "Chow Kon Yeow",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Pengkalan Kota",
+       "adun": "Wong Yuee Harng",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Komtar",
+       "adun": "Teh Lai Heng",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.050",
+     "nama": "Jelutong",
+     "dun": [
+      {
+       "kod": "N.29",
+       "nama": "Datok Keramat",
+       "adun": "Jagdeep Singh Deo",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.30",
+       "nama": "Sungai Pinang",
+       "adun": "Lim Siew Khim",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Batu Lancang",
+       "adun": "Ong Ah Teong",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.051",
+     "nama": "Bukit Gelugor",
+     "dun": [
+      {
+       "kod": "N.32",
+       "nama": "Seri Delima",
+       "adun": "Connie Tan Hooi Peng",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Air Itam",
+       "adun": "Joseph Ng Soon Siang",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.34",
+       "nama": "Paya Terubong",
+       "adun": "Wong Hon Wai",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.052",
+     "nama": "Bayan Baru",
+     "dun": [
+      {
+       "kod": "N.35",
+       "nama": "Batu Uban",
+       "adun": "Kumaresan Aramugam",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.36",
+       "nama": "Pantai Jerejak",
+       "adun": "Fahmi Zainol",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Batu Maung",
+       "adun": "Mohamad Abdul Hamid",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.053",
+     "nama": "Balik Pulau",
+     "dun": [
+      {
+       "kod": "N.38",
+       "nama": "Bayan Lepas",
+       "adun": "Azrul Mahathir Aziz",
+       "tiket": "PH-Amanah"
+      },
+      {
+       "kod": "N.39",
+       "nama": "Pulau Betong",
+       "adun": "Mohamad Shukor Zakariah",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.40",
+       "nama": "Telok Bahang",
+       "adun": "Muhamad Kasim",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Perak",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Perak 2022, termasuk PRK Ayer Kuning 2025. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.054",
+     "nama": "Gerik",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Pengkalan Hulu",
+       "adun": "Mohamad Amin Roslan",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Temengor",
+       "adun": "Salbiah Mohamed",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.055",
+     "nama": "Lenggong",
+     "dun": [
+      {
+       "kod": "N.03",
+       "nama": "Kenering",
+       "adun": "Husairi Ariffin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Kota Tampan",
+       "adun": "Saarani Mohamad",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.056",
+     "nama": "Larut",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Selama",
+       "adun": "Mohd Akmal Kamaruddin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Kubu Gajah",
+       "adun": "Khalil Yahaya",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Batu Kurau",
+       "adun": "Mohd Najmuddin Elias",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.057",
+     "nama": "Parit Buntar",
+     "dun": [
+      {
+       "kod": "N.08",
+       "nama": "Titi Serong",
+       "adun": "Muhammad Hakimi Hamzi Mohd Hayat",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Kuala Kurau",
+       "adun": "Abdul Yunus Jamahri",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.058",
+     "nama": "Bagan Serai",
+     "dun": [
+      {
+       "kod": "N.10",
+       "nama": "Alor Pongsu",
+       "adun": "Noor Azman Ghazali",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Gunong Semanggol",
+       "adun": "Razman Zakaria",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Selinsing",
+       "adun": "Sallehuddin Abdullah",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.059",
+     "nama": "Bukit Gantang",
+     "dun": [
+      {
+       "kod": "N.13",
+       "nama": "Kuala Sepetang",
+       "adun": "Ahmad Man",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Changkat Jering",
+       "adun": "Rahim Ismail",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Trong",
+       "adun": "Muhammad Faisal Abdul Rahman",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.060",
+     "nama": "Taiping",
+     "dun": [
+      {
+       "kod": "N.16",
+       "nama": "Kamunting",
+       "adun": "Mohd Fakhrudin Abdul Aziz",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Pokok Assam",
+       "adun": "Ong Seng Guan",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Aulong",
+       "adun": "Teh Kok Lim",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.061",
+     "nama": "Padang Rengas",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Chenderoh",
+       "adun": "Syed Lukman Hakim Syed Mohd Zin",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Lubok Merbau",
+       "adun": "Azizi Mohamed Ridzuan",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.062",
+     "nama": "Sungai Siput",
+     "dun": [
+      {
+       "kod": "N.21",
+       "nama": "Lintang",
+       "adun": "Mohd Zolkafly Harun",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Jalong",
+       "adun": "Loh Sze Yee",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.063",
+     "nama": "Tambun",
+     "dun": [
+      {
+       "kod": "N.23",
+       "nama": "Manjoi",
+       "adun": "Mohd Hafez Sabri",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Hulu Kinta",
+       "adun": "Muhamad Arafat Varisai Mahamad",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.064",
+     "nama": "Ipoh Timor",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Canning",
+       "adun": "Jenny Choy Tsi Jen",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Tebing Tinggi",
+       "adun": "Abdul Aziz Bari",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Pasir Pinji",
+       "adun": "Goh See Hua",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.065",
+     "nama": "Ipoh Barat",
+     "dun": [
+      {
+       "kod": "N.28",
+       "nama": "Bercham",
+       "adun": "Ong Boon Piow",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Kepayang",
+       "adun": "Nga Kor Ming",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.30",
+       "nama": "Buntong",
+       "adun": "Thulsi Thivani Manogaran",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.066",
+     "nama": "Batu Gajah",
+     "dun": [
+      {
+       "kod": "N.31",
+       "nama": "Jelapang",
+       "adun": "Cheah Pou Hian",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Menglembu",
+       "adun": "Chaw Kam Foon",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Tronoh",
+       "adun": "Steven Tiw Tee Siang",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.067",
+     "nama": "Kuala Kangsar",
+     "dun": [
+      {
+       "kod": "N.34",
+       "nama": "Bukit Chandan",
+       "adun": "Hashim Bujang",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Manong",
+       "adun": "Burhanuddin Ahmad",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.068",
+     "nama": "Beruas",
+     "dun": [
+      {
+       "kod": "N.36",
+       "nama": "Pengkalan Baharu",
+       "adun": "Azman Noh",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Pantai Remis",
+       "adun": "Wong May Ing",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.38",
+       "nama": "Astaka",
+       "adun": "Jason Ng Thien Yeong",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.069",
+     "nama": "Parit",
+     "dun": [
+      {
+       "kod": "N.39",
+       "nama": "Belanja",
+       "adun": "Khairudin Abu Hanipah",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.40",
+       "nama": "Bota",
+       "adun": "Najihatussalehah Ahmad",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.070",
+     "nama": "Kampar",
+     "dun": [
+      {
+       "kod": "N.41",
+       "nama": "Malim Nawar",
+       "adun": "Bavani Veraiah",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.42",
+       "nama": "Keranji",
+       "adun": "Angeline Koo Haai Yen",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.43",
+       "nama": "Tualang Sekah",
+       "adun": "Mohd Azlan Helmi",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.071",
+     "nama": "Gopeng",
+     "dun": [
+      {
+       "kod": "N.44",
+       "nama": "Sungai Rapat",
+       "adun": "Mohammad Nizar Jamaluddin",
+       "tiket": "PH-Amanah"
+      },
+      {
+       "kod": "N.45",
+       "nama": "Simpang Pulai",
+       "adun": "Wong Chai Yi",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.46",
+       "nama": "Teja",
+       "adun": "Sandrea Ng Shy Ching",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.072",
+     "nama": "Tapah",
+     "dun": [
+      {
+       "kod": "N.47",
+       "nama": "Chenderiang",
+       "adun": "Choong Shin Heng",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.48",
+       "nama": "Ayer Kuning",
+       "adun": "Mohamad Yusri Bakir",
+       "tiket": "BN-UMNO",
+       "catatan": "Menang PRK 2025"
+      }
+     ]
+    },
+    {
+     "kod": "P.073",
+     "nama": "Pasir Salak",
+     "dun": [
+      {
+       "kod": "N.49",
+       "nama": "Sungai Manik",
+       "adun": "Zainol Fadzi Paharudin",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.50",
+       "nama": "Kampong Gajah",
+       "adun": "Zafarulazhan Zan",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.074",
+     "nama": "Lumut",
+     "dun": [
+      {
+       "kod": "N.51",
+       "nama": "Pasir Panjang",
+       "adun": "Rosli Abd Rahman",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.52",
+       "nama": "Pangkor",
+       "adun": "Norhaslinda Zakaria",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.075",
+     "nama": "Bagan Datuk",
+     "dun": [
+      {
+       "kod": "N.53",
+       "nama": "Rungkup",
+       "adun": "Shahrul Zaman Yahya",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.54",
+       "nama": "Hutan Melintang",
+       "adun": "Wasanthee Sinnasamy",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.076",
+     "nama": "Teluk Intan",
+     "dun": [
+      {
+       "kod": "N.55",
+       "nama": "Pasir Bedamar",
+       "adun": "Woo Kah Leong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.56",
+       "nama": "Changkat Jong",
+       "adun": "Nadziruddin Mohamed Bandi",
+       "tiket": "PN-Bersatu"
+      }
+     ]
+    },
+    {
+     "kod": "P.077",
+     "nama": "Tanjong Malim",
+     "dun": [
+      {
+       "kod": "N.57",
+       "nama": "Sungkai",
+       "adun": "Sivanesan Achalingam",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.58",
+       "nama": "Slim",
+       "adun": "Muhammad Zulfadli Zainal",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.59",
+       "nama": "Behrang",
+       "adun": "Salina Samsudin",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Pahang",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Pahang 2022, termasuk PRK Pelangai 2023. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.078",
+     "nama": "Cameron Highlands",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Tanah Rata",
+       "adun": "Ho Chi Yang",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Jelai",
+       "adun": "Wan Rosdy Wan Ismail",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.079",
+     "nama": "Lipis",
+     "dun": [
+      {
+       "kod": "N.03",
+       "nama": "Padang Tengku",
+       "adun": "Mustapa Long",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Cheka",
+       "adun": "Tuan Ibrahim Tuan Man",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.05",
+       "nama": "Benta",
+       "adun": "Mohd Soffi Abd Razak",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.080",
+     "nama": "Raub",
+     "dun": [
+      {
+       "kod": "N.06",
+       "nama": "Batu Talam",
+       "adun": "Abd Aziz Mat Kiram",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Tras",
+       "adun": "Tengku Zulpuri Shah Raja Puji",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Dong",
+       "adun": "Fadzli Mohamad Kamal",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.081",
+     "nama": "Jerantut",
+     "dun": [
+      {
+       "kod": "N.09",
+       "nama": "Tahan",
+       "adun": "Mohd Zakhwan Ahmad Badarddin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Damak",
+       "adun": "Zuridan Mohd Daud",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Pulau Tawar",
+       "adun": "Yohanis Ahmad",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.082",
+     "nama": "Indera Mahkota",
+     "dun": [
+      {
+       "kod": "N.12",
+       "nama": "Beserah",
+       "adun": "Andansura Rabu",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Semambu",
+       "adun": "Chan Chun Kuang",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.083",
+     "nama": "Kuantan",
+     "dun": [
+      {
+       "kod": "N.14",
+       "nama": "Teruntum",
+       "adun": "Sim Chon Siang",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Tanjung Lumpur",
+       "adun": "Rosli Abdul Jabar",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Inderapura",
+       "adun": "Shafik Fauzan Sharif",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.084",
+     "nama": "Paya Besar",
+     "dun": [
+      {
+       "kod": "N.17",
+       "nama": "Sungai Lembing",
+       "adun": "Mohamad Ayub Mat Ashri",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Lepar",
+       "adun": "Mohd Yazid Mohd Yunus",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.19",
+       "nama": "Panching",
+       "adun": "Mohd Tarmizi Yahaya",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.085",
+     "nama": "Pekan",
+     "dun": [
+      {
+       "kod": "N.20",
+       "nama": "Pulau Manis",
+       "adun": "Mohammad Rafiq Khan Ahmad Khan",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Peramu Jaya",
+       "adun": "Mohamad Nizar Najib",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Bebar",
+       "adun": "Mohd Fakhruddin Mohd Arif",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Chini",
+       "adun": "Mohd Sharim Md Zain",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.086",
+     "nama": "Maran",
+     "dun": [
+      {
+       "kod": "N.24",
+       "nama": "Luit",
+       "adun": "Mohd Sofian Abd Jalil",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.25",
+       "nama": "Kuala Sentul",
+       "adun": "Jasri Jamaludin",
+       "tiket": "PN-Bersatu"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Chenor",
+       "adun": "Mujjibur Rahman Ishak",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.087",
+     "nama": "Kuala Krau",
+     "dun": [
+      {
+       "kod": "N.27",
+       "nama": "Jenderak",
+       "adun": "Rodzuan Zaaba",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Kerdau",
+       "adun": "Syed Ibrahim Syed Ahmad",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Jengka",
+       "adun": "Shahril Azman Abd Halim",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.088",
+     "nama": "Temerloh",
+     "dun": [
+      {
+       "kod": "N.30",
+       "nama": "Mentakab",
+       "adun": "Woo Chee Wan",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Lanchang",
+       "adun": "Hassan Omar",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Kuala Semantan",
+       "adun": "Hassanuddin Salim",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.089",
+     "nama": "Bentong",
+     "dun": [
+      {
+       "kod": "N.33",
+       "nama": "Bilut",
+       "adun": "Lee Chin Chen",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.34",
+       "nama": "Ketari",
+       "adun": "Su Keong Siong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Sabai",
+       "adun": "Arumugam Veerappa Pillai",
+       "tiket": "BN-MIC"
+      },
+      {
+       "kod": "N.36",
+       "nama": "Pelangai",
+       "adun": "Amizar Abu Adam",
+       "tiket": "BN-UMNO",
+       "catatan": "Menang PRK 2023"
+      }
+     ]
+    },
+    {
+     "kod": "P.090",
+     "nama": "Bera",
+     "dun": [
+      {
+       "kod": "N.37",
+       "nama": "Guai",
+       "adun": "Sabariah Saidan",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.38",
+       "nama": "Triang",
+       "adun": "Leong Yu Man",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.39",
+       "nama": "Kemayan",
+       "adun": "Khairulnizam Mohamad Zuldin",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.091",
+     "nama": "Rompin",
+     "dun": [
+      {
+       "kod": "N.40",
+       "nama": "Bukit Ibam",
+       "adun": "Nazri Ahmad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.41",
+       "nama": "Muadzam Shah",
+       "adun": "Razali Kassim",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.42",
+       "nama": "Tioman",
+       "adun": "Mohd Johari Hussain",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Selangor",
+   "ada_dun": true,
+   "kerusi": [
+    {
+     "kod": "P.092",
+     "nama": "Sabak Bernam",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Sungai Air Tawar",
+       "adun": "Rizam Ismail",
+       "tiket": "BN"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Sabak",
+       "adun": "Sallehen Mukhyi",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.093",
+     "nama": "Sungai Besar",
+     "dun": [
+      {
+       "kod": "N.03",
+       "nama": "Sungai Panjang",
+       "adun": "Mohd Razali Saari",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Sekinchan",
+       "adun": "Ng Suee Lim",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.094",
+     "nama": "Hulu Selangor",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Hulu Bernam",
+       "adun": "Mu'izzuddeen Mahyuddin",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Kuala Kubu Baharu",
+       "adun": "Pang Sock Tao",
+       "tiket": "PH",
+       "catatan": "Menang PRK 2024"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Batang Kali",
+       "adun": "Muhammad Muhaimin Harith Abdullah Sani",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.095",
+     "nama": "Tanjong Karang",
+     "dun": [
+      {
+       "kod": "N.08",
+       "nama": "Sungai Burong",
+       "adun": "Mohd Zamri Mohd Zainuldin",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Permatang",
+       "adun": "Nurul Syazwani Noh",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.096",
+     "nama": "Kuala Selangor",
+     "dun": [
+      {
+       "kod": "N.10",
+       "nama": "Bukit Melawati",
+       "adun": "Noorazley Yahya",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Ijok",
+       "adun": "Jefri Mejan",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Jeram",
+       "adun": "Harrison Hassan",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.097",
+     "nama": "Selayang",
+     "dun": [
+      {
+       "kod": "N.13",
+       "nama": "Kuang",
+       "adun": "Mohd Rafiq Mohd Abdullah",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Rawang",
+       "adun": "Chua Wei Kiat",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Taman Templer",
+       "adun": "Anfaal Saari",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.098",
+     "nama": "Gombak",
+     "dun": [
+      {
+       "kod": "N.16",
+       "nama": "Sungai Tua",
+       "adun": "Amirudin Shari",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Gombak Setia",
+       "adun": "Muhammad Hilman Idham",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Hulu Kelang",
+       "adun": "Mohamed Azmin Ali",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.099",
+     "nama": "Ampang",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Bukit Antarabangsa",
+       "adun": "Mohd Kamri Kamaruddin",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Lembah Jaya",
+       "adun": "Syed Ahmad Abdul Rahman Alhadad",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.100",
+     "nama": "Pandan",
+     "dun": [
+      {
+       "kod": "N.21",
+       "nama": "Pandan Indah",
+       "adun": "Izham Hashim",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Teratai",
+       "adun": "Yew Jia Haur",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.101",
+     "nama": "Hulu Langat",
+     "dun": [
+      {
+       "kod": "N.23",
+       "nama": "Dusun Tua",
+       "adun": "Johan Abd Aziz",
+       "tiket": "BN"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Semenyih",
+       "adun": "Nushi Mahfodz",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.102",
+     "nama": "Bangi",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Kajang",
+       "adun": "David Cheong Kian Young",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Sungai Ramal",
+       "adun": "Mohd Shafie Ngah",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Balakong",
+       "adun": "Wayne Ong Chun Wei",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.103",
+     "nama": "Puchong",
+     "dun": [
+      {
+       "kod": "N.28",
+       "nama": "Seri Kembangan",
+       "adun": "Wong Siew Ki",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Seri Serdang",
+       "adun": "Abbas Salimmi Azmi",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.104",
+     "nama": "Subang",
+     "dun": [
+      {
+       "kod": "N.30",
+       "nama": "Kinrara",
+       "adun": "Ng Sze Han",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Subang Jaya",
+       "adun": "Michelle Ng Mei Sze",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.105",
+     "nama": "Petaling Jaya",
+     "dun": [
+      {
+       "kod": "N.32",
+       "nama": "Seri Setia",
+       "adun": "Mohammad Fahmi Ngah",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Taman Medan",
+       "adun": "Afif Bahardin",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.34",
+       "nama": "Bukit Gasing",
+       "adun": "Rajiv Rishyakaran",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.106",
+     "nama": "Damansara",
+     "dun": [
+      {
+       "kod": "N.35",
+       "nama": "Kampung Tunku",
+       "adun": "Lim Yi Wei",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.36",
+       "nama": "Bandar Utama",
+       "adun": "Jamaliah Jamaluddin",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Bukit Lanjan",
+       "adun": "Pua Pei Ling",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.107",
+     "nama": "Sungai Buloh",
+     "dun": [
+      {
+       "kod": "N.38",
+       "nama": "Paya Jaras",
+       "adun": "Ab Halim Tamuri",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.39",
+       "nama": "Kota Damansara",
+       "adun": "Muhammad Izuan Ahmad Kasim",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.108",
+     "nama": "Shah Alam",
+     "dun": [
+      {
+       "kod": "N.40",
+       "nama": "Kota Anggerik",
+       "adun": "Mohd Najwan Halimi",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.41",
+       "nama": "Batu Tiga",
+       "adun": "Danial Al-Rashid Haron Aminar Rashid",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.109",
+     "nama": "Kapar",
+     "dun": [
+      {
+       "kod": "N.42",
+       "nama": "Meru",
+       "adun": "Mariam Abdul Rashid",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.43",
+       "nama": "Sementa",
+       "adun": "Noor Najhan Mohamad Salleh",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.44",
+       "nama": "Selat Klang",
+       "adun": "Abdul Rashid Asari",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.110",
+     "nama": "Klang",
+     "dun": [
+      {
+       "kod": "N.45",
+       "nama": "Bandar Baru Klang",
+       "adun": "Quah Perng Fei",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.46",
+       "nama": "Pelabuhan Klang",
+       "adun": "Azmizam Zaman Huri",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.47",
+       "nama": "Pandamaran",
+       "adun": "Tony Leong Tuck Chee",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.111",
+     "nama": "Kota Raja",
+     "dun": [
+      {
+       "kod": "N.48",
+       "nama": "Sentosa",
+       "adun": "Gunarajah George",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.49",
+       "nama": "Sungai Kandis",
+       "adun": "Wan Dzahanurin Ahmad",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.50",
+       "nama": "Kota Kemuning",
+       "adun": "Preakas Sampunathan",
+       "tiket": "PH"
+      }
+     ]
+    },
+    {
+     "kod": "P.112",
+     "nama": "Kuala Langat",
+     "dun": [
+      {
+       "kod": "N.51",
+       "nama": "Sijangkang",
+       "adun": "Ahmad Yunus Hairi",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.52",
+       "nama": "Banting",
+       "adun": "Papparaidu Veraman",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.53",
+       "nama": "Morib",
+       "adun": "Rosnizan Ahmad",
+       "tiket": "PN"
+      }
+     ]
+    },
+    {
+     "kod": "P.113",
+     "nama": "Sepang",
+     "dun": [
+      {
+       "kod": "N.54",
+       "nama": "Tanjong Sepat",
+       "adun": "Borhan Aman Shah",
+       "tiket": "PH"
+      },
+      {
+       "kod": "N.55",
+       "nama": "Dengkil",
+       "adun": "Jamil Salleh",
+       "tiket": "PN"
+      },
+      {
+       "kod": "N.56",
+       "nama": "Sungai Pelek",
+       "adun": "Lwi Kian Keong",
+       "tiket": "PH"
+      }
+     ]
+    }
+   ],
+   "label_parti": "Menang PRN Selangor 2023 atas tiket",
+   "nota": "ADUN mengikut keputusan PRN Selangor 2023, termasuk PRK Kuala Kubu Baharu 2024. Gabungan yang ditunjukkan ialah tiket semasa menang, mungkin berubah selepas itu.",
+   "sumber": [
+    {
+     "nama": "Kosmo (keputusan penuh PRN Selangor 2023)",
+     "url": "https://www.kosmo.com.my/2023/08/13/prn-senarai-penuh-keputusan-dun-selangor/"
+    },
+    {
+     "nama": "SPR (keputusan PRK Kuala Kubu Baharu 2024)",
+     "url": "https://www.spr.gov.my/sites/default/files/KM%20BIL%2013%202024%20%20KEPUTUSAN%20%20PRK%20DN%20N06%20KUALA%20KUBU%20BAHARU%20SELANGOR.pdf"
+    },
+    {
+     "nama": "Bernama (tiada kerusi DUN Selangor dikosongkan, Ogos 2026)",
+     "url": "https://bernama.com/en/news.php?id=2593957"
+    }
+   ]
+  },
+  {
+   "nama": "WP Kuala Lumpur",
+   "ada_dun": false,
+   "kerusi": [
+    {
+     "kod": "P.114",
+     "nama": "Kepong",
+     "dun": []
+    },
+    {
+     "kod": "P.115",
+     "nama": "Batu",
+     "dun": []
+    },
+    {
+     "kod": "P.116",
+     "nama": "Wangsa Maju",
+     "dun": []
+    },
+    {
+     "kod": "P.117",
+     "nama": "Segambut",
+     "dun": []
+    },
+    {
+     "kod": "P.118",
+     "nama": "Setiawangsa",
+     "dun": []
+    },
+    {
+     "kod": "P.119",
+     "nama": "Titiwangsa",
+     "dun": []
+    },
+    {
+     "kod": "P.120",
+     "nama": "Bukit Bintang",
+     "dun": []
+    },
+    {
+     "kod": "P.121",
+     "nama": "Lembah Pantai",
+     "dun": []
+    },
+    {
+     "kod": "P.122",
+     "nama": "Seputeh",
+     "dun": []
+    },
+    {
+     "kod": "P.123",
+     "nama": "Cheras",
+     "dun": []
+    },
+    {
+     "kod": "P.124",
+     "nama": "Bandar Tun Razak",
+     "dun": []
+    }
+   ]
+  },
+  {
+   "nama": "WP Putrajaya",
+   "ada_dun": false,
+   "kerusi": [
+    {
+     "kod": "P.125",
+     "nama": "Putrajaya",
+     "dun": []
+    }
+   ]
+  },
+  {
+   "nama": "Negeri Sembilan",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Negeri Sembilan 1 Ogos 2026. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Sinar Harian: keputusan rasmi PRN Negeri Sembilan 2026",
+     "url": "https://www.sinarharian.com.my/article/790440/berita/politik/rasmi-keputusan-penuh-prn-negeri-sembilan-2026"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.126",
+     "nama": "Jelebu",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Chennah",
+       "adun": "Siow Kong Choon",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Pertang",
+       "adun": "Jalaluddin Alias",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Sungai Lui",
+       "adun": "Mohd Razi Mohd Ali",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Klawang",
+       "adun": "Danni Rais",
+       "tiket": "PN-Wawasan"
+      }
+     ]
+    },
+    {
+     "kod": "P.127",
+     "nama": "Jempol",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Serting",
+       "adun": "Mohd Fairuz Mohd Isa",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Palong",
+       "adun": "Mustapha Nagoor",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Jeram Padang",
+       "adun": "Mohd Zaidy Abdul Kadir",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Bahau",
+       "adun": "Teo Kok Seong",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.128",
+     "nama": "Seremban",
+     "dun": [
+      {
+       "kod": "N.09",
+       "nama": "Lenggeng",
+       "adun": "Mohd Asna Amin",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Nilai",
+       "adun": "J Arul Kumar",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Lobak",
+       "adun": "Chew Seh Yong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Temiang",
+       "adun": "Ho Weng Wah",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Sikamat",
+       "adun": "Razali Abu Samah",
+       "tiket": "PN-Wawasan"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Ampangan",
+       "adun": "Mohamad Rafie Abd Malek",
+       "tiket": "PN-PAS"
+      }
+     ]
+    },
+    {
+     "kod": "P.129",
+     "nama": "Kuala Pilah",
+     "dun": [
+      {
+       "kod": "N.15",
+       "nama": "Juasseh",
+       "adun": "Ismail Lasim",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Seri Menanti",
+       "adun": "Muhammad Sufian Maradzi",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Senaling",
+       "adun": "Mohamad Qayyum Abd Jalil",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Pilah",
+       "adun": "S Leza Md Yassin",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.19",
+       "nama": "Johol",
+       "adun": "Saiful Yazan Sulaiman",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.130",
+     "nama": "Rasah",
+     "dun": [
+      {
+       "kod": "N.20",
+       "nama": "Labu",
+       "adun": "Siti Nur Umaira Hasim",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Bukit Kepayang",
+       "adun": "Nicole Tan Lee Koon",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Rahang",
+       "adun": "Siau Meow Kong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Mambau",
+       "adun": "Lee Kai Yet",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Seremban Jaya",
+       "adun": "S Mugunthan",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.131",
+     "nama": "Rembau",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Paroi",
+       "adun": "Kamarul Ridzuan Mohd Zin",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Chembong",
+       "adun": "Zaifulbahri Idris",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Rantau",
+       "adun": "Mohamad Hasan",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Kota",
+       "adun": "Suhaimi Aini",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.132",
+     "nama": "Port Dickson",
+     "dun": [
+      {
+       "kod": "N.29",
+       "nama": "Chuah",
+       "adun": "Yew Boon Lye",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.30",
+       "nama": "Lukut",
+       "adun": "Choo Ken Hwa",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Bagan Pinang",
+       "adun": "Abd Fatah Zakaria",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.32",
+       "nama": "Linggi",
+       "adun": "Mohd Faizal Ramli",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Sri Tanjung",
+       "adun": "G Rajasekaran",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.133",
+     "nama": "Tampin",
+     "dun": [
+      {
+       "kod": "N.34",
+       "nama": "Gemas",
+       "adun": "Ridzuan Ahmad",
+       "tiket": "PN-Wawasan"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Gemencheh",
+       "adun": "Suhaimizan Bizar",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.36",
+       "nama": "Repah",
+       "adun": "Koh Kim Swee",
+       "tiket": "BN-MCA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Melaka",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Melaka 14 November 2026. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    },
+    {
+     "nama": "Bernama: keputusan PRN Melaka 2026",
+     "url": "https://bernama.com/tv/news.php?id=2634476"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.134",
+     "nama": "Masjid Tanah",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Kuala Linggi",
+       "adun": "Rosli Abdullah",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Tanjung Bidara",
+       "adun": "Ab Rauf Yusoh",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Ayer Limau",
+       "adun": "Hameed Mytheen Kunju Basheer",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Lendu",
+       "adun": "Abdul Hakim Abdul Wahid",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.05",
+       "nama": "Taboh Naning",
+       "adun": "Zulkiflee Mohd Zin",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.135",
+     "nama": "Alor Gajah",
+     "dun": [
+      {
+       "kod": "N.06",
+       "nama": "Rembia",
+       "adun": "Ahmad Norazril Abd Aziz",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Gadek",
+       "adun": "Nadarajah Sellappa",
+       "tiket": "BN-MIC"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Machap Jaya",
+       "adun": "Ngwe Hee Sem",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Durian Tunggal",
+       "adun": "Mustafa Musa",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Asahan",
+       "adun": "Fairul Nizam Roslan",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.136",
+     "nama": "Tangga Batu",
+     "dun": [
+      {
+       "kod": "N.11",
+       "nama": "Sungai Udang",
+       "adun": "Rais Yasin",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.12",
+       "nama": "Pantai Kundor",
+       "adun": "Tuminah Kadi",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Paya Rumput",
+       "adun": "Rafie Ahmad",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Kelebang",
+       "adun": "Lim Ban Hong",
+       "tiket": "BN-MCA"
+      }
+     ]
+    },
+    {
+     "kod": "P.137",
+     "nama": "Hang Tuah Jaya",
+     "dun": [
+      {
+       "kod": "N.15",
+       "nama": "Pengkalan Batu",
+       "adun": "Siti Aisyah Mahmood",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Ayer Keroh",
+       "adun": "Kerk Chee Yee",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Bukit Katil",
+       "adun": "Ridzuan Sarif",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Ayer Molek",
+       "adun": "Mohd Ridhwan Mohd Ali",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.138",
+     "nama": "Kota Melaka",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Kesidang",
+       "adun": "Allex Seah Shoo Chin",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Kota Laksamana",
+       "adun": "Low Chee Leong",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Duyong",
+       "adun": "Mohd Noor Helmy Abdul Halem",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Bandar Hilir",
+       "adun": "Leng Chau Yen",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Telok Mas",
+       "adun": "Abdul Razak Abdul Rahman",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.139",
+     "nama": "Jasin",
+     "dun": [
+      {
+       "kod": "N.24",
+       "nama": "Bemban",
+       "adun": "Mohd Yadzil Yaakub",
+       "tiket": "PN-Wawasan"
+      },
+      {
+       "kod": "N.25",
+       "nama": "Rim",
+       "adun": "Khaidiriah Abu Zahar",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Serkam",
+       "adun": "Azman Abdullah",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Merlimau",
+       "adun": "Muhamad Akmal Saleh",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Sungai Rambai",
+       "adun": "Jezlee Pit",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Johor",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Johor 11 Julai 2026. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "The Vibes: keputusan penuh PRN Johor 2026",
+     "url": "https://www.thevibes.com/articles/news/124940/prn-johor-bn-sweeps-johor-polls-with-landslide-48-seat-victory-full-results"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.140",
+     "nama": "Segamat",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Buloh Kasap",
+       "adun": "Zahari Sarip",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Jementah",
+       "adun": "See Ann Giap",
+       "tiket": "BN-MCA"
+      }
+     ]
+    },
+    {
+     "kod": "P.141",
+     "nama": "Sekijang",
+     "dun": [
+      {
+       "kod": "N.03",
+       "nama": "Pemanis",
+       "adun": "Anuar Abd Manap",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Kemelah",
+       "adun": "K Raven Kumar",
+       "tiket": "BN-MIC"
+      }
+     ]
+    },
+    {
+     "kod": "P.142",
+     "nama": "Labis",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Tenang",
+       "adun": "Mohd Azahar Ibrahim",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Bekok",
+       "adun": "Tan Chong",
+       "tiket": "BN-MCA"
+      }
+     ]
+    },
+    {
+     "kod": "P.143",
+     "nama": "Pagoh",
+     "dun": [
+      {
+       "kod": "N.07",
+       "nama": "Bukit Kepong",
+       "adun": "Ahmad Syar'e Yusof",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.08",
+       "nama": "Bukit Pasir",
+       "adun": "Mohamad Fazli Mohamad Salleh",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.144",
+     "nama": "Ledang",
+     "dun": [
+      {
+       "kod": "N.09",
+       "nama": "Gambir",
+       "adun": "Sahrihan Jani",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Tangkak",
+       "adun": "Haw Chin Teck",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Serom",
+       "adun": "Nadhirah Afiqah Abdull Rahim",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.145",
+     "nama": "Bakri",
+     "dun": [
+      {
+       "kod": "N.12",
+       "nama": "Bentayan",
+       "adun": "Ng Yak Howe",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Simpang Jeram",
+       "adun": "Nazri Abd Rahman",
+       "tiket": "PH-Amanah"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Bukit Naning",
+       "adun": "Mohd Ghazali Sabari @ Atan",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.146",
+     "nama": "Muar",
+     "dun": [
+      {
+       "kod": "N.15",
+       "nama": "Maharani",
+       "adun": "Ashari Md Sarip",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.16",
+       "nama": "Sungai Balang",
+       "adun": "Selamat Takim",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.147",
+     "nama": "Parit Sulong",
+     "dun": [
+      {
+       "kod": "N.17",
+       "nama": "Semerah",
+       "adun": "Mohd Fared Mohd Khalid",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Sri Medan",
+       "adun": "Zulkurnain Kamisan",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.148",
+     "nama": "Ayer Hitam",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Yong Peng",
+       "adun": "Ling Tian Soon",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Semarang",
+       "adun": "Samsolbari Jamali",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.149",
+     "nama": "Sri Gading",
+     "dun": [
+      {
+       "kod": "N.21",
+       "nama": "Parit Yaani",
+       "adun": "Mohamad Najib Samuri",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.22",
+       "nama": "Parit Raja",
+       "adun": "Nor Rashidah Ramli",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.150",
+     "nama": "Batu Pahat",
+     "dun": [
+      {
+       "kod": "N.23",
+       "nama": "Penggaram",
+       "adun": "Poh Rui Ling",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Senggarang",
+       "adun": "Mohd Yusla Ismail",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.25",
+       "nama": "Rengit",
+       "adun": "Zaidi Japar",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.151",
+     "nama": "Simpang Renggam",
+     "dun": [
+      {
+       "kod": "N.26",
+       "nama": "Machap",
+       "adun": "Onn Hafiz Ghazi",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.27",
+       "nama": "Layang-Layang",
+       "adun": "Chua Jian Boon",
+       "tiket": "BN-MCA"
+      }
+     ]
+    },
+    {
+     "kod": "P.152",
+     "nama": "Kluang",
+     "dun": [
+      {
+       "kod": "N.28",
+       "nama": "Mengkibol",
+       "adun": "Chu Poh Yee",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Mahkota",
+       "adun": "Syed Hussien Syed Abdullah",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.153",
+     "nama": "Sembrong",
+     "dun": [
+      {
+       "kod": "N.30",
+       "nama": "Paloh",
+       "adun": "Lee Ting Han",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Kahang",
+       "adun": "V Rugendran",
+       "tiket": "BN-MIC"
+      }
+     ]
+    },
+    {
+     "kod": "P.154",
+     "nama": "Mersing",
+     "dun": [
+      {
+       "kod": "N.32",
+       "nama": "Endau",
+       "adun": "Alwiyah Talib",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Tenggaroh",
+       "adun": "Mohd Youzaimi Yusof",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.155",
+     "nama": "Tenggara",
+     "dun": [
+      {
+       "kod": "N.34",
+       "nama": "Panti",
+       "adun": "Muhammad Naqib Md Ghazali",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Pasir Raja",
+       "adun": "Adham Baba",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.156",
+     "nama": "Kota Tinggi",
+     "dun": [
+      {
+       "kod": "N.36",
+       "nama": "Sedili",
+       "adun": "Muszaide Makmor",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Johor Lama",
+       "adun": "Norlizah Noh",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.157",
+     "nama": "Pengerang",
+     "dun": [
+      {
+       "kod": "N.38",
+       "nama": "Penawar",
+       "adun": "Fauziah Misri",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.39",
+       "nama": "Tanjung Surat",
+       "adun": "Aznan Tamin",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.158",
+     "nama": "Tebrau",
+     "dun": [
+      {
+       "kod": "N.40",
+       "nama": "Tiram",
+       "adun": "Abdul Halim Suleiman",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.41",
+       "nama": "Puteri Wangsa",
+       "adun": "Maszlee Malik",
+       "tiket": "PH-PKR"
+      }
+     ]
+    },
+    {
+     "kod": "P.159",
+     "nama": "Pasir Gudang",
+     "dun": [
+      {
+       "kod": "N.42",
+       "nama": "Johor Jaya",
+       "adun": "Chan San San",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.43",
+       "nama": "Permas",
+       "adun": "Baharudin Mohamed Taib",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.160",
+     "nama": "Johor Bahru",
+     "dun": [
+      {
+       "kod": "N.44",
+       "nama": "Larkin",
+       "adun": "Mohd Hairi Mad Shah",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.45",
+       "nama": "Stulang",
+       "adun": "Andrew Chen Kah Eng",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.161",
+     "nama": "Pulai",
+     "dun": [
+      {
+       "kod": "N.46",
+       "nama": "Perling",
+       "adun": "P Pannir Selvam",
+       "tiket": "BN-MIC"
+      },
+      {
+       "kod": "N.47",
+       "nama": "Kempas",
+       "adun": "Ramlee Bohani",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.162",
+     "nama": "Iskandar Puteri",
+     "dun": [
+      {
+       "kod": "N.48",
+       "nama": "Skudai",
+       "adun": "Kartiyaini Jeyapalan",
+       "tiket": "PH-DAP"
+      },
+      {
+       "kod": "N.49",
+       "nama": "Kota Iskandar",
+       "adun": "Pandak Ahmad",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.163",
+     "nama": "Kulai",
+     "dun": [
+      {
+       "kod": "N.50",
+       "nama": "Bukit Permai",
+       "adun": "Mohd Jafni Md Shukor",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.51",
+       "nama": "Bukit Batu",
+       "adun": "R Kumaran",
+       "tiket": "BN-MIC"
+      },
+      {
+       "kod": "N.52",
+       "nama": "Senai",
+       "adun": "Wong Bor Yang",
+       "tiket": "PH-DAP"
+      }
+     ]
+    },
+    {
+     "kod": "P.164",
+     "nama": "Pontian",
+     "dun": [
+      {
+       "kod": "N.53",
+       "nama": "Benut",
+       "adun": "Mohd Sumali Reduan",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.54",
+       "nama": "Pulai Sebatang",
+       "adun": "Hasrunizah Hassan",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.165",
+     "nama": "Tanjung Piai",
+     "dun": [
+      {
+       "kod": "N.55",
+       "nama": "Pekan Nanas",
+       "adun": "Tan Eng Meng",
+       "tiket": "BN-MCA"
+      },
+      {
+       "kod": "N.56",
+       "nama": "Kukup",
+       "adun": "Md Israk Abdullah",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "WP Labuan",
+   "ada_dun": false,
+   "kerusi": [
+    {
+     "kod": "P.166",
+     "nama": "Labuan",
+     "dun": []
+    }
+   ]
+  },
+  {
+   "nama": "Sabah",
+   "ada_dun": true,
+   "label_parti": "Parti",
+   "nota": "ADUN mengikut PRN Sabah 29 November 2025, termasuk PRK Lamag 2026. Label parti ialah rekod terkini dan mungkin berubah.",
+   "sumber": [
+    {
+     "nama": "Wikipedia: senarai ADUN semasa (2023 hingga kini)",
+     "url": "https://en.wikipedia.org/wiki/List_of_Malaysian_State_Assembly_Representatives_(2023%E2%80%93present)"
+    },
+    {
+     "nama": "Utusan: keputusan rasmi PRN Sabah 2025",
+     "url": "https://www.utusan.com.my/nasional/2025/11/keputusan-rasmi-pilihan-raya-negeri-sabah/"
+    }
+   ],
+   "kerusi": [
+    {
+     "kod": "P.167",
+     "nama": "Kudat",
+     "dun": [
+      {
+       "kod": "N.01",
+       "nama": "Banggi",
+       "adun": "Mohammad Mohamarin",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.02",
+       "nama": "Bengkoka",
+       "adun": "Harun Durabi",
+       "tiket": "BN-UMNO"
+      },
+      {
+       "kod": "N.03",
+       "nama": "Pitas",
+       "adun": "Ruddy Awah",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.04",
+       "nama": "Tanjong Kapor",
+       "adun": "Chong Chen Bin",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.168",
+     "nama": "Kota Marudu",
+     "dun": [
+      {
+       "kod": "N.05",
+       "nama": "Matunggong",
+       "adun": "Julita Mojungki",
+       "tiket": "GRS-PBS"
+      },
+      {
+       "kod": "N.06",
+       "nama": "Bandau",
+       "adun": "Maijol Mahap",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.07",
+       "nama": "Tandek",
+       "adun": "Hendrus Anding",
+       "tiket": "GRS-PBS"
+      }
+     ]
+    },
+    {
+     "kod": "P.169",
+     "nama": "Kota Belud",
+     "dun": [
+      {
+       "kod": "N.08",
+       "nama": "Pintasan",
+       "adun": "Fairuz Renddan",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.09",
+       "nama": "Tempasuk",
+       "adun": "Mohd Arsad Bistari",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.10",
+       "nama": "Usukan",
+       "adun": "Isnaraissah Munirah Majilis",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.11",
+       "nama": "Kadamaian",
+       "adun": "Ewon Benedick",
+       "tiket": "UPKO"
+      }
+     ]
+    },
+    {
+     "kod": "P.170",
+     "nama": "Tuaran",
+     "dun": [
+      {
+       "kod": "N.12",
+       "nama": "Sulaman",
+       "adun": "Hajiji Noor",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.13",
+       "nama": "Pantai Dalit",
+       "adun": "Jasnih Daya",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.14",
+       "nama": "Tamparuli",
+       "adun": "Wilfred Madius Tangau",
+       "tiket": "UPKO"
+      },
+      {
+       "kod": "N.15",
+       "nama": "Kiulu",
+       "adun": "Joniston Bangkuai",
+       "tiket": "GRS-PBS"
+      }
+     ]
+    },
+    {
+     "kod": "P.171",
+     "nama": "Sepanggar",
+     "dun": [
+      {
+       "kod": "N.16",
+       "nama": "Karambunai",
+       "adun": "Aliakbar Gulasan",
+       "tiket": "PN-PAS"
+      },
+      {
+       "kod": "N.17",
+       "nama": "Darau",
+       "adun": "Azhar Matussin",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.18",
+       "nama": "Inanam",
+       "adun": "Edna Jessica Majimbun",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.172",
+     "nama": "Kota Kinabalu",
+     "dun": [
+      {
+       "kod": "N.19",
+       "nama": "Likas",
+       "adun": "Tham Yun Fook",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.20",
+       "nama": "Api-Api",
+       "adun": "Loi Kok Liang",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.21",
+       "nama": "Luyang",
+       "adun": "Samuel Wong Tshun Chuen",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.173",
+     "nama": "Putatan",
+     "dun": [
+      {
+       "kod": "N.22",
+       "nama": "Tanjung Aru",
+       "adun": "Wong Hong Jun",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.23",
+       "nama": "Petagas",
+       "adun": "Awang Ahmad Sah Awang Sahari",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.24",
+       "nama": "Tanjung Keramat",
+       "adun": "Shah Alfie Yahya Ahmad Shah",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.174",
+     "nama": "Penampang",
+     "dun": [
+      {
+       "kod": "N.25",
+       "nama": "Kapayan",
+       "adun": "Chin Tek Ming",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.26",
+       "nama": "Moyog",
+       "adun": "Donald Peter Mojuntin",
+       "tiket": "UPKO"
+      }
+     ]
+    },
+    {
+     "kod": "P.175",
+     "nama": "Papar",
+     "dun": [
+      {
+       "kod": "N.27",
+       "nama": "Limbahau",
+       "adun": "Juil Nuatim",
+       "tiket": "GRS-PBS"
+      },
+      {
+       "kod": "N.28",
+       "nama": "Kawang",
+       "adun": "Ghulam Haidar Khan Bahadar",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.29",
+       "nama": "Pantai Manis",
+       "adun": "Pg Saifuddin Pg Tahir Petra",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.176",
+     "nama": "Kimanis",
+     "dun": [
+      {
+       "kod": "N.30",
+       "nama": "Bongawan",
+       "adun": "Daud Yusof",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.31",
+       "nama": "Membakut",
+       "adun": "Mohd Arifin Mohd Arif",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.177",
+     "nama": "Beaufort",
+     "dun": [
+      {
+       "kod": "N.32",
+       "nama": "Klias",
+       "adun": "Isnin Aliasnih",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.33",
+       "nama": "Kuala Penyu",
+       "adun": "Limus Jury",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.178",
+     "nama": "Sipitang",
+     "dun": [
+      {
+       "kod": "N.34",
+       "nama": "Lumadan",
+       "adun": "Ruslan Muharam",
+       "tiket": "GRS-PBS"
+      },
+      {
+       "kod": "N.35",
+       "nama": "Sindumin",
+       "adun": "Yusri Pungut",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.179",
+     "nama": "Ranau",
+     "dun": [
+      {
+       "kod": "N.36",
+       "nama": "Kundasang",
+       "adun": "Joachim Gunsalam",
+       "tiket": "GRS-PBS"
+      },
+      {
+       "kod": "N.37",
+       "nama": "Karanaan",
+       "adun": "Masidi Manjun",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.38",
+       "nama": "Paginatan",
+       "adun": "Rusdin Riman",
+       "tiket": "KDM"
+      }
+     ]
+    },
+    {
+     "kod": "P.180",
+     "nama": "Keningau",
+     "dun": [
+      {
+       "kod": "N.39",
+       "nama": "Tambunan",
+       "adun": "Jeffrey Gapari Kitingan",
+       "tiket": "STAR"
+      },
+      {
+       "kod": "N.40",
+       "nama": "Bingkor",
+       "adun": "Mohd Ishak Ayub",
+       "tiket": "STAR"
+      },
+      {
+       "kod": "N.41",
+       "nama": "Liawan",
+       "adun": "Nik Mohd Nadzri Nik Zawawi",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.181",
+     "nama": "Tenom",
+     "dun": [
+      {
+       "kod": "N.42",
+       "nama": "Melalap",
+       "adun": "Jamawi Ja'afar",
+       "tiket": "PH-PKR"
+      },
+      {
+       "kod": "N.43",
+       "nama": "Kemabong",
+       "adun": "Rubin Balang",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.182",
+     "nama": "Pensiangan",
+     "dun": [
+      {
+       "kod": "N.44",
+       "nama": "Tulid",
+       "adun": "Jordan Jude Ellron",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.45",
+       "nama": "Sook",
+       "adun": "Arthur Joseph Kurup",
+       "tiket": "BN-PBRS"
+      },
+      {
+       "kod": "N.46",
+       "nama": "Nabawan",
+       "adun": "Abdul Ghani Mohamed Yassin",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.183",
+     "nama": "Beluran",
+     "dun": [
+      {
+       "kod": "N.47",
+       "nama": "Telupid",
+       "adun": "Jonnybone Kurum",
+       "tiket": "GRS-PBS"
+      },
+      {
+       "kod": "N.48",
+       "nama": "Sugut",
+       "adun": "James Ratib",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.49",
+       "nama": "Labuk",
+       "adun": "Samad Jambri",
+       "tiket": "GRS-Gagasan Rakyat"
+      }
+     ]
+    },
+    {
+     "kod": "P.184",
+     "nama": "Libaran",
+     "dun": [
+      {
+       "kod": "N.50",
+       "nama": "Gum-Gum",
+       "adun": "Arunarsin Taib",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.51",
+       "nama": "Sungai Manila",
+       "adun": "Hazem Mubarak Musa",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.52",
+       "nama": "Sungai Sibuga",
+       "adun": "Nurulalsah Hassan Alban",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.185",
+     "nama": "Batu Sapi",
+     "dun": [
+      {
+       "kod": "N.53",
+       "nama": "Sekong",
+       "adun": "Alias Sani",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.54",
+       "nama": "Karamunting",
+       "adun": "Alex Wong Tshun Khee",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.186",
+     "nama": "Sandakan",
+     "dun": [
+      {
+       "kod": "N.55",
+       "nama": "Elopura",
+       "adun": "Calvin Chong Ket Kiun",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.56",
+       "nama": "Tanjong Papat",
+       "adun": "Alex Thien Ching Qiang",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.187",
+     "nama": "Kinabatangan",
+     "dun": [
+      {
+       "kod": "N.57",
+       "nama": "Kuamut",
+       "adun": "Masiung Banah",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.58",
+       "nama": "Lamag",
+       "adun": "Mohd Ismail Ayob",
+       "tiket": "BN-UMNO",
+       "catatan": "Menang PRK 2026"
+      },
+      {
+       "kod": "N.59",
+       "nama": "Sukau",
+       "adun": "Jafry Arifin",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.188",
+     "nama": "Lahad Datu",
+     "dun": [
+      {
+       "kod": "N.60",
+       "nama": "Tungku",
+       "adun": "Assaffal P Alian",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.61",
+       "nama": "Segama",
+       "adun": "Muhammad Abdul Karim",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.62",
+       "nama": "Silam",
+       "adun": "Yusof Apdal",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.63",
+       "nama": "Kunak",
+       "adun": "Anil Jeet Singh",
+       "tiket": "BN-UMNO"
+      }
+     ]
+    },
+    {
+     "kod": "P.189",
+     "nama": "Semporna",
+     "dun": [
+      {
+       "kod": "N.64",
+       "nama": "Sulabayan",
+       "adun": "Jaujan Sambakong",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.65",
+       "nama": "Senallang",
+       "adun": "Mohd Shafie Apdal",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.66",
+       "nama": "Bugaya",
+       "adun": "Jamil Hamzah",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.190",
+     "nama": "Tawau",
+     "dun": [
+      {
+       "kod": "N.67",
+       "nama": "Balung",
+       "adun": "Syed Ahmad Syed Abas",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.68",
+       "nama": "Apas",
+       "adun": "Nizam Abu Bakar Titingan",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.69",
+       "nama": "Sri Tanjong",
+       "adun": "Justin Wong Yung Bin",
+       "tiket": "Warisan"
+      }
+     ]
+    },
+    {
+     "kod": "P.191",
+     "nama": "Kalabakan",
+     "dun": [
+      {
+       "kod": "N.70",
+       "nama": "Kukusan",
+       "adun": "Rina Jainal",
+       "tiket": "Bebas"
+      },
+      {
+       "kod": "N.71",
+       "nama": "Tanjung Batu",
+       "adun": "Andi Muhammad Shamsureezal Mohd Sainal",
+       "tiket": "GRS-Gagasan Rakyat"
+      },
+      {
+       "kod": "N.72",
+       "nama": "Merotai",
+       "adun": "Sarifuddin Hata",
+       "tiket": "Warisan"
+      },
+      {
+       "kod": "N.73",
+       "nama": "Sebatik",
+       "adun": "Manahing Tinggilani",
+       "tiket": "Warisan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sarawak",
+   "ada_dun": false,
+   "kerusi": [
+    {
+     "kod": "P.192",
+     "nama": "Mas Gading",
+     "dun": []
+    },
+    {
+     "kod": "P.193",
+     "nama": "Santubong",
+     "dun": []
+    },
+    {
+     "kod": "P.194",
+     "nama": "Petra Jaya",
+     "dun": []
+    },
+    {
+     "kod": "P.195",
+     "nama": "Bandar Kuching",
+     "dun": []
+    },
+    {
+     "kod": "P.196",
+     "nama": "Stampin",
+     "dun": []
+    },
+    {
+     "kod": "P.197",
+     "nama": "Kota Samarahan",
+     "dun": []
+    },
+    {
+     "kod": "P.198",
+     "nama": "Puncak Borneo",
+     "dun": []
+    },
+    {
+     "kod": "P.199",
+     "nama": "Serian",
+     "dun": []
+    },
+    {
+     "kod": "P.200",
+     "nama": "Batang Sadong",
+     "dun": []
+    },
+    {
+     "kod": "P.201",
+     "nama": "Batang Lupar",
+     "dun": []
+    },
+    {
+     "kod": "P.202",
+     "nama": "Sri Aman",
+     "dun": []
+    },
+    {
+     "kod": "P.203",
+     "nama": "Lubok Antu",
+     "dun": []
+    },
+    {
+     "kod": "P.204",
+     "nama": "Betong",
+     "dun": []
+    },
+    {
+     "kod": "P.205",
+     "nama": "Saratok",
+     "dun": []
+    },
+    {
+     "kod": "P.206",
+     "nama": "Tanjong Manis",
+     "dun": []
+    },
+    {
+     "kod": "P.207",
+     "nama": "Igan",
+     "dun": []
+    },
+    {
+     "kod": "P.208",
+     "nama": "Sarikei",
+     "dun": []
+    },
+    {
+     "kod": "P.209",
+     "nama": "Julau",
+     "dun": []
+    },
+    {
+     "kod": "P.210",
+     "nama": "Kanowit",
+     "dun": []
+    },
+    {
+     "kod": "P.211",
+     "nama": "Lanang",
+     "dun": []
+    },
+    {
+     "kod": "P.212",
+     "nama": "Sibu",
+     "dun": []
+    },
+    {
+     "kod": "P.213",
+     "nama": "Mukah",
+     "dun": []
+    },
+    {
+     "kod": "P.214",
+     "nama": "Selangau",
+     "dun": []
+    },
+    {
+     "kod": "P.215",
+     "nama": "Kapit",
+     "dun": []
+    },
+    {
+     "kod": "P.216",
+     "nama": "Hulu Rajang",
+     "dun": []
+    },
+    {
+     "kod": "P.217",
+     "nama": "Bintulu",
+     "dun": []
+    },
+    {
+     "kod": "P.218",
+     "nama": "Sibuti",
+     "dun": []
+    },
+    {
+     "kod": "P.219",
+     "nama": "Miri",
+     "dun": []
+    },
+    {
+     "kod": "P.220",
+     "nama": "Baram",
+     "dun": []
+    },
+    {
+     "kod": "P.221",
+     "nama": "Limbang",
+     "dun": []
+    },
+    {
+     "kod": "P.222",
+     "nama": "Lawas",
+     "dun": []
+    }
+   ],
+   "nota": "DUN Sarawak telah dibubarkan untuk PRN Sarawak ke-13 (hari mengundi 12 Disember 2026), jadi buat masa ini tiada ADUN. Senarai ADUN baharu akan dikemas kini selepas keputusan rasmi.",
+   "sumber": [
+    {
+     "nama": "NST: GPS umum 82 calon PRN Sarawak",
+     "url": "https://www.nst.com.my/amp/news/regional/2026/11/1585535/gps-names-11-newcomers-full-82-candidate-line-sarawak-polls"
+    }
+   ]
+  }
+ ]
+}

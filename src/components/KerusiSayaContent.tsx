@@ -5,7 +5,7 @@ import Link from "next/link";
 import PetaNegeri from "@/components/PetaNegeri";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
 import kerusiParlimen from "@/data/kerusi-parlimen.json";
-import wakilRakyatJson from "@/data/wakil-rakyat-selangor-wp.json";
+import wakilRakyatJson from "@/data/wakil-rakyat.json";
 
 type DaerahMengundi = {
   kod: string;
@@ -24,7 +24,7 @@ type KerusiParlimen = {
 type WakilDun = {
   kod: string;
   nama: string;
-  adun: string;
+  adun: string | null;
   tiket: string;
   catatan?: string;
 };
@@ -38,15 +38,16 @@ type WakilKerusi = {
 type WakilNegeri = {
   nama: string;
   ada_dun: boolean;
+  label_parti?: string;
+  nota?: string;
+  sumber?: { nama: string; url: string }[];
   kerusi: WakilKerusi[];
 };
 
 type WakilRakyat = {
   tajuk: string;
   setakat: string;
-  nota_adun: string;
   nota_wp: string;
-  nota_ahli_parlimen: string;
   sumber: { nama: string; url: string }[];
   negeri: WakilNegeri[];
 };
@@ -116,6 +117,18 @@ function kodDun(dun: string): string {
   return sepadan ? `N.${sepadan[1]}` : dun;
 }
 
+function barisPartiDun(negeri: WakilNegeri, dun: WakilDun): string {
+  const label = negeri.label_parti ?? "Parti";
+  if (negeri.nama === "Selangor") {
+    return dun.catatan
+      ? `${dun.catatan} atas tiket ${dun.tiket}`
+      : `${label} ${dun.tiket}`;
+  }
+  return dun.catatan
+    ? `${dun.catatan} · ${label}: ${dun.tiket}`
+    : `${label}: ${dun.tiket}`;
+}
+
 function slugNegeri(negeri: string): string {
   return negeri.toLowerCase().replaceAll(" ", "-");
 }
@@ -126,7 +139,6 @@ export default function KerusiSayaContent() {
   const [kerusiKod, setKerusiKod] = useState<string>("");
   const [dunKod, setDunKod] = useState<string>("");
   const [kilat, setKilat] = useState<boolean>(false);
-  const [notaKod, setNotaKod] = useState<string>("");
   const kadHasilRef = useRef<HTMLDivElement>(null);
   const gridNegeriRef = useRef<HTMLDivElement>(null);
   const dunRef = useRef<HTMLDivElement>(null);
@@ -141,18 +153,20 @@ export default function KerusiSayaContent() {
   const mpDipilih =
     kerusiDewanRakyat.find((k) => k.kod === kerusiKod)?.ahliParlimen ?? null;
   const adaWakil = kerusiDipilih !== null && (!perluDun || dunDipilih !== null);
-  const kerusiNegeriLain = kerusiDewanRakyat.filter(
-    (k) => k.negeri === negeri,
-  );
 
   const jumlahKerusiParlimen = kerusiDewanRakyat.filter(
     (k) => k.negeri === negeri,
   ).length;
 
+  const jumlahDun = kerusiWakil.reduce((a, k) => a + k.dun.length, 0);
+
   let catatanKerusi = " · Ahli Parlimen sahaja";
-  if (negeri === "Selangor") catatanKerusi = " · 56 DUN · Liputan penuh";
-  if (negeri === "WP Kuala Lumpur" || negeri === "WP Putrajaya") {
-    catatanKerusi = " · Tiada DUN · Liputan penuh";
+  if (negeriWakil?.ada_dun) {
+    catatanKerusi = ` · ${jumlahDun} DUN`;
+  } else if (negeri === "Sarawak") {
+    catatanKerusi = " · DUN dibubarkan, PRN 12 Disember 2026";
+  } else {
+    catatanKerusi = " · Tiada DUN";
   }
 
   function tatal(sasaran: HTMLElement | null) {
@@ -172,7 +186,6 @@ export default function KerusiSayaContent() {
     setPilihan("");
     setKerusiKod("");
     setDunKod("");
-    setNotaKod("");
     requestAnimationFrame(() => {
       gridNegeriRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -217,8 +230,6 @@ export default function KerusiSayaContent() {
   let mesejWakil: string;
   if (negeri === "") {
     mesejWakil = "Pilih negeri anda di atas untuk mula.";
-  } else if (!negeriWakil) {
-    mesejWakil = `Carian wakil belum tersedia untuk ${negeri}. Semak kerusi anda di MySPR Semak.`;
   } else if (!kerusiDipilih) {
     mesejWakil = "Pilih kerusi parlimen anda di atas untuk melihat wakil anda.";
   } else if (perluDun && !dunDipilih) {
@@ -291,83 +302,37 @@ export default function KerusiSayaContent() {
 
         {negeri !== "" && (
           <div ref={gridNegeriRef} className="mt-6 scroll-mt-24">
-            {!negeriWakil && (
-              <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
-                <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                  Liputan Kerusi ILMU kini merangkumi Selangor, Kuala Lumpur
-                  dan Putrajaya. Untuk {negeri}, lihat senarai kerusi di bawah
-                  atau semak kerusi anda di MySPR Semak.
-                </p>
-                <a
-                  href="https://mysprsemak.spr.gov.my"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
-                >
-                  Semak di MySPR Semak
-                </a>
-              </div>
-            )}
-
-            {negeriWakil && (
-              <p className="text-sm text-kelabu-600">
-                Liputan penuh: Selangor, Kuala Lumpur dan Putrajaya.
-              </p>
-            )}
+            <p className="text-sm text-kelabu-600">
+              Liputan semua 16 negeri. Carian kawasan rumah tersedia untuk P102
+              Bangi.
+            </p>
 
             <h3 className="mt-6 flex flex-wrap items-center gap-3 text-xl font-bold text-jalur-biru sm:text-2xl">
               <Bendera negeri={negeri} kecil />
               <span>
                 Kerusi Parlimen di {negeri}{" "}
                 <span className="text-jalur-merah">
-                  ({(negeriWakil ? kerusiWakil : kerusiNegeriLain).length}{" "}
-                  kerusi)
+                  ({kerusiWakil.length} kerusi)
                 </span>
               </span>
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {negeriWakil
-                ? kerusiWakil.map((k) => {
-                    const mp =
-                      kerusiDewanRakyat.find((p) => p.kod === k.kod)
-                        ?.ahliParlimen ?? null;
-                    return (
-                      <button
-                        key={k.kod}
-                        type="button"
-                        onClick={() => pilihKerusi(k.kod)}
-                        className={`flex items-start justify-between gap-3 p-4 text-left transition-colors ${
-                          kerusiKod === k.kod
-                            ? "border border-jalur-biru bg-kelabu-50"
-                            : "border border-kelabu-200 bg-putih hover:bg-kelabu-50"
-                        }`}
-                      >
-                        <span>
-                          <span className="block text-sm font-semibold text-kelabu-600">
-                            {k.kod}
-                          </span>
-                          <span className="mt-1 block text-base font-semibold text-jalur-biru">
-                            {k.nama}
-                          </span>
-                          <span className="mt-1 block text-base text-kelabu-600">
-                            {mp ?? "Kerusi kosong buat masa ini"}
-                          </span>
-                        </span>
-                        {k.kod === "P.102" && (
-                          <span className="shrink-0 bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
-                            Perintis
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })
-                : kerusiNegeriLain.map((k) => (
-                    <button
-                      key={k.kod}
-                      type="button"
-                      onClick={() => setNotaKod(notaKod === k.kod ? "" : k.kod)}
-                      className="border border-kelabu-200 bg-putih p-4 text-left transition-colors hover:bg-kelabu-50"
-                    >
+              {kerusiWakil.map((k) => {
+                const mp =
+                  kerusiDewanRakyat.find((p) => p.kod === k.kod)
+                    ?.ahliParlimen ?? null;
+                return (
+                  <button
+                    key={k.kod}
+                    type="button"
+                    onClick={() => pilihKerusi(k.kod)}
+                    className={`flex items-start justify-between gap-3 p-4 text-left transition-colors ${
+                      kerusiKod === k.kod
+                        ? "border border-jalur-biru bg-kelabu-50"
+                        : "border border-kelabu-200 bg-putih hover:bg-kelabu-50"
+                    }`}
+                  >
+                    <span>
                       <span className="block text-sm font-semibold text-kelabu-600">
                         {k.kod}
                       </span>
@@ -375,15 +340,17 @@ export default function KerusiSayaContent() {
                         {k.nama}
                       </span>
                       <span className="mt-1 block text-base text-kelabu-600">
-                        {k.ahliParlimen ?? "Kosong"}
+                        {mp ?? "Kerusi kosong buat masa ini"}
                       </span>
-                      {notaKod === k.kod && (
-                        <span className="mt-2 block text-sm text-kelabu-600">
-                          Butiran penuh akan datang. Sahkan di MySPR Semak.
-                        </span>
-                      )}
-                    </button>
-                  ))}
+                    </span>
+                    {k.kod === "P.102" && (
+                      <span className="shrink-0 bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
+                        Perintis
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
             <p className="mt-4 text-sm text-kelabu-600">
               Sumber: senarai Ahli Dewan Rakyat Parlimen ke-15 (Wikipedia),
@@ -527,12 +494,14 @@ export default function KerusiSayaContent() {
                     ADUN anda · {dunDipilih.kod} {dunDipilih.nama}
                   </h3>
                   <p className="mt-3 text-lg font-semibold text-jalur-biru">
-                    {dunDipilih.adun}
+                    {dunDipilih.adun ?? "Kerusi kosong"}
                   </p>
                   <p className="mt-1 text-sm text-kelabu-600">
-                    {dunDipilih.catatan
-                      ? `${dunDipilih.catatan} atas tiket ${dunDipilih.tiket}`
-                      : `Menang PRN Selangor 2023 atas tiket ${dunDipilih.tiket}`}
+                    {dunDipilih.adun === null
+                      ? dunDipilih.catatan
+                      : negeriWakil
+                        ? barisPartiDun(negeriWakil, dunDipilih)
+                        : ""}
                   </p>
                 </div>
               </div>
@@ -551,7 +520,7 @@ export default function KerusiSayaContent() {
                 </div>
                 <div className="mt-6 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
                   <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                    {wakilRakyat.nota_wp}
+                    {negeriWakil?.nota ?? wakilRakyat.nota_wp}
                   </p>
                 </div>
               </div>
@@ -559,10 +528,10 @@ export default function KerusiSayaContent() {
 
             <div className="mt-4 space-y-1 text-sm text-kelabu-600">
               <p>{wakilRakyat.setakat}.</p>
-              {perluDun && <p>{wakilRakyat.nota_adun}</p>}
+              {negeriWakil?.nota && <p>{negeriWakil.nota}</p>}
               <p>
                 Sumber:{" "}
-                {wakilRakyat.sumber.map((s, i) => (
+                {(negeriWakil?.sumber ?? wakilRakyat.sumber).map((s, i) => (
                   <span key={s.url}>
                     {i > 0 ? ", " : ""}
                     <a

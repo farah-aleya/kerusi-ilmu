@@ -77,7 +77,7 @@ export default async function Home() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-jalur-merah">
-              PRU16 · Selangor, Kuala Lumpur, Putrajaya
+              PRU16 · Semua 16 negeri
             </p>
             <h1 className="mt-5 text-[2.9rem] font-bold leading-[1.1] text-jalur-biru sm:text-5xl xl:text-[5.25rem]">
               <span className="block">Undi Pertama,</span>
@@ -174,8 +174,8 @@ export default async function Home() {
               Bukan di Bangi? Cari kerusi anda →
             </Link>
             <p className="mt-4 text-sm text-kelabu-600">
-              Kerusi Saya kini meliputi semua 22 kerusi Selangor, 11 kerusi
-              Kuala Lumpur dan Putrajaya.
+              Kerusi Saya kini meliputi semua 222 kerusi Parlimen dan ADUN di
+              setiap negeri.
             </p>
           </aside>
         </div>
