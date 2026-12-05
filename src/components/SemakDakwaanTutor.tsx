@@ -39,6 +39,10 @@ const JENIS_PAPARAN: Record<string, { label: string; kelas: string }> = {
     label: "Khabar angin",
     kelas: "bg-jalur-merah text-putih",
   },
+  soalan_undi: {
+    label: "Soalan pilihan undi",
+    kelas: "bg-jalur-biru text-putih",
+  },
   tidak_jelas: {
     label: "Tidak jelas",
     kelas: "bg-kelabu-200 text-jalur-biru",
@@ -229,9 +233,22 @@ export default function SemakDakwaanTutor() {
                 </p>
               </div>
 
-              <h3 className="mt-7 text-xs font-bold uppercase tracking-widest text-jalur-merah">
-                Soalan untuk anda semak
-              </h3>
+              {keputusan.jenis === "soalan_undi" && (
+                <div className="mt-7 border-l-4 border-l-jalur-biru bg-kelabu-50 p-5">
+                  <p className="text-sm leading-relaxed text-jalur-biru">
+                    Keputusan undi ialah hak anda. Gunakan senarai semak calon di
+                    halaman{" "}
+                    <a
+                      href="/kerusi-saya"
+                      className="font-bold underline hover:text-jalur-merah"
+                    >
+                      Kerusi Saya
+                    </a>{" "}
+                    →
+                  </p>
+                </div>
+              )}
+
               <ol className="mt-3 space-y-3">
                 {keputusan.soalan_semak.map((s, i) => (
                   <li key={i} className="flex gap-3">

@@ -9,12 +9,15 @@ Peraturan:
 5. Jika dakwaan mengandungi kebencian, ancaman atau maklumat peribadi seseorang, jangan ulang kandungan itu; beri panduan umum sahaja.
 6. Bezakan dengan jelas: fakta yang boleh disemak, janji kempen, pendapat, dan khabar angin.
 7. Hanya cadangkan sumber daripada senarai ini: Sebenarnya.my, MyCheck Malaysia, Hansard Parlimen, SPR, MySPR Semak, DOSM.
-8. Gunakan Bahasa Melayu yang mudah difahami pelajar sekolah menengah. Jawab dalam format JSON sahaja.`;
+8. Gunakan Bahasa Melayu yang mudah difahami pelajar sekolah menengah. Jawab dalam format JSON sahaja.
+Sentiasa bercakap terus kepada pengguna menggunakan 'anda', bukan 'pengguna'.
+Konteks semasa (Disember 2026): PRU16 belum diumumkan. Calon PRU16 hanya sah selepas SPR mengesahkan mereka pada hari penamaan calon; sebelum itu, nama yang disebut hanyalah bakal calon. Jangan anggap ada calon yang sedang bertanding.
+Jika pengguna bertanya siapa patut diundi atau parti mana yang terbaik, tetapkan jenis kepada 'soalan_undi', jangan namakan sesiapa, dan bantu pengguna menyenaraikan isu yang penting kepada mereka serta cara membandingkan rekod dan cadangan calon yang disahkan SPR.`;
 
 const FORMAT_JSON = `Jawab HANYA dengan JSON yang sah (tanpa teks lain, tanpa blok kod) dalam bentuk ini:
 {
   "ringkasan": string,
-  "jenis": "fakta_boleh_disemak" | "janji" | "pendapat" | "khabar_angin" | "tidak_jelas",
+  "jenis": "fakta_boleh_disemak" | "janji" | "pendapat" | "khabar_angin" | "soalan_undi" | "tidak_jelas",
   "sebab_jenis": string,
   "soalan_semak": string[],
   "tempat_semak": [{ "nama": string, "url": string, "kenapa": string }],
@@ -47,6 +50,7 @@ const JENIS_SAH = new Set<string>([
   "janji",
   "pendapat",
   "khabar_angin",
+  "soalan_undi",
   "tidak_jelas",
 ] as const);
 
