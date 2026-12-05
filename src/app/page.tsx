@@ -180,7 +180,7 @@ export default async function Home() {
           <div className="flex justify-center lg:justify-start">
             <Image
               src="/pelajar.svg"
-              alt="Ilustrasi dua pelajar sekolah menengah menggunakan telefon untuk belajar tentang mengundi"
+              alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
               width={360}
               height={300}
               priority

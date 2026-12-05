@@ -397,7 +397,7 @@ export default function KuizKesediaan() {
         <div className="lg:flex lg:items-start lg:gap-10">
           <Image
             src="/pelajar.svg"
-            alt="Ilustrasi dua pelajar sekolah menengah menggunakan telefon untuk belajar tentang mengundi"
+            alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
             width={180}
             height={150}
             className="mx-auto mb-8 block h-auto w-[180px] lg:mb-0 lg:order-2 lg:shrink-0"
