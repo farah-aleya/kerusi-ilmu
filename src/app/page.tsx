@@ -98,7 +98,7 @@ export default async function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/kerusi-saya"
+                href="/kerusi-saya#cari"
                 className="bg-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
               >
                 Cari Kerusi Saya
@@ -114,7 +114,7 @@ export default async function Home() {
 
           <aside className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
             <h2 className="text-lg font-bold text-jalur-biru sm:text-xl">
-              Kerusi Anda Sekilas
+              Kerusi Perintis: P102 Bangi
             </h2>
             <dl className="mt-5 space-y-4">
               <div>
@@ -169,6 +169,12 @@ export default async function Home() {
               className="mt-6 inline-block text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
             >
               Lihat profil kerusi →
+            </Link>
+            <Link
+              href="/kerusi-saya#cari"
+              className="mt-2 inline-block text-base font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
+            >
+              Bukan di Bangi? Cari kerusi anda →
             </Link>
           </aside>
         </div>

@@ -1,0 +1,324 @@
+{
+  "sumber": "Senarai daerah mengundi P102 Bangi berdasarkan Warta Persekutuan 18 Julai 2023 (dirujuk melalui Wikipedia). Senarai ini tidak lengkap: 53 daripada 62 daerah mengundi.",
+  "dikemaskini": "2026-12-05",
+  "daerah_mengundi": [
+    {
+      "kod": "102/25/01",
+      "nama": "Sungai Sekamat",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/02",
+      "nama": "Saujana Impian",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/03",
+      "nama": "Taman Mesra",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/04",
+      "nama": "Sungai Kantan",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/05",
+      "nama": "Taman Kajang Baharu",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/06",
+      "nama": "Kajang",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/07",
+      "nama": "Taman Delima",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/08",
+      "nama": "Bandar Kajang",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/09",
+      "nama": "Bandar Sungai Long",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/10",
+      "nama": "Bandar Mahkota Cheras",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/11",
+      "nama": "Taman Rakan",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/12",
+      "nama": "Taman Asa Jaya",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/13",
+      "nama": "Kajang Perdana",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/14",
+      "nama": "Sungai Jeluk",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/15",
+      "nama": "Taman Bukit Mewah",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/16",
+      "nama": "Reko Utara",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/17",
+      "nama": "Taman Jasmin",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/18",
+      "nama": "Reko Selatan",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/19",
+      "nama": "Taman Kajang Mewah",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/20",
+      "nama": "Bukit Kajang Baru",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/25/21",
+      "nama": "Kajang Prima",
+      "dun": "N25 Kajang",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/01",
+      "nama": "Sungai Ramal Luar",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/02",
+      "nama": "Sungai Ramal Dalam",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/03",
+      "nama": "Seksyen 3 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/04",
+      "nama": "Seksyen 1 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/05",
+      "nama": "Seksyen 6 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/06",
+      "nama": "Bangi",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/07",
+      "nama": "Taman Kajang Utama",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/08",
+      "nama": "Seksyen 4 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/09",
+      "nama": "Seksyen 5 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/10",
+      "nama": "Seksyen 2 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/11",
+      "nama": "Universiti Kebangsaan Malaysia",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/12",
+      "nama": "Seksyen 7, 8 dan 9 BBB",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/13",
+      "nama": "Bandar Teknologi Kajang",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/26/14",
+      "nama": "Impian Ehsan",
+      "dun": "N26 Sungai Ramal",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/01",
+      "nama": "Kampung Baharu Balakong",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/02",
+      "nama": "Bandar Damai Perdana",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/03",
+      "nama": "Perimbun",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/04",
+      "nama": "Batu 11 Cheras",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/05",
+      "nama": "Cheras Perdana",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/06",
+      "nama": "Bandar Tun Hussein Onn",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/07",
+      "nama": "Simpang Balak",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/08",
+      "nama": "Desa Baiduri",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/09",
+      "nama": "Cheras Jaya",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/10",
+      "nama": "Taman Suria Jaya",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/11",
+      "nama": "Taman Sri Bahagia",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/12",
+      "nama": "Balakong Jaya",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/13",
+      "nama": "Taming Jaya",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/14",
+      "nama": "Sungai Chua Satu",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/15",
+      "nama": "Sungai Chua Dua",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/16",
+      "nama": "Sungai Chua Tiga",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/17",
+      "nama": "Sungai Chua Empat",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    },
+    {
+      "kod": "102/27/18",
+      "nama": "Sungai Chua Lima",
+      "dun": "N27 Balakong",
+      "parlimen": "P102 Bangi"
+    }
+  ]
+}
