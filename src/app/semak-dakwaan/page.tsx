@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import PageTitleBand from "@/components/PageTitleBand";
+import SemakDakwaanTutor from "@/components/SemakDakwaanTutor";
 
 export const metadata: Metadata = {
   title: "Semak Dakwaan",
+  description:
+    "Pembantu AI mengajar anda CARA menyemak dakwaan tular, bukan memberi jawapan benar atau palsu.",
 };
 
 export default function SemakDakwaan() {
@@ -16,11 +19,7 @@ export default function SemakDakwaan() {
         }
         subtitle="Fakta, janji atau khabar angin? Semak sebelum percaya."
       />
-      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
-        <p className="border border-kelabu-200 bg-putih p-6 text-sm text-kelabu-600">
-          Akan datang
-        </p>
-      </div>
+      <SemakDakwaanTutor />
     </main>
   );
 }

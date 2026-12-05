@@ -4,3 +4,4 @@
 | --- | --- | --- |
 | 2026-12-05 | Code: ILMUcode (ILMU GLM 5.3 / 5.3 Flash) | Initial project setup and skeleton |
 | 2026-12-05 | Logo SVG and design direction drafted with Claude (design assets and planning only); Code: ILMUcode | Site redesign: Jalur Gemilang theme, chair logo, live election news |
+| 2026-12-05 | Runtime AI: ILMU API (https://api.ilmu.ai/v1, model ilmu-mini-v3.3) for Semak Dakwaan tutor. | Semak Dakwaan: ILMU-powered claim-checking tutor |
