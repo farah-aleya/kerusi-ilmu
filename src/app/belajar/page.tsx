@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
 import PageTitleBand from "@/components/PageTitleBand";
 import IsuRekod from "@/components/IsuRekod";
-import SectionMenu from "@/components/SectionMenu";
 
 export const metadata: Metadata = {
   title: "Belajar",
@@ -75,17 +74,6 @@ function JalurPembahagi() {
   );
 }
 
-function Seterusnya({ href, nama }: { href: string; nama: string }) {
-  return (
-    <a
-      href={href}
-      className="mt-10 inline-block text-sm font-semibold text-jalur-biru underline decoration-jalur-merah"
-    >
-      Seterusnya: {nama} ↓
-    </a>
-  );
-}
-
 export default function Belajar() {
   return (
     <main>
@@ -98,10 +86,8 @@ export default function Belajar() {
         subtitle="Faham peranan wakil rakyat dan cara menilai calon."
       />
 
-      <SectionMenu />
-
       {/* Apa kerja Ahli Parlimen? */}
-      <section id="kerja-mp" className="scroll-mt-32 bg-putih py-14">
+      <section id="kerja-mp" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
             Bahagian 1 daripada 5
@@ -125,14 +111,13 @@ export default function Belajar() {
               </div>
             ))}
           </div>
-          <Seterusnya href="#mp-vs-adun" nama="MP vs ADUN" />
         </div>
       </section>
 
       <JalurPembahagi />
 
       {/* Ahli Parlimen vs ADUN */}
-      <section id="mp-vs-adun" className="scroll-mt-32 bg-kelabu-50 py-14">
+      <section id="mp-vs-adun" className="scroll-mt-20 bg-kelabu-50 py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
             Bahagian 2 daripada 5
@@ -172,14 +157,13 @@ export default function Belajar() {
               </tbody>
             </table>
           </div>
-          <Seterusnya href="#kertas-undi" nama="Kertas undi" />
         </div>
       </section>
 
       <JalurPembahagi />
 
       {/* Apa yang anda pilih dalam PRU16? */}
-      <section id="kertas-undi" className="scroll-mt-32 bg-putih py-14">
+      <section id="kertas-undi" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
             Bahagian 3 daripada 5
@@ -195,7 +179,6 @@ export default function Belajar() {
               terakhir Ogos 2023), kecuali jika DUN dibubarkan serentak.
             </p>
           </div>
-          <Seterusnya href="#isu-rekod" nama="Isu dan rekod" />
         </div>
       </section>
 
@@ -208,14 +191,13 @@ export default function Belajar() {
             Bahagian 4 daripada 5
           </p>
           <IsuRekod />
-          <Seterusnya href="#bandingkan-calon" nama="Bandingkan calon" />
         </div>
       </div>
 
       <JalurPembahagi />
 
       {/* Bandingkan Calon */}
-      <section id="bandingkan-calon" className="scroll-mt-32 bg-putih py-14">
+      <section id="bandingkan-calon" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
             Bahagian 5 daripada 5
