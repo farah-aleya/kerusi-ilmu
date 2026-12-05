@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Titillium_Web } from "next/font/google";
+import { Titillium_Web, Oxanium } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +9,12 @@ const titillium = Titillium_Web({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   variable: "--font-titillium",
+});
+
+const oxanium = Oxanium({
+  subsets: ["latin"],
+  weight: ["300", "800"],
+  variable: "--font-oxanium",
 });
 
 export const metadata: Metadata = {
@@ -22,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ms" className={`${titillium.variable} h-full antialiased`}>
+    <html lang="ms" className={`${titillium.variable} ${oxanium.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-putih font-sans text-jalur-biru">
         <Header />
         <div className="flex-1">{children}</div>

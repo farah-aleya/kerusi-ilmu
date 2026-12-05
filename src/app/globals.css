@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-titillium);
+  --font-oxanium: var(--font-oxanium);
 }
 
 @theme {
