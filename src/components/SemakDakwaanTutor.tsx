@@ -3,24 +3,29 @@
 import { useState } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 
+import data from "@/data/contoh-dakwaan.json";
+
 const HAD_AKSARA = 500;
 
-const CONTOH = [
-  {
-    label: "Tular: Calon X sudah membina 10 sekolah baharu di Bangi tahun lepas.",
-    pendek: "Tular: sekolah",
-  },
-  {
-    label:
-      "Mesej WhatsApp: Anda mesti daftar semula sebagai pemilih sebelum 31 Disember atau hilang hak mengundi.",
-    pendek: "Mesej WhatsApp",
-  },
-  {
-    label:
-      "Video pendek: 'Jika parti kami menang, harga minyak akan turun separuh dalam sebulan.'",
-    pendek: "Video pendek",
-  },
-];
+type Sumber = { nama: string; url: string };
+
+type Contoh = {
+  id: string;
+  cip: string;
+  dakwaan: string;
+  keputusan: "PALSU" | "BENAR";
+  sebenarnya: string;
+  sumber: Sumber[];
+};
+
+type DataDakwaan = {
+  label: string;
+  tajuk_keputusan: string;
+  nota_keputusan: string;
+  contoh: Contoh[];
+};
+
+const DATA = data as DataDakwaan;
 
 const JENIS_PAPARAN: Record<string, { label: string; kelas: string }> = {
   fakta_boleh_disemak: {
@@ -86,6 +91,7 @@ type Analisis = {
 
 export default function SemakDakwaanTutor() {
   const [dakwaan, setDakwaan] = useState("");
+  const [contohId, setContohId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [ralat, setRalat] = useState("");
   const [keputusan, setKeputusan] = useState<Analisis | null>(null);
@@ -134,6 +140,13 @@ export default function SemakDakwaanTutor() {
     ? JENIS_PAPARAN[keputusan.jenis] ?? JENIS_PAPARAN.tidak_jelas
     : null;
 
+  const contohDipilih = DATA.contoh.find((c) => c.id === contohId) ?? null;
+  const tunjukKeputusanSebenar =
+    !loading &&
+    keputusan !== null &&
+    contohDipilih !== null &&
+    dakwaan === contohDipilih.dakwaan;
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Bahagian 1: Alat semak */}
@@ -160,7 +173,7 @@ export default function SemakDakwaanTutor() {
             maxLength={HAD_AKSARA}
             rows={5}
             onChange={(e) => setDakwaan(e.target.value)}
-            placeholder="Contoh: Tular: Calon X sudah membina 10 sekolah baharu di Bangi tahun lepas…"
+            placeholder="Tampal mesej tular di sini…"
             aria-describedby="dakwaan-bilang"
             className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none sm:text-lg"
           />
@@ -173,17 +186,23 @@ export default function SemakDakwaanTutor() {
           </p>
 
           <p className="mt-4 text-sm font-bold uppercase tracking-widest text-kelabu-600">
-            Contoh rekaan — cuba satu:
+            {DATA.label}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {CONTOH.map((c) => (
+            {DATA.contoh.map((c) => (
               <button
-                key={c.pendek}
+                key={c.id}
                 type="button"
-                onClick={() => setDakwaan(c.label)}
+                onClick={() => {
+                  setContohId(c.id);
+                  setDakwaan(c.dakwaan);
+                  setKeputusan(null);
+                  setPetaKeputusan("");
+                  setRalat("");
+                }}
                 className="border border-kelabu-200 bg-putih px-3 py-2 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
               >
-                {c.pendek}
+                {c.cip}
               </button>
             ))}
           </div>
@@ -239,10 +258,10 @@ export default function SemakDakwaanTutor() {
                     Keputusan undi ialah hak anda. Gunakan senarai semak calon di
                     halaman{" "}
                     <a
-                      href="/kerusi-saya"
+                      href="/belajar#bandingkan-calon"
                       className="font-bold underline hover:text-jalur-merah"
                     >
-                      Kerusi Saya
+                      Belajar
                     </a>{" "}
                     →
                   </p>
@@ -320,6 +339,59 @@ export default function SemakDakwaanTutor() {
                 dan tidak menyokong mana-mana pihak. Sentiasa rujuk sumber asal.
               </p>
             </div>
+          </div>
+        )}
+
+        {tunjukKeputusanSebenar && contohDipilih && (
+          <div
+            aria-live="polite"
+            className={`mt-6 border border-kelabu-200 border-t-4 bg-putih p-6 sm:p-8 ${
+              contohDipilih.keputusan === "PALSU"
+                ? "border-t-jalur-merah"
+                : "border-t-jalur-biru"
+            }`}
+          >
+            <h3 className="text-sm font-bold uppercase tracking-widest text-jalur-merah">
+              {DATA.tajuk_keputusan}
+            </h3>
+            <div className="mt-4">
+              <span
+                className={`inline-block px-3 py-1.5 text-sm font-bold uppercase tracking-widest ${
+                  contohDipilih.keputusan === "PALSU"
+                    ? "bg-jalur-merah text-putih"
+                    : "bg-jalur-biru text-putih"
+                }`}
+              >
+                {contohDipilih.keputusan}
+              </span>
+            </div>
+            <p className="mt-4 text-base leading-relaxed text-jalur-biru sm:text-lg">
+              {contohDipilih.sebenarnya}
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-kelabu-600 sm:text-lg">
+              Sumber:{" "}
+              {contohDipilih.sumber.map((s, i) => (
+                <span key={s.url}>
+                  {i > 0 && ", "}
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold underline hover:text-jalur-merah"
+                  >
+                    {s.nama}
+                    <ExternalLink
+                      size={14}
+                      className="shrink-0 text-jalur-biru"
+                      aria-hidden
+                    />
+                  </a>
+                </span>
+              ))}
+            </p>
+            <p className="mt-6 border-t border-kelabu-200 pt-4 text-sm leading-relaxed text-kelabu-600">
+              {DATA.nota_keputusan}
+            </p>
           </div>
         )}
       </section>

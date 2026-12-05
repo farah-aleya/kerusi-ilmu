@@ -1,0 +1,67 @@
+{
+  "label": "Contoh sebenar, cuba satu:",
+  "tajuk_keputusan": "Keputusan semakan sebenar",
+  "nota_keputusan": "Keputusan ini datang daripada sumber rasmi, bukan daripada AI. Bandingkan dengan langkah semakan di atas.",
+  "contoh": [
+    {
+      "id": "tarikh-pru16",
+      "cip": "Tarikh PRU16",
+      "dakwaan": "TULAR: Poster SPR. Penamaan calon PRU16 pada 10 Oktober 2026 dan hari mengundi pada 24 Oktober 2026. Kongsi segera!",
+      "keputusan": "PALSU",
+      "sebenarnya": "SPR menafikan poster ini. Tarikh penamaan calon dan hari mengundi dalam poster itu tidak benar dan tidak pernah dikeluarkan oleh SPR.",
+      "sumber": [
+        {
+          "nama": "Sinar Harian",
+          "url": "https://www.sinarharian.com.my/article/771666/berita/semasa/spr-nafi-pru16-diadakan-24-oktober-2026"
+        },
+        {
+          "nama": "Agenda Daily",
+          "url": "https://agendadaily.my/spr-nafi-tarikh-pru-16-tular/"
+        }
+      ]
+    },
+    {
+      "id": "tambang-mengundi",
+      "cip": "Tambang balik mengundi",
+      "dakwaan": "Pengundi boleh tuntut duit tambang balik mengundi di pejabat daerah tempat mengundi. Bayaran ikut jarak perjalanan.",
+      "keputusan": "PALSU",
+      "sebenarnya": "SPR menjelaskan ia tidak pernah mengeluarkan makluman bahawa pengundi boleh menuntut tambang perjalanan mengikut jarak.",
+      "sumber": [
+        {
+          "nama": "Sebenarnya.my",
+          "url": "https://sebenarnya.my/pengundi-boleh-tuntut-elaun-pulang-mengundi-di-pejabat-pejabat-daerah/"
+        }
+      ]
+    },
+    {
+      "id": "daftar-automatik",
+      "cip": "Daftar automatik",
+      "dakwaan": "Bila umur 18 tahun, SPR akan daftarkan anda sebagai pengundi secara automatik. Tak perlu isi borang.",
+      "keputusan": "BENAR",
+      "sebenarnya": "Warganegara yang mencapai umur 18 tahun didaftarkan sebagai pemilih secara automatik oleh SPR. Proses ini boleh mengambil masa sehingga sebulan setengah selepas hari jadi ke-18. Semak status anda di MySPR Semak.",
+      "sumber": [
+        {
+          "nama": "SPR (Soalan Lazim)",
+          "url": "https://spr.gov.my/wp-content/uploads/2024/10/Final-FAQ-Pengundi-18-Tahun-dan-PPSA_0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "media-sosial-16",
+      "cip": "Media sosial bawah 16",
+      "dakwaan": "Mulai 2026, remaja bawah 16 tahun tidak boleh buka akaun media sosial sendiri.",
+      "keputusan": "BENAR",
+      "sebenarnya": "Had umur ini dikuatkuasakan mulai 1 Jun 2026 untuk platform yang mempunyai sekurang-kurangnya 8 juta pengguna. Akaun yang diuruskan oleh ibu bapa masih dibenarkan.",
+      "sumber": [
+        {
+          "nama": "Malaysiakini",
+          "url": "https://www.malaysiakini.com/news/761516"
+        },
+        {
+          "nama": "Bernama",
+          "url": "https://bernama.com/bm/am/news.php?id=2530494"
+        }
+      ]
+    }
+  ]
+}
