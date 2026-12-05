@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import PetaNegeri from "@/components/PetaNegeri";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
 import kerusiParlimen from "@/data/kerusi-parlimen.json";
 import wakilRakyatJson from "@/data/wakil-rakyat-selangor-wp.json";
@@ -66,6 +67,30 @@ const wakilRakyat = wakilRakyatJson as WakilRakyat;
 
 const TIADA_DALAM_SENARAI = "tiada-dalam-senarai";
 
+function Bendera({
+  negeri,
+  kecil,
+}: {
+  negeri: string;
+  kecil?: boolean;
+}) {
+  const [ada, setAda] = useState(true);
+  if (!ada) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/bendera/${slugNegeri(negeri)}.svg`}
+      alt={`Bendera ${negeri}`}
+      onError={() => setAda(false)}
+      className={
+        kecil
+          ? "h-6 w-auto border border-kelabu-200"
+          : "h-10 w-auto border border-kelabu-200"
+      }
+    />
+  );
+}
+
 const negeriList = [
   "Perlis",
   "Kedah",
@@ -89,6 +114,10 @@ function kodDun(dun: string): string {
   // "N25 Kajang" -> "N.25"
   const sepadan = dun.match(/^N(\d+)\b/);
   return sepadan ? `N.${sepadan[1]}` : dun;
+}
+
+function slugNegeri(negeri: string): string {
+  return negeri.toLowerCase().replaceAll(" ", "-");
 }
 
 export default function KerusiSayaContent() {
@@ -115,6 +144,16 @@ export default function KerusiSayaContent() {
   const kerusiNegeriLain = kerusiDewanRakyat.filter(
     (k) => k.negeri === negeri,
   );
+
+  const jumlahKerusiParlimen = kerusiDewanRakyat.filter(
+    (k) => k.negeri === negeri,
+  ).length;
+
+  let catatanKerusi = " · Ahli Parlimen sahaja";
+  if (negeri === "Selangor") catatanKerusi = " · 56 DUN · Liputan penuh";
+  if (negeri === "WP Kuala Lumpur" || negeri === "WP Putrajaya") {
+    catatanKerusi = " · Tiada DUN · Liputan penuh";
+  }
 
   function tatal(sasaran: HTMLElement | null) {
     requestAnimationFrame(() => {
@@ -204,11 +243,34 @@ export default function KerusiSayaContent() {
         </p>
 
         <div className="mt-6">
+          <PetaNegeri selected={negeri} onSelect={onChangeNegeri} />
+        </div>
+
+        {negeri !== "" && (
+          <div className="mt-4 flex items-center gap-4 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-4">
+            <Bendera negeri={negeri} />
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-bold text-jalur-biru">{negeri}</p>
+              <p className="text-sm text-kelabu-600">
+                {jumlahKerusiParlimen} kerusi Parlimen{catatanKerusi}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => tatal(gridNegeriRef.current)}
+              className="shrink-0 border border-jalur-biru bg-putih px-4 py-2 text-sm font-semibold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50"
+            >
+              Lihat kerusi
+            </button>
+          </div>
+        )}
+
+        <div className="mt-6">
           <label
             htmlFor="pilih-negeri"
             className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
           >
-            Pilih negeri
+            Atau pilih daripada senarai
           </label>
           <select
             id="pilih-negeri"
@@ -253,11 +315,14 @@ export default function KerusiSayaContent() {
               </p>
             )}
 
-            <h3 className="mt-6 text-xl font-bold text-jalur-biru sm:text-2xl">
-              Kerusi Parlimen di {negeri}{" "}
-              <span className="text-jalur-merah">
-                ({(negeriWakil ? kerusiWakil : kerusiNegeriLain).length}{" "}
-                kerusi)
+            <h3 className="mt-6 flex flex-wrap items-center gap-3 text-xl font-bold text-jalur-biru sm:text-2xl">
+              <Bendera negeri={negeri} kecil />
+              <span>
+                Kerusi Parlimen di {negeri}{" "}
+                <span className="text-jalur-merah">
+                  ({(negeriWakil ? kerusiWakil : kerusiNegeriLain).length}{" "}
+                  kerusi)
+                </span>
               </span>
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">

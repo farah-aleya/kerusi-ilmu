@@ -15,3 +15,4 @@
 | 2026-12-05 | Claude: researched and compiled real fact-checked examples (src/data/contoh-dakwaan.json) with sources. | Semak Dakwaan: contoh dakwaan sebenar yang telah disemak |
 | 2026-12-05 | Claude: researched and compiled Selangor, KL and Putrajaya representatives (src/data/wakil-rakyat-selangor-wp.json) from PRN Selangor 2023 results and PRK Kuala Kubu Baharu 2024. | Kerusi Saya: liputan penuh Selangor, KL dan Putrajaya |
 | 2026-12-05 | Code: ILMUcode. | Built Isu & Rekod, Kenali pihak, real-example verdict cards, two-column Semak Dakwaan layout, /berita page, full Selangor/KL/Putrajaya Kerusi Saya flow |
+| 2026-12-05 | Wikimedia Commons | State flag SVGs (public domain government symbols) in public/bendera/ |
