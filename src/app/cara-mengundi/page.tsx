@@ -1,48 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageTitleBand from "@/components/PageTitleBand";
+import { T } from "@/i18n/T";
+import KadUndiTerbanyakMenang from "./KadUndiTerbanyakMenang";
 
 export const metadata: Metadata = {
   title: "Cara Mengundi",
 };
 
 const langkah = [
-  {
-    title: "Umur 18: anda didaftar secara automatik",
-    description:
-      "Warganegara berumur 18 tahun ke atas dengan rekod lengkap di JPN didaftarkan sebagai pemilih oleh SPR tanpa perlu memohon.",
-  },
-  {
-    title: "Semak status anda",
-    description:
-      "Rekod pemilih baharu diproses melalui daftar pemilih bulanan SPR sebelum muncul di MySPR Semak. Semak melalui aplikasi atau laman MySPR Semak atau talian SPR 03-8892 7218.",
-  },
-  {
-    title: "Pastikan alamat MyKad anda betul",
-    description:
-      "Tempat mengundi ditentukan oleh alamat dalam rekod JPN. Jika berpindah, kemas kini alamat MyKad anda di JPN.",
-  },
-  {
-    title: "Sebelum hari mengundi",
-    description:
-      "Semak pusat mengundi, saluran dan nombor siri anda di MySPR Semak. Kenali calon yang disahkan SPR di kawasan anda.",
-  },
-  {
-    title: "Pada hari mengundi",
-    description:
-      "Bawa MyKad asal. Beratur di saluran anda. Pegawai SPR akan menyemak identiti anda dan mencalit dakwat kekal pada jari.",
-  },
-  {
-    title: "Mengundi",
-    description:
-      "Terima kertas undi, pangkah (X) untuk SATU calon sahaja di dalam petak, lipat kertas undi dan masukkan ke dalam peti undi. Jangan ambil gambar kertas undi anda.",
-  },
-];
-
-const calonContoh = [
-  { nama: "Calon A", undi: 4200, peratus: 42, barClass: "bg-jalur-biru" },
-  { nama: "Calon B", undi: 3900, peratus: 39, barClass: "bg-jalur-kuning" },
-  { nama: "Calon C", undi: 1900, peratus: 19, barClass: "bg-jalur-merah" },
+  { tajuk: "langkah1Tajuk", teks: "langkah1Teks" },
+  { tajuk: "langkah2Tajuk", teks: "langkah2Teks" },
+  { tajuk: "langkah3Tajuk", teks: "langkah3Teks" },
+  { tajuk: "langkah4Tajuk", teks: "langkah4Teks" },
+  { tajuk: "langkah5Tajuk", teks: "langkah5Teks" },
+  { tajuk: "langkah6Tajuk", teks: "langkah6Teks" },
 ];
 
 export default function CaraMengundi() {
@@ -51,10 +23,13 @@ export default function CaraMengundi() {
       <PageTitleBand
         title={
           <>
-            Cara <span className="bg-jalur-kuning px-2 py-0.5">Mengundi</span>
+            <T ns="caraMengundi" k="tajukBand1" />
+            <span className="bg-jalur-kuning px-2 py-0.5">
+              <T ns="caraMengundi" k="tajukBand2" />
+            </span>
           </>
         }
-        subtitle="Dari pendaftaran hingga ke peti undi, langkah demi langkah."
+        subtitle={<T ns="caraMengundi" k="subtajuk" />}
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
@@ -64,11 +39,14 @@ export default function CaraMengundi() {
             id="langkah-mengundi"
             className="text-2xl font-bold text-jalur-biru sm:text-3xl"
           >
-            Enam langkah <span className="text-jalur-merah">menjadi pengundi</span>
+            <T ns="caraMengundi" k="langkahTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="caraMengundi" k="langkahTajuk2" />
+            </span>
           </h2>
           <ol className="mt-8 space-y-0">
             {langkah.map((step, i) => (
-              <li key={step.title} className="relative flex gap-6 pb-8">
+              <li key={step.tajuk} className="relative flex gap-6 pb-8">
                 {i < langkah.length - 1 && (
                   <span
                     aria-hidden
@@ -80,17 +58,17 @@ export default function CaraMengundi() {
                 </span>
                 <div className="border border-kelabu-200 bg-putih p-5 shadow-[6px_6px_0_0_#E5E7EB] sm:p-6">
                   <h3 className="text-xl font-bold text-jalur-biru sm:text-xl">
-                    {step.title}
+                    <T ns="caraMengundi" k={step.tajuk} />
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                    {step.description}
+                    <T ns="caraMengundi" k={step.teks} />
                   </p>
                 </div>
               </li>
             ))}
           </ol>
           <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-            Semak status anda di{" "}
+            <T ns="caraMengundi" k="semakStatus1" />
             <a
               href="https://mysprsemak.spr.gov.my"
               target="_blank"
@@ -98,8 +76,8 @@ export default function CaraMengundi() {
               className="font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
             >
               MySPR Semak
-            </a>{" "}
-            atau talian SPR 03-8892 7218.
+            </a>
+            <T ns="caraMengundi" k="semakStatus2" />
           </p>
         </section>
 
@@ -109,62 +87,23 @@ export default function CaraMengundi() {
             id="kerusi-dimenangi"
             className="text-2xl font-bold text-jalur-biru sm:text-3xl"
           >
-            Bagaimana kerusi <span className="text-jalur-merah">dimenangi?</span>
+            <T ns="caraMengundi" k="kerusiTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="caraMengundi" k="kerusiTajuk2" />
+            </span>
           </h2>
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Card 1: Undi terbanyak menang */}
-            <div className="border border-kelabu-200 bg-putih p-6 shadow-[6px_6px_0_0_#E5E7EB] sm:p-8">
-              <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
-                Undi terbanyak menang
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                Malaysia menggunakan sistem first-past-the-post. Calon dengan
-                undi paling banyak di sesuatu kawasan menang kerusi itu,
-                walaupun kurang daripada separuh jumlah undi.
-              </p>
-
-              <div className="mt-6 border border-kelabu-200 bg-kelabu-50 p-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-                  Contoh rekaan
-                </p>
-                <div className="mt-4 space-y-4">
-                  {calonContoh.map((calon) => (
-                    <div key={calon.nama}>
-                      <div className="flex items-baseline justify-between text-base">
-                        <span className="font-semibold text-jalur-biru">
-                          {calon.nama}
-                        </span>
-                        <span className="text-kelabu-600">
-                          {calon.undi.toLocaleString("ms-MY")} undi
-                        </span>
-                      </div>
-                      <div className="mt-1.5 h-6 w-full bg-kelabu-200">
-                        <div
-                          className={`h-full ${calon.barClass}`}
-                          style={{ width: `${calon.peratus}%` }}
-                          role="img"
-                          aria-label={`${calon.nama}: ${calon.undi} undi (${calon.peratus}%)`}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-5 text-base font-semibold text-jalur-biru">
-                  Calon A menang dengan 42% undi.
-                </p>
-              </div>
-            </div>
+            <KadUndiTerbanyakMenang />
 
             {/* Card 2: Membentuk kerajaan */}
             <div className="border border-kelabu-200 bg-putih p-6 shadow-[6px_6px_0_0_#E5E7EB] sm:p-8">
               <h3 className="text-lg font-bold text-jalur-biru sm:text-xl">
-                Membentuk kerajaan
+                <T ns="caraMengundi" k="kerajaanTajuk" />
               </h3>
               <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                Dewan Rakyat ada 222 kerusi. Parti atau gabungan yang mendapat
-                sokongan sekurang-kurangnya 112 Ahli Parlimen boleh membentuk
-                kerajaan.
+                <T ns="caraMengundi" k="kerajaanTeks" />
               </p>
 
               <div className="mt-6">
@@ -177,13 +116,12 @@ export default function CaraMengundi() {
                 <div className="relative mt-1 h-4 text-xs text-kelabu-600">
                   <span className="absolute left-0">0</span>
                   <span className="absolute left-1/2 -translate-x-1/2 font-semibold text-jalur-biru">
-                    112 kerusi
+                    <T ns="caraMengundi" k="kerusi112" />
                   </span>
                   <span className="absolute right-0">222</span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-kelabu-600">
-                  Bar biru menunjukkan kesemua 222 kerusi Dewan Rakyat. Garis
-                  kuning menandakan majoriti mudah: 112 kerusi.
+                  <T ns="caraMengundi" k="barKeterangan" />
                 </p>
               </div>
             </div>
@@ -197,7 +135,7 @@ export default function CaraMengundi() {
               href="/kuiz"
               className="inline-block bg-jalur-biru px-7 py-3.5 text-center text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
             >
-              Uji diri anda di kuiz
+              <T ns="caraMengundi" k="butangKuiz" />
             </Link>
             <a
               href="https://www.spr.gov.my"
@@ -205,14 +143,13 @@ export default function CaraMengundi() {
               rel="noopener noreferrer"
               className="text-sm font-semibold text-jalur-biru underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
             >
-              Panduan rasmi SPR
+              <T ns="caraMengundi" k="pautanSpr" />
             </a>
           </div>
         </section>
 
         <p className="mt-12 border-t border-kelabu-200 pt-6 text-sm text-kelabu-600">
-          Maklumat disemak pada 5 Disember 2026. Sentiasa rujuk sumber rasmi
-          SPR.
+          <T ns="caraMengundi" k="notaTarikh" />
         </p>
       </div>
     </main>

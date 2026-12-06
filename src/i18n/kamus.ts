@@ -1,13 +1,14 @@
 export type Bahasa = "bm" | "en";
 
-// Setiap rencana dilebarkan kepada Record<string, string> supaya boleh diindeks
-// dengan kunci dinamik, tetapi parameter fungsi masih menguatkuasakan "en"
-// mesti ada semua kunci yang "bm" ada (dan tiada kunci lebihan).
-export type RencanaKamus = Record<string, string>;
+// Setiap rencana dilebarkan kepada Record<string, string | string[]> supaya
+// boleh diindeks dengan kunci dinamik, tetapi parameter fungsi masih
+// menguatkuasakan "en" mesti ada semua kunci yang "bm" ada (dan tiada kunci
+// lebihan). string[] untuk senarai pilihan jawapan kuiz.
+export type RencanaKamus = Record<string, string | string[]>;
 
 function kamusNamespace<K extends string>(
-  bm: Record<K, string>,
-  en: Record<K, string>,
+  bm: Record<K, string | string[]>,
+  en: Record<K, string | string[]>,
 ): { bm: RencanaKamus; en: RencanaKamus } {
   return { bm, en };
 }
@@ -27,6 +28,7 @@ export const kamus = {
       bukaMenu: "Buka menu",
       tutupMenu: "Tutup menu",
       lamanUtama: "Kerusi ILMU: Laman utama",
+      keAtas: "Kembali ke atas",
     },
     {
       utama: "Home",
@@ -41,6 +43,7 @@ export const kamus = {
       bukaMenu: "Open menu",
       tutupMenu: "Close menu",
       lamanUtama: "Kerusi ILMU: Home page",
+      keAtas: "Back to top",
     },
   ),
   footer: kamusNamespace(
@@ -463,6 +466,412 @@ export const kamus = {
       labelKerusiPru15: "GE15 Parliament seats",
     },
   ),
+  caraMengundi: kamusNamespace(
+    {
+      tajukBand1: "Cara ",
+      tajukBand2: "Mengundi",
+      subtajuk: "Dari pendaftaran hingga ke peti undi, langkah demi langkah.",
+      langkahTajuk1: "Enam langkah ",
+      langkahTajuk2: "menjadi pengundi",
+      langkah1Tajuk: "Umur 18: anda didaftar secara automatik",
+      langkah1Teks:
+        "Warganegara berumur 18 tahun ke atas dengan rekod lengkap di JPN didaftarkan sebagai pemilih oleh SPR tanpa perlu memohon.",
+      langkah2Tajuk: "Semak status anda",
+      langkah2Teks:
+        "Rekod pemilih baharu diproses melalui daftar pemilih bulanan SPR sebelum muncul di MySPR Semak. Semak melalui aplikasi atau laman MySPR Semak atau talian SPR 03-8892 7218.",
+      langkah3Tajuk: "Pastikan alamat MyKad anda betul",
+      langkah3Teks:
+        "Tempat mengundi ditentukan oleh alamat dalam rekod JPN. Jika berpindah, kemas kini alamat MyKad anda di JPN.",
+      langkah4Tajuk: "Sebelum hari mengundi",
+      langkah4Teks:
+        "Semak pusat mengundi, saluran dan nombor siri anda di MySPR Semak. Kenali calon yang disahkan SPR di kawasan anda.",
+      langkah5Tajuk: "Pada hari mengundi",
+      langkah5Teks:
+        "Bawa MyKad asal. Beratur di saluran anda. Pegawai SPR akan menyemak identiti anda dan mencalit dakwat kekal pada jari.",
+      langkah6Tajuk: "Mengundi",
+      langkah6Teks:
+        "Terima kertas undi, pangkah (X) untuk SATU calon sahaja di dalam petak, lipat kertas undi dan masukkan ke dalam peti undi. Jangan ambil gambar kertas undi anda.",
+      semakStatus1: "Semak status anda di ",
+      semakStatus2: " atau talian SPR 03-8892 7218.",
+      kerusiTajuk1: "Bagaimana kerusi ",
+      kerusiTajuk2: "dimenangi?",
+      fptpTajuk: "Undi terbanyak menang",
+      fptpTeks:
+        "Malaysia menggunakan sistem first-past-the-post. Calon dengan undi paling banyak di sesuatu kawasan menang kerusi itu, walaupun kurang daripada separuh jumlah undi.",
+      contohRekaan: "Contoh rekaan",
+      calonContohA: "Calon A",
+      calonContohB: "Calon B",
+      calonContohC: "Calon C",
+      calonMenang: "Calon A menang dengan 42% undi.",
+      kerajaanTajuk: "Membentuk kerajaan",
+      kerajaanTeks:
+        "Dewan Rakyat ada 222 kerusi. Parti atau gabungan yang mendapat sokongan sekurang-kurangnya 112 Ahli Parlimen boleh membentuk kerajaan.",
+      kerusi112: "112 kerusi",
+      barKeterangan:
+        "Bar biru menunjukkan kesemua 222 kerusi Dewan Rakyat. Garis kuning menandakan majoriti mudah: 112 kerusi.",
+      butangKuiz: "Uji diri anda di kuiz",
+      pautanSpr: "Panduan rasmi SPR",
+      notaTarikh:
+        "Maklumat disemak pada 5 Disember 2026. Sentiasa rujuk sumber rasmi SPR.",
+    },
+    {
+      tajukBand1: "How ",
+      tajukBand2: "to Vote",
+      subtajuk: "From registration to the ballot box, step by step.",
+      langkahTajuk1: "Six steps ",
+      langkahTajuk2: "to becoming a voter",
+      langkah1Tajuk: "Age 18: you are registered automatically",
+      langkah1Teks:
+        "Citizens aged 18 and above with a complete JPN record are registered as voters by SPR without needing to apply.",
+      langkah2Tajuk: "Check your status",
+      langkah2Teks:
+        "New voter records are processed through SPR's monthly voter roll before appearing on MySPR Semak. Check via the app or the MySPR Semak website or the SPR line 03-8892 7218.",
+      langkah3Tajuk: "Make sure your MyKad address is correct",
+      langkah3Teks:
+        "Your polling place is determined by the address in your JPN record. If you move, update your MyKad address with JPN.",
+      langkah4Tajuk: "Before voting day",
+      langkah4Teks:
+        "Check your polling centre, stream and serial number on MySPR Semak. Get to know the SPR-confirmed candidates in your area.",
+      langkah5Tajuk: "On voting day",
+      langkah5Teks:
+        "Bring your original MyKad. Queue at your stream. SPR officers will verify your identity and mark your finger with indelible ink.",
+      langkah6Tajuk: "Voting",
+      langkah6Teks:
+        "Receive your ballot, mark an (X) for only ONE candidate in the box, fold the ballot and put it in the ballot box. Do not take photos of your ballot.",
+      semakStatus1: "Check your status on ",
+      semakStatus2: " or the SPR line 03-8892 7218.",
+      kerusiTajuk1: "How is a seat ",
+      kerusiTajuk2: "won?",
+      fptpTajuk: "Most votes wins",
+      fptpTeks:
+        "Malaysia uses the first-past-the-post system. The candidate with the most votes in a constituency wins the seat, even with less than half of the total votes.",
+      contohRekaan: "Fictional example",
+      calonContohA: "Calon A",
+      calonContohB: "Calon B",
+      calonContohC: "Calon C",
+      calonMenang: "Calon A wins with 42% of the votes.",
+      kerajaanTajuk: "Forming the government",
+      kerajaanTeks:
+        "The Dewan Rakyat has 222 seats. The party or coalition with the support of at least 112 Members of Parliament can form the government.",
+      kerusi112: "112 seats",
+      barKeterangan:
+        "The blue bar shows all 222 Dewan Rakyat seats. The yellow line marks a simple majority: 112 seats.",
+      butangKuiz: "Test yourself in the quiz",
+      pautanSpr: "Official SPR guide",
+      notaTarikh:
+        "Information checked on 5 December 2026. Always refer to official SPR sources.",
+    },
+  ),
+  kuiz: kamusNamespace(
+    {
+      tajukBand1: "Kuiz ",
+      tajukBand2: "Kesediaan",
+      subtajuk: "Uji kesediaan anda sebagai pengundi baharu.",
+      muatkan: "Memuatkan kuiz…",
+      introTajuk1: "Sebelum dan selepas: ukur ",
+      introTajuk2: "kesediaan anda",
+      introLangkah1Label: "Kuiz Awal:",
+      introLangkah1Teks:
+        " sembilan soalan pantas untuk tahu di mana anda berdiri sekarang.",
+      introLangkah2Label: "Terokai Kerusi ILMU:",
+      introLangkah2Teks:
+        " baca halaman Kerusi Saya, Belajar, Cara Mengundi dan Semak Dakwaan.",
+      introLangkah3Label: "Kuiz Akhir:",
+      introLangkah3Teks:
+        " jawab semula soalan yang sama dan lihat kad kesediaan anda.",
+      skorAwal: "Skor Kuiz Awal anda: ",
+      mulaAkhir: "Mula Kuiz Akhir",
+      ulangAwal: "Ulang Kuiz Awal",
+      mulaAwal: "Mula Kuiz Awal",
+      notaPrivasi:
+        "Kemajuan anda disimpan hanya dalam pelayar ini (localStorage). Tiada nama atau data peribadi disimpan atau dihantar ke mana-mana.",
+      labelKuizAwal: "Kuiz Awal",
+      labelKuizAkhir: "Kuiz Akhir",
+      labelKemajuan: "Kemajuan kuiz",
+      labelPilihan: "Pilihan jawapan",
+      betul: "BETUL",
+      salah: "SALAH. Jawapan betul: ",
+      butangSeterusnya: "Seterusnya",
+      butangRefleksi: "Soalan Refleksi",
+      refleksiTajuk: "Soalan refleksi",
+      refleksiTeks:
+        "Tidak dinilai. Jawapan anda akan dipaparkan pada Kad Kesediaan Pengundi di akhir.",
+      refleksiLabel:
+        "Isu apa paling penting bagi anda, dan bukti apa yang akan anda guna untuk membandingkan calon?",
+      refleksiPlaceholder:
+        "Contoh: pendidikan. Saya akan bandingkan rekod kerja dan janji kempen setiap calon…",
+      butangKeputusan: "Lihat Keputusan",
+      awalSelesai: "Kuiz Awal selesai!",
+      awalTerokaiTajuk: "Terokai dulu, kemudian kuiz semula",
+      awalPautanKerusi: "Kerusi Saya: kenali kerusi P102 Bangi dan wakil anda",
+      awalPautanBelajar: "Belajar: faham peranan wakil rakyat dan cara menilai calon",
+      awalPautanMengundi: "Cara Mengundi: dari pendaftaran hingga ke peti undi",
+      awalPautanSemak: "Semak Dakwaan: fakta, janji atau khabar angin?",
+      awalCta1: "Sudah selesai menerokai? Ambil ",
+      awalCta2: " dengan soalan yang sama untuk lihat kemajuan anda.",
+      kadTajuk: "Kad Kesediaan Pengundi",
+      kadSubtajuk: "Kerusi ILMU · Kuiz Kesediaan",
+      labelSebelum: "Sebelum",
+      labelSelepas: "Selepas",
+      chipPeningkatan: "Peningkatan ",
+      refleksiSaya: "Refleksi saya",
+      kadKongsi: "Tangkap layar kad ini dan kongsikan kemajuan anda.",
+      butangUlang: "Ulang Dari Awal",
+      notaPadam:
+        "Ini memadam skor Kuiz Awal dan Kuiz Akhir anda dari pelayar ini.",
+      soalan1:
+        "Apakah yang menentukan kawasan mengundi anda?",
+      soalan1Pilihan: [
+        "Alamat sekolah atau asrama",
+        "Alamat dalam rekod JPN (MyKad)",
+        "Pilihan anda sendiri",
+        "Parti yang anda sokong",
+      ],
+      soalan1Penjelasan: "Tempat mengundi ditentukan oleh alamat dalam rekod JPN.",
+      soalan2:
+        "Pada umur berapa warganegara Malaysia layak didaftar sebagai pemilih?",
+      soalan2Pilihan: ["16 tahun", "18 tahun", "21 tahun", "25 tahun"],
+      soalan2Penjelasan: "Sejak Undi18, umur layak ialah 18 tahun.",
+      soalan3:
+        "Adakah anda perlu memohon sendiri untuk didaftar sebagai pemilih?",
+      soalan3Pilihan: [
+        "Ya, di pejabat pos",
+        "Ya, melalui parti politik",
+        "Tidak, SPR mendaftar secara automatik jika rekod JPN lengkap",
+        "Tidak perlu mendaftar langsung untuk mengundi",
+      ],
+      soalan3Penjelasan: "Pendaftaran pemilih kini automatik berdasarkan rekod JPN.",
+      soalan4:
+        "Di mana anda boleh menyemak status pemilih dan pusat mengundi anda?",
+      soalan4Pilihan: [
+        "MySPR Semak",
+        "Media sosial calon",
+        "Kumpulan WhatsApp",
+        "Laman web parti",
+      ],
+      soalan4Penjelasan: "MySPR Semak ialah saluran rasmi SPR.",
+      soalan5:
+        "Dalam PRU16 di P102 Bangi, kertas undi anda memilih siapa?",
+      soalan5Pilihan: [
+        "Perdana Menteri secara terus",
+        "Menteri Besar Selangor",
+        "Ahli Parlimen P102 Bangi",
+        "Semua ADUN Selangor",
+      ],
+      soalan5Penjelasan:
+        "PRU memilih Ahli Parlimen; Perdana Menteri dilantik berdasarkan sokongan majoriti Ahli Parlimen.",
+      soalan6:
+        "Bagaimanakah seorang calon memenangi kerusi Parlimen?",
+      soalan6Pilihan: [
+        "Mesti dapat lebih 50% undi",
+        "Mendapat undi paling banyak di kawasan itu",
+        "Dipilih oleh partinya selepas mengundi",
+        "Mendapat undi paling banyak di seluruh negeri",
+      ],
+      soalan6Penjelasan:
+        "Malaysia guna sistem undi terbanyak (first-past-the-post).",
+      soalan7:
+        "Berapa kerusi Dewan Rakyat diperlukan untuk membentuk kerajaan?",
+      soalan7Pilihan: ["100", "112", "148", "222"],
+      soalan7Penjelasan:
+        "Dewan Rakyat ada 222 kerusi; majoriti mudah ialah 112.",
+      soalan8:
+        'Anda terima klip tular tanpa tarikh yang mendakwa seorang calon "menipu rakyat". Apakah langkah pertama terbaik?',
+      soalan8Pilihan: [
+        "Kongsi segera supaya orang lain tahu",
+        "Percaya kerana ramai sudah kongsi",
+        "Cari sumber asal, tarikh dan konteks sebelum percaya",
+        "Abaikan semua berita politik",
+      ],
+      soalan8Penjelasan:
+        "Semak sumber asal, tarikh dan konteks; boleh rujuk Sebenarnya.my atau MyCheck Malaysia.",
+      soalan9:
+        '"Saya akan bina tiga sekolah baharu jika menang." Kenyataan ini ialah:',
+      soalan9Pilihan: [
+        "Fakta yang telah berlaku",
+        "Rekod kerja yang terdokumen",
+        "Janji kempen yang belum tentu berlaku",
+        "Keputusan rasmi SPR",
+      ],
+      soalan9Penjelasan:
+        "Bezakan janji (belum berlaku) daripada rekod kerja yang boleh disemak.",
+      mesejSkor1:
+        "Asas yang baik untuk mula. Terokai Kerusi ILMU dan cuba lagi kemudian.",
+      mesejSkor2:
+        "Anda sudah memahami asasnya. Terokai halaman lain untuk mengukuhkan lagi.",
+      mesejSkor3:
+        "Hebat! Anda sudah hampir bersedia untuk menjadi pengundi baharu.",
+    },
+    {
+      tajukBand1: "Quiz",
+      tajukBand2: "Readiness",
+      subtajuk: "Test how ready you are as a new voter.",
+      muatkan: "Loading quiz…",
+      introTajuk1: "Before and after: measure ",
+      introTajuk2: "your readiness",
+      introLangkah1Label: "Pre-Quiz:",
+      introLangkah1Teks:
+        " nine quick questions to see where you stand right now.",
+      introLangkah2Label: "Explore Kerusi ILMU:",
+      introLangkah2Teks:
+        " read the My Seat, Learn, How to Vote and Check a Claim pages.",
+      introLangkah3Label: "Post-Quiz:",
+      introLangkah3Teks:
+        " answer the same questions again and see your readiness card.",
+      skorAwal: "Your Pre-Quiz score: ",
+      mulaAkhir: "Start Post-Quiz",
+      ulangAwal: "Retake Pre-Quiz",
+      mulaAwal: "Start Pre-Quiz",
+      notaPrivasi:
+        "Your progress is stored only in this browser (localStorage). No names or personal data are stored or sent anywhere.",
+      labelKuizAwal: "Pre-Quiz",
+      labelKuizAkhir: "Post-Quiz",
+      labelKemajuan: "Quiz progress",
+      labelPilihan: "Answer options",
+      betul: "CORRECT",
+      salah: "WRONG. Correct answer: ",
+      butangSeterusnya: "Next",
+      butangRefleksi: "Reflection Question",
+      refleksiTajuk: "Reflection question",
+      refleksiTeks:
+        "Not graded. Your answer will be shown on the Voter Readiness Card at the end.",
+      refleksiLabel:
+        "Which issue matters most to you, and what evidence will you use to compare candidates?",
+      refleksiPlaceholder:
+        "Example: education. I will compare each candidate's track record and campaign promises…",
+      butangKeputusan: "See Results",
+      awalSelesai: "Pre-Quiz complete!",
+      awalTerokaiTajuk: "Explore first, then re-quiz",
+      awalPautanKerusi: "My Seat: get to know P102 Bangi and your representatives",
+      awalPautanBelajar: "Learn: what representatives do and how to judge candidates",
+      awalPautanMengundi: "How to Vote: from registration to the ballot box",
+      awalPautanSemak: "Check a Claim: fact, promise, or rumour?",
+      awalCta1: "Done exploring? Take the ",
+      awalCta2: " with the same questions to see your progress.",
+      kadTajuk: "Voter Readiness Card",
+      kadSubtajuk: "Kerusi ILMU · Readiness Quiz",
+      labelSebelum: "Before",
+      labelSelepas: "After",
+      chipPeningkatan: "Improvement ",
+      refleksiSaya: "My reflection",
+      kadKongsi: "Screenshot this card and share your progress.",
+      butangUlang: "Start Over",
+      notaPadam:
+        "This deletes your Pre-Quiz and Post-Quiz scores from this browser.",
+      soalan1: "What determines your voting constituency?",
+      soalan1Pilihan: [
+        "Your school or hostel address",
+        "The address in your JPN record (MyKad)",
+        "Your own choice",
+        "The party you support",
+      ],
+      soalan1Penjelasan:
+        "Your polling place is determined by the address in your JPN record.",
+      soalan2: "At what age can Malaysian citizens be registered as voters?",
+      soalan2Pilihan: ["16 years old", "18 years old", "21 years old", "25 years old"],
+      soalan2Penjelasan: "Since Undi18, the eligible age is 18.",
+      soalan3: "Do you need to apply yourself to be registered as a voter?",
+      soalan3Pilihan: [
+        "Yes, at the post office",
+        "Yes, through a political party",
+        "No, SPR registers you automatically if your JPN record is complete",
+        "No registration is needed at all to vote",
+      ],
+      soalan3Penjelasan: "Voter registration is now automatic based on JPN records.",
+      soalan4: "Where can you check your voter status and polling centre?",
+      soalan4Pilihan: [
+        "MySPR Semak",
+        "A candidate's social media",
+        "A WhatsApp group",
+        "A party's website",
+      ],
+      soalan4Penjelasan: "MySPR Semak is SPR's official channel.",
+      soalan5: "In GE16 in P102 Bangi, who does your ballot elect?",
+      soalan5Pilihan: [
+        "The Prime Minister directly",
+        "The Selangor Menteri Besar",
+        "The MP for P102 Bangi",
+        "All Selangor ADUNs",
+      ],
+      soalan5Penjelasan:
+        "GEs elect Members of Parliament; the Prime Minister is appointed based on the support of a majority of MPs.",
+      soalan6: "How does a candidate win a Parliament seat?",
+      soalan6Pilihan: [
+        "Must get more than 50% of the votes",
+        "Gets the most votes in the constituency",
+        "Chosen by their party after the vote",
+        "Gets the most votes in the whole state",
+      ],
+      soalan6Penjelasan:
+        "Malaysia uses the first-past-the-post system.",
+      soalan7: "How many Dewan Rakyat seats are needed to form the government?",
+      soalan7Pilihan: ["100", "112", "148", "222"],
+      soalan7Penjelasan:
+        "The Dewan Rakyat has 222 seats; a simple majority is 112.",
+      soalan8:
+        'You receive a viral clip with no date claiming a candidate "cheated the people". What is the best first step?',
+      soalan8Pilihan: [
+        "Share it immediately so others know",
+        "Believe it because many people shared it",
+        "Look for the original source, date and context before believing",
+        "Ignore all political news",
+      ],
+      soalan8Penjelasan:
+        "Check the original source, date and context; you can refer to Sebenarnya.my or MyCheck Malaysia.",
+      soalan9:
+        '"I will build three new schools if I win." This statement is:',
+      soalan9Pilihan: [
+        "A fact that has already happened",
+        "A documented track record",
+        "A campaign promise that may not happen",
+        "An official SPR decision",
+      ],
+      soalan9Penjelasan:
+        "Tell promises (not yet happened) apart from track records that can be checked.",
+      mesejSkor1:
+        "A good starting base. Explore Kerusi ILMU and try again later.",
+      mesejSkor2:
+        "You already understand the basics. Explore other pages to strengthen it further.",
+      mesejSkor3:
+        "Excellent! You are almost ready to become a new voter.",
+    },
+  ),
+  berita: kamusNamespace(
+    {
+      tajukBand1: "Berita ",
+      tajukBand2: "Pilihan Raya",
+      subtajuk: "Tajuk berita terkini daripada pelbagai media. Dikemas kini setiap 30 minit.",
+      notaBahasa: "",
+      disclaimer:
+        "Tajuk berita dikumpul secara automatik daripada pelbagai media. Kerusi ILMU tidak menyunting atau menyokong mana-mana kandungan. Sentiasa baca sumber asal.",
+      pautanSemak: "Ragu-ragu dengan sesuatu dakwaan? Semak di sini →",
+      pautanGoogleNews: "Layari Google News →",
+      kosong: "Berita tidak dapat dimuatkan sekarang. Cuba lagi sebentar.",
+    },
+    {
+      tajukBand1: "Election ",
+      tajukBand2: "News",
+      subtajuk: "Latest headlines from various media. Updated every 30 minutes.",
+      notaBahasa: "Headlines are shown in their original language.",
+      disclaimer:
+        "Headlines are collected automatically from various media. Kerusi ILMU does not edit or endorse any content. Always read the original source.",
+      pautanSemak: "Doubtful about a claim? Check it here →",
+      pautanGoogleNews: "Visit Google News →",
+      kosong: "News could not be loaded right now. Try again shortly.",
+    },
+  ),
+  notFound: kamusNamespace(
+    {
+      tajuk: "Halaman tidak dijumpai",
+      teks: "Halaman yang anda cari tidak wujud atau telah dialihkan.",
+      pautan: "Kembali ke laman utama →",
+    },
+    {
+      tajuk: "Page not found",
+      teks: "The page you are looking for does not exist or has been moved.",
+      pautan: "Back to the home page →",
+    },
+  ),
 };
 
 export type KamusNamespace = keyof typeof kamus;
@@ -511,6 +920,35 @@ export const templat = {
       `${hari} ${bulan} ${tahun}`,
     (hari: number, bulan: string, tahun: number) =>
       `${hari} ${bulan} ${tahun}`,
+  ),
+  // "{n} undi"
+  undiCalon: templatKamus(
+    (n: number) => `${n.toLocaleString("ms-MY")} undi`,
+    (n: number) =>
+      `${n.toLocaleString("en-MY")} ${n === 1 ? "vote" : "votes"}`,
+  ),
+  // "Soalan {n} / {jumlah}"
+  soalanKemajuan: templatKamus(
+    (n: number, jumlah: number) => `Soalan ${n} / ${jumlah}`,
+    (n: number, jumlah: number) => `Question ${n} / ${jumlah}`,
+  ),
+  // "{label}: {n} daripada {jumlah}" untuk aria-label bar skor
+  barSkorAria: templatKamus(
+    (label: string, n: number, jumlah: number) =>
+      `${label}: ${n} daripada ${jumlah}`,
+    (label: string, n: number, jumlah: number) => `${label}: ${n} of ${jumlah}`,
+  ),
+  // "{hari}, {n} {bulan} {tahun}" untuk label kumpulan berita
+  tarikhBerita: templatKamus(
+    (hari: string, n: number, bulan: string, tahun: number) =>
+      `${hari}, ${n} ${bulan} ${tahun}`,
+    (hari: string, n: number, bulan: string, tahun: number) =>
+      `${hari}, ${n} ${bulan} ${tahun}`,
+  ),
+  // "{j}:{m} pg/ptg" untuk masa berita
+  masaBerita: templatKamus(
+    (j: number, m: string, pagi: boolean) => `${j}:${m} ${pagi ? "pg" : "ptg"}`,
+    (j: number, m: string, pagi: boolean) => `${j}:${m} ${pagi ? "am" : "pm"}`,
   ),
 };
 

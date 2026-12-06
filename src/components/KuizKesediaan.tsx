@@ -9,123 +9,32 @@ import {
 } from "react";
 import Link from "next/link";
 import IlustrasiPelajar from "@/components/IlustrasiPelajar";
+import { useKamus, usePilihan, useTemplat } from "@/i18n/T";
+import { useBahasa } from "@/i18n/useBahasa";
+import type { Bahasa } from "@/i18n/kamus";
 
 type Kuiz = "awal" | "akhir";
 
+// Teks soalan, pilihan dan penjelasan diambil dari kamus "kuiz" dengan kunci
+// "soalan{id}", "soalan{id}Pilihan" dan "soalan{id}Penjelasan". Struktur di
+// bawah hanya menyimpan indeks, jadi jawapan dan skor tidak bergantung pada
+// bahasa; menukar bahasa semasa atau selepas kuiz mengekalkan kemajuan.
 type Soalan = {
   id: number;
-  soalan: string;
-  pilihan: string[];
+  bilPilihan: number;
   jawapan: number;
-  penjelasan: string;
 };
 
 const SOALAN: Soalan[] = [
-  {
-    id: 1,
-    soalan: "Apakah yang menentukan kawasan mengundi anda?",
-    pilihan: [
-      "Alamat sekolah atau asrama",
-      "Alamat dalam rekod JPN (MyKad)",
-      "Pilihan anda sendiri",
-      "Parti yang anda sokong",
-    ],
-    jawapan: 1,
-    penjelasan: "Tempat mengundi ditentukan oleh alamat dalam rekod JPN.",
-  },
-  {
-    id: 2,
-    soalan:
-      "Pada umur berapa warganegara Malaysia layak didaftar sebagai pemilih?",
-    pilihan: ["16 tahun", "18 tahun", "21 tahun", "25 tahun"],
-    jawapan: 1,
-    penjelasan: "Sejak Undi18, umur layak ialah 18 tahun.",
-  },
-  {
-    id: 3,
-    soalan: "Adakah anda perlu memohon sendiri untuk didaftar sebagai pemilih?",
-    pilihan: [
-      "Ya, di pejabat pos",
-      "Ya, melalui parti politik",
-      "Tidak, SPR mendaftar secara automatik jika rekod JPN lengkap",
-      "Tidak perlu mendaftar langsung untuk mengundi",
-    ],
-    jawapan: 2,
-    penjelasan: "Pendaftaran pemilih kini automatik berdasarkan rekod JPN.",
-  },
-  {
-    id: 4,
-    soalan:
-      "Di mana anda boleh menyemak status pemilih dan pusat mengundi anda?",
-    pilihan: [
-      "MySPR Semak",
-      "Media sosial calon",
-      "Kumpulan WhatsApp",
-      "Laman web parti",
-    ],
-    jawapan: 0,
-    penjelasan: "MySPR Semak ialah saluran rasmi SPR.",
-  },
-  {
-    id: 5,
-    soalan: "Dalam PRU16 di P102 Bangi, kertas undi anda memilih siapa?",
-    pilihan: [
-      "Perdana Menteri secara terus",
-      "Menteri Besar Selangor",
-      "Ahli Parlimen P102 Bangi",
-      "Semua ADUN Selangor",
-    ],
-    jawapan: 2,
-    penjelasan:
-      "PRU memilih Ahli Parlimen; Perdana Menteri dilantik berdasarkan sokongan majoriti Ahli Parlimen.",
-  },
-  {
-    id: 6,
-    soalan: "Bagaimanakah seorang calon memenangi kerusi Parlimen?",
-    pilihan: [
-      "Mesti dapat lebih 50% undi",
-      "Mendapat undi paling banyak di kawasan itu",
-      "Dipilih oleh partinya selepas mengundi",
-      "Mendapat undi paling banyak di seluruh negeri",
-    ],
-    jawapan: 1,
-    penjelasan: "Malaysia guna sistem undi terbanyak (first-past-the-post).",
-  },
-  {
-    id: 7,
-    soalan: "Berapa kerusi Dewan Rakyat diperlukan untuk membentuk kerajaan?",
-    pilihan: ["100", "112", "148", "222"],
-    jawapan: 1,
-    penjelasan: "Dewan Rakyat ada 222 kerusi; majoriti mudah ialah 112.",
-  },
-  {
-    id: 8,
-    soalan:
-      'Anda terima klip tular tanpa tarikh yang mendakwa seorang calon "menipu rakyat". Apakah langkah pertama terbaik?',
-    pilihan: [
-      "Kongsi segera supaya orang lain tahu",
-      "Percaya kerana ramai sudah kongsi",
-      "Cari sumber asal, tarikh dan konteks sebelum percaya",
-      "Abaikan semua berita politik",
-    ],
-    jawapan: 2,
-    penjelasan:
-      "Semak sumber asal, tarikh dan konteks; boleh rujuk Sebenarnya.my atau MyCheck Malaysia.",
-  },
-  {
-    id: 9,
-    soalan:
-      '"Saya akan bina tiga sekolah baharu jika menang." Kenyataan ini ialah:',
-    pilihan: [
-      "Fakta yang telah berlaku",
-      "Rekod kerja yang terdokumen",
-      "Janji kempen yang belum tentu berlaku",
-      "Keputusan rasmi SPR",
-    ],
-    jawapan: 2,
-    penjelasan:
-      "Bezakan janji (belum berlaku) daripada rekod kerja yang boleh disemak.",
-  },
+  { id: 1, bilPilihan: 4, jawapan: 1 },
+  { id: 2, bilPilihan: 4, jawapan: 1 },
+  { id: 3, bilPilihan: 4, jawapan: 2 },
+  { id: 4, bilPilihan: 4, jawapan: 0 },
+  { id: 5, bilPilihan: 4, jawapan: 2 },
+  { id: 6, bilPilihan: 4, jawapan: 1 },
+  { id: 7, bilPilihan: 4, jawapan: 1 },
+  { id: 8, bilPilihan: 4, jawapan: 2 },
+  { id: 9, bilPilihan: 4, jawapan: 2 },
 ];
 
 const JUMLAH_SOALAN = SOALAN.length;
@@ -173,27 +82,51 @@ function useSediaDiKlien() {
   );
 }
 
-function formatTarikh(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString("ms-MY", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  } catch {
-    return iso;
-  }
+const BULAN_BM = [
+  "Januari",
+  "Februari",
+  "Mac",
+  "April",
+  "Mei",
+  "Jun",
+  "Julai",
+  "Ogos",
+  "September",
+  "Oktober",
+  "November",
+  "Disember",
+];
+const BULAN_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatTarikh(iso: string, lang: Bahasa): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const bulan =
+    lang === "en" ? BULAN_EN[d.getMonth()] : BULAN_BM[d.getMonth()];
+  return `${d.getDate()} ${bulan} ${d.getFullYear()}`;
 }
 
-function mesejSkor(skor: number): string {
-  if (skor <= 3)
-    return "Asas yang baik untuk mula. Terokai Kerusi ILMU dan cuba lagi kemudian.";
-  if (skor <= 6)
-    return "Anda sudah memahami asasnya. Terokai halaman lain untuk mengukuhkan lagi.";
-  return "Hebat! Anda sudah hampir bersedia untuk menjadi pengundi baharu.";
+function mesejSkor(skor: number, k: Record<string, string>): string {
+  if (skor <= 3) return k.mesejSkor1;
+  if (skor <= 6) return k.mesejSkor2;
+  return k.mesejSkor3;
 }
 
 function BarKemajuan({ nilai }: { nilai: number }) {
+  const k = useKamus("kuiz");
   return (
     <div
       className="h-3 w-full bg-kelabu-200"
@@ -201,7 +134,7 @@ function BarKemajuan({ nilai }: { nilai: number }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={nilai}
-      aria-label="Kemajuan kuiz"
+      aria-label={k.labelKemajuan}
     >
       <div
         className="h-full bg-jalur-biru transition-all duration-300"
@@ -220,6 +153,7 @@ function BarSkor({
   skor: number;
   warna: "biru" | "kuning";
 }) {
+  const t = useTemplat();
   const peratus = Math.round((skor / JUMLAH_SOALAN) * 100);
   return (
     <div>
@@ -238,7 +172,7 @@ function BarSkor({
           }`}
           style={{ width: `${peratus}%` }}
           role="img"
-          aria-label={`${label}: ${skor} daripada ${JUMLAH_SOALAN}`}
+          aria-label={t("barSkorAria", label, skor, JUMLAH_SOALAN)}
         />
       </div>
     </div>
@@ -266,6 +200,10 @@ function LabelChip({
 }
 
 export default function KuizKesediaan() {
+  const k = useKamus("kuiz");
+  const pilihan = usePilihan("kuiz");
+  const t = useTemplat();
+  const { lang: bahasa } = useBahasa();
   const sediaDiKlien = useSediaDiKlien();
   // Muat simpanan hanya di pelayar; semasa hidrasi skrin "Memuatkan"
   // masih dipaparkan supaya tiada ketidakpadanan dengan HTML pelayan.
@@ -320,19 +258,26 @@ export default function KuizKesediaan() {
     [urutan, indeks],
   );
 
-  // Goncang susunan pilihan bagi soalan semasa.
+  const soalanTeks = soalanSkrin ? k[`soalan${soalanSkrin.id}`] : "";
+  const pilihanTeks = soalanSkrin
+    ? pilihan(`soalan${soalanSkrin.id}Pilihan`)
+    : [];
+  const penjelasanTeks = soalanSkrin ? k[`soalan${soalanSkrin.id}Penjelasan`] : "";
+
+  // Goncang susunan pilihan bagi soalan semasa; hanya indeks asal disimpan
+  // supaya susunan tidak berubah semasa menukar bahasa.
   const pilihanSusun = useMemo(() => {
     if (!soalanSkrin) return [];
     return shuffle(
-      soalanSkrin.pilihan.map((teks, asal) => ({ teks, asal })),
+      Array.from({ length: soalanSkrin.bilPilihan }, (_, i) => i),
     );
   }, [soalanSkrin]);
 
-  function mulakan(k: Kuiz) {
-    setKuiz(k);
+  function mulakan(kz: Kuiz) {
+    setKuiz(kz);
     setUrutan(
       shuffle(SOALAN.map((_, i) => i)).concat(
-        k === "akhir" ? [PENANDA_REFLEKSI] : [],
+        kz === "akhir" ? [PENANDA_REFLEKSI] : [],
       ),
     );
     setIndeks(0);
@@ -398,7 +343,7 @@ export default function KuizKesediaan() {
         className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6"
         aria-busy="true"
       >
-        <p className="text-base text-kelabu-600">Memuatkan kuiz…</p>
+        <p className="text-base text-kelabu-600">{k.muatkan}</p>
       </div>
     );
   }
@@ -416,8 +361,8 @@ export default function KuizKesediaan() {
           </div>
           <div className="max-w-2xl border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-jalur-biru">
-            Sebelum dan selepas: ukur{" "}
-            <span className="text-jalur-merah">kesediaan anda</span>
+            {k.introTajuk1}
+            <span className="text-jalur-merah">{k.introTajuk2}</span>
           </h2>
           <ol className="mt-6 space-y-4">
             <li className="flex gap-4">
@@ -425,8 +370,8 @@ export default function KuizKesediaan() {
                 1
               </span>
               <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                <strong className="text-jalur-biru">Kuiz Awal:</strong> sembilan
-                soalan pantas untuk tahu di mana anda berdiri sekarang.
+                <strong className="text-jalur-biru">{k.introLangkah1Label}</strong>
+                {k.introLangkah1Teks}
               </p>
             </li>
             <li className="flex gap-4">
@@ -434,9 +379,8 @@ export default function KuizKesediaan() {
                 2
               </span>
               <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                <strong className="text-jalur-biru">Terokai Kerusi ILMU:</strong>{" "}
-                baca halaman Kerusi Saya, Belajar, Cara Mengundi dan Semak
-                Dakwaan.
+                <strong className="text-jalur-biru">{k.introLangkah2Label}</strong>
+                {k.introLangkah2Teks}
               </p>
             </li>
             <li className="flex gap-4">
@@ -444,8 +388,8 @@ export default function KuizKesediaan() {
                 3
               </span>
               <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                <strong className="text-jalur-biru">Kuiz Akhir:</strong> jawab
-                semula soalan yang sama dan lihat kad kesediaan anda.
+                <strong className="text-jalur-biru">{k.introLangkah3Label}</strong>
+                {k.introLangkah3Teks}
               </p>
             </li>
           </ol>
@@ -453,25 +397,25 @@ export default function KuizKesediaan() {
           {simpanan?.awal ? (
             <div className="mt-8 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
               <p className="text-base text-kelabu-600">
-                Skor Kuiz Awal anda:{" "}
+                {k.skorAwal}
                 <strong className="text-jalur-biru">
                   {simpanan.awal.skor}/{JUMLAH_SOALAN}
                 </strong>{" "}
-                ({formatTarikh(simpanan.awal.tarikh)})
+                ({formatTarikh(simpanan.awal.tarikh, bahasa)})
               </p>
               <button
                 type="button"
                 onClick={() => mulakan("akhir")}
                 className="mt-4 w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] sm:w-auto"
               >
-                Mula Kuiz Akhir
+                {k.mulaAkhir}
               </button>
               <button
                 type="button"
                 onClick={() => mulakan("awal")}
                 className="mt-3 w-full border border-jalur-biru px-7 py-4 text-sm font-semibold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50 sm:ml-4 sm:mt-0 sm:w-auto"
               >
-                Ulang Kuiz Awal
+                {k.ulangAwal}
               </button>
             </div>
           ) : (
@@ -480,13 +424,12 @@ export default function KuizKesediaan() {
               onClick={() => mulakan("awal")}
               className="mt-8 w-full bg-jalur-biru px-7 py-4 text-base font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] sm:w-auto"
             >
-              Mula Kuiz Awal
+              {k.mulaAwal}
             </button>
           )}
 
           <p className="mt-6 text-sm leading-relaxed text-kelabu-600">
-            Kemajuan anda disimpan hanya dalam pelayar ini (localStorage). Tiada
-            nama atau data peribadi disimpan atau dihantar ke mana-mana.
+            {k.notaPrivasi}
           </p>
           </div>
         </div>
@@ -505,18 +448,16 @@ export default function KuizKesediaan() {
           <BarKemajuan nilai={100} />
           <div ref={penandaRefleksi} tabIndex={-1} className="mt-6 outline-none">
             <h2 className="text-xl font-bold text-jalur-biru sm:text-2xl">
-              Soalan refleksi
+              {k.refleksiTajuk}
             </h2>
             <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-              Tidak dinilai. Jawapan anda akan dipaparkan pada Kad Kesediaan
-              Pengundi di akhir.
+              {k.refleksiTeks}
             </p>
             <label
               htmlFor="refleksi"
               className="mt-6 block text-sm font-semibold text-jalur-biru"
             >
-              Isu apa paling penting bagi anda, dan bukti apa yang akan anda
-              guna untuk membandingkan calon?
+              {k.refleksiLabel}
             </label>
             <textarea
               id="refleksi"
@@ -525,7 +466,7 @@ export default function KuizKesediaan() {
               rows={5}
               onChange={(e) => setRefleksi(e.target.value)}
               className="mt-3 w-full border border-kelabu-200 bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:outline-none sm:text-lg"
-              placeholder="Contoh: pendidikan. Saya akan bandingkan rekod kerja dan janji kempen setiap calon…"
+              placeholder={k.refleksiPlaceholder}
               aria-describedby="refleksi-bilang"
             />
             <p
@@ -540,7 +481,7 @@ export default function KuizKesediaan() {
             onClick={() => tamatkan(refleksi)}
             className="mt-6 w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] sm:w-auto"
           >
-            Lihat Keputusan
+            {k.butangKeputusan}
           </button>
         </div>
       </div>
@@ -563,10 +504,10 @@ export default function KuizKesediaan() {
         <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold uppercase tracking-widest text-jalur-merah">
-              Kuiz {kuiz === "awal" ? "Awal" : "Akhir"}
+              {kuiz === "awal" ? k.labelKuizAwal : k.labelKuizAkhir}
             </span>
             <span className="text-sm font-semibold text-kelabu-600">
-              Soalan {indeks + 1} / {JUMLAH_SOALAN}
+              {t("soalanKemajuan", indeks + 1, JUMLAH_SOALAN)}
             </span>
           </div>
           <div className="mt-4">
@@ -577,17 +518,17 @@ export default function KuizKesediaan() {
             key={soalanSkrin.id}
             className="mt-6 text-lg font-bold leading-snug text-jalur-biru sm:text-xl"
           >
-            {soalanSkrin.soalan}
+            {soalanTeks}
           </h2>
 
           <div
             className="mt-6 space-y-3"
             role="group"
-            aria-label="Pilihan jawapan"
+            aria-label={k.labelPilihan}
           >
-            {pilihanSusun.map((p) => {
-              const dipilih = jawapanDipilih === p.asal;
-              const jawapanBetul = p.asal === soalanSkrin.jawapan;
+            {pilihanSusun.map((asal) => {
+              const dipilih = jawapanDipilih === asal;
+              const jawapanBetul = asal === soalanSkrin.jawapan;
               let gaya =
                 "border border-kelabu-200 bg-putih p-4 text-left text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50";
               if (jawapanDipilih !== null) {
@@ -604,14 +545,14 @@ export default function KuizKesediaan() {
               }
               return (
                 <button
-                  key={p.asal}
+                  key={asal}
                   type="button"
-                  onClick={() => jawab(p.asal)}
+                  onClick={() => jawab(asal)}
                   disabled={jawapanDipilih !== null}
                   aria-pressed={dipilih}
                   className={`block min-h-14 w-full ${gaya}`}
                 >
-                  {p.teks}
+                  {pilihanTeks[asal]}
                 </button>
               );
             })}
@@ -626,13 +567,11 @@ export default function KuizKesediaan() {
                   }`}
                 >
                   {betul
-                    ? "BETUL"
-                    : `SALAH. Jawapan betul: ${
-                        soalanSkrin.pilihan[soalanSkrin.jawapan]
-                      }`}
+                    ? k.betul
+                    : `${k.salah}${pilihanTeks[soalanSkrin.jawapan]}`}
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                  {soalanSkrin.penjelasan}
+                  {penjelasanTeks}
                 </p>
                 <button
                   type="button"
@@ -640,8 +579,8 @@ export default function KuizKesediaan() {
                   className="mt-5 w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] sm:w-auto"
                 >
                   {indeks === JUMLAH_SOALAN - 1 && kuiz === "akhir"
-                    ? "Soalan Refleksi"
-                    : "Seterusnya"}
+                    ? k.butangRefleksi
+                    : k.butangSeterusnya}
                 </button>
               </div>
             )}
@@ -661,7 +600,7 @@ export default function KuizKesediaan() {
         >
           <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
             <h2 className="text-2xl font-bold text-jalur-biru">
-              Kuiz Awal selesai!
+              {k.awalSelesai}
             </h2>
             <p className="mt-4 text-4xl font-bold text-jalur-biru">
               {skor}
@@ -670,11 +609,11 @@ export default function KuizKesediaan() {
               </span>
             </p>
             <p className="mt-4 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-              {mesejSkor(skor)}
+              {mesejSkor(skor, k)}
             </p>
 
             <h3 className="mt-8 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-              Terokai dulu, kemudian kuiz semula
+              {k.awalTerokaiTajuk}
             </h3>
             <ul className="mt-4 space-y-3">
               <li>
@@ -682,7 +621,7 @@ export default function KuizKesediaan() {
                   href="/kerusi-saya"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Kerusi Saya: kenali kerusi P102 Bangi dan wakil anda
+                  {k.awalPautanKerusi}
                 </Link>
               </li>
               <li>
@@ -690,7 +629,7 @@ export default function KuizKesediaan() {
                   href="/belajar"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Belajar: faham peranan wakil rakyat dan cara menilai calon
+                  {k.awalPautanBelajar}
                 </Link>
               </li>
               <li>
@@ -698,7 +637,7 @@ export default function KuizKesediaan() {
                   href="/cara-mengundi"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Cara Mengundi: dari pendaftaran hingga ke peti undi
+                  {k.awalPautanMengundi}
                 </Link>
               </li>
               <li>
@@ -706,23 +645,23 @@ export default function KuizKesediaan() {
                   href="/semak-dakwaan"
                   className="block border border-kelabu-200 bg-putih p-4 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                 >
-                  Semak Dakwaan: fakta, janji atau khabar angin?
+                  {k.awalPautanSemak}
                 </Link>
               </li>
             </ul>
 
             <div className="mt-8 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
               <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                Sudah selesai menerokai? Ambil{" "}
-                <strong className="text-jalur-biru">Kuiz Akhir</strong> dengan
-                soalan yang sama untuk lihat kemajuan anda.
+                {k.awalCta1}
+                <strong className="text-jalur-biru">{k.labelKuizAkhir}</strong>
+                {k.awalCta2}
               </p>
               <button
                 type="button"
                 onClick={() => mulakan("akhir")}
                 className="mt-4 w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] sm:w-auto"
               >
-                Mula Kuiz Akhir
+                {k.mulaAkhir}
               </button>
             </div>
           </div>
@@ -748,32 +687,35 @@ export default function KuizKesediaan() {
           </div>
           <div className="p-6">
             <h2 className="text-center text-lg font-bold uppercase tracking-widest text-jalur-biru">
-              Kad Kesediaan Pengundi
+              {k.kadTajuk}
             </h2>
             <p className="mt-1 text-center text-sm font-semibold uppercase tracking-widest text-kelabu-600">
-              Kerusi ILMU · Kuiz Kesediaan
+              {k.kadSubtajuk}
             </p>
 
             <div className="mt-6 space-y-4">
               {simpanan?.awal && (
                 <BarSkor
-                  label="Sebelum"
+                  label={k.labelSebelum}
                   skor={simpanan.awal.skor}
                   warna="biru"
                 />
               )}
               {simpanan?.akhir && (
                 <BarSkor
-                  label="Selepas"
+                  label={k.labelSelepas}
                   skor={simpanan.akhir.skor}
                   warna="kuning"
                 />
               )}
               <div className="flex items-center justify-center gap-3 pt-2">
-                <LabelChip teks={`Peningkatan ${bezaTeks}`} latar="merah" />
+                <LabelChip
+                  teks={`${k.chipPeningkatan}${bezaTeks}`}
+                  latar="merah"
+                />
                 {simpanan?.akhir && (
                   <LabelChip
-                    teks={formatTarikh(simpanan.akhir.tarikh)}
+                    teks={formatTarikh(simpanan.akhir.tarikh, bahasa)}
                     latar="biru"
                   />
                 )}
@@ -783,7 +725,7 @@ export default function KuizKesediaan() {
             {simpanan?.akhir?.refleksi ? (
               <div className="mt-6 border-t border-kelabu-200 pt-4">
                 <p className="text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                  Refleksi saya
+                  {k.refleksiSaya}
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-jalur-biru sm:text-lg">
                   {simpanan.akhir.refleksi}
@@ -797,22 +739,22 @@ export default function KuizKesediaan() {
           </div>
         </div>
         <p className="mt-3 text-center text-sm text-kelabu-600">
-          Tangkap layar kad ini dan kongsikan kemajuan anda.
+          {k.kadKongsi}
         </p>
 
         <div className="mt-8 border border-kelabu-200 bg-putih p-6">
           <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-            {mesejSkor(simpanan?.akhir?.skor ?? skor)}
+            {mesejSkor(simpanan?.akhir?.skor ?? skor, k)}
           </p>
           <button
             type="button"
             onClick={ulangDariAwal}
             className="mt-4 w-full border-2 border-jalur-merah bg-putih px-7 py-4 text-sm font-bold uppercase tracking-wide text-jalur-merah transition-colors hover:bg-jalur-merah hover:text-putih sm:w-auto"
           >
-            Ulang Dari Awal
+            {k.butangUlang}
           </button>
           <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
-            Ini memadam skor Kuiz Awal dan Kuiz Akhir anda dari pelayar ini.
+            {k.notaPadam}
           </p>
         </div>
       </div>

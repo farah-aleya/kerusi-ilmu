@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageTitleBand from "@/components/PageTitleBand";
 import KuizKesediaan from "@/components/KuizKesediaan";
+import { T } from "@/i18n/T";
 
 export const metadata: Metadata = {
   title: "Kuiz Kesediaan",
@@ -12,10 +13,13 @@ export default function Kuiz() {
       <PageTitleBand
         title={
           <>
-            Kuiz <span className="bg-jalur-kuning px-2 py-0.5">Kesediaan</span>
+            <T ns="kuiz" k="tajukBand1" />
+            <span className="bg-jalur-kuning px-2 py-0.5">
+              <T ns="kuiz" k="tajukBand2" />
+            </span>
           </>
         }
-        subtitle="Uji kesediaan anda sebagai pengundi baharu."
+        subtitle={<T ns="kuiz" k="subtajuk" />}
       />
       <KuizKesediaan />
     </main>

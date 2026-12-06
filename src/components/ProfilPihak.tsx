@@ -3,7 +3,7 @@
 import data from "@/data/isu-rekod.json";
 import { useKamus } from "@/i18n/T";
 import { useBahasa } from "@/i18n/useBahasa";
-import type { Bahasa, RencanaKamus } from "@/i18n/kamus";
+import type { Bahasa } from "@/i18n/kamus";
 
 type Sumber = {
   nama: string;
@@ -104,7 +104,7 @@ function KadProfil({
 }: {
   item: ProfilPihakItem;
   namaPihak: string;
-  label: RencanaKamus;
+  label: Record<string, string>;
 }) {
   const { lang } = useBahasa();
   const jenis = enJikaAda(lang, item.jenis_en, item.jenis);
