@@ -3,7 +3,7 @@
 **Kenali kerusi anda. Semak sebelum percaya. Undi dengan yakin.**
 *Know your seat. Check before you believe. Vote with confidence.*
 
-A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, covering all **222 Parliament seats and every state assembly (DUN) seat** ahead of GE16 (PRU16), with **P102 Bangi** as our street-level pilot.
+A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, covering all **222 Parliament seats and every state assembly (DUN) seat** ahead of GE16 (PRU16), with **P102 Bangi** as our street-level pilot. The site is bilingual: every page is available in both Bahasa Melayu (BM) and English (EN).
 
 🔗 **Live:** https://kerusi-ilmu.vercel.app
 🎬 **Demo video:** [link]
@@ -33,12 +33,13 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 | **Kerusi Saya** | Pick your state and seat to see your MP and ADUN, in the same neutral format for everyone. Covers all 16 states, 222 Parliament seats and 518 DUN (Sarawak DUN dissolved for its 12 Dec 2026 election); P102 Bangi also has a home-area dropdown. |
 | **Cara Mengundi** | Step-by-step from automatic registration to the ballot box, plus how first-past-the-post and the 112-seat majority work |
 | **Semak Dakwaan** | AI tutor powered by **ILMU**: paste a viral claim and get the *type* of claim (fact / promise / opinion / rumour), questions to ask, official places to check and red flags. It teaches the method and never gives a true/false verdict on political claims |
-| **Kuiz Kesediaan** | Before/after readiness quiz that ends with a shareable *Kad Kesediaan Pengundi* showing improvement |
+| **Kuiz Kesediaan** | Before/after readiness quiz that ends with a shareable *Kad Kesediaan Pengundi* showing improvement, downloadable as an image or shared directly |
 
 ## 🇲🇾 How we use ILMU
 
 - **Built with ILMUcode** (ILMU GLM 5.3 / 5.3 Flash): every page, component and API route.
 - **Runs on the ILMU API** (`ilmu-mini-v3.3` via `https://api.ilmu.ai/v1`): powers the Semak Dakwaan tutor in Bahasa Melayu, with responses in a validated JSON structure.
+- **Questions for your candidate generator**: the Belajar page offers 2 neutral questions for any candidate from a fixed list of 8 issues (up to 3 per request). No free text reaches the model, questions are the same for every candidate and party, and answers come back in validated JSON in BM or English.
 
 ## ⚖️ Neutrality and safety by design
 

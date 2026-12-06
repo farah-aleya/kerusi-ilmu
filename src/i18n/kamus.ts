@@ -616,6 +616,11 @@ export const kamus = {
       chipPeningkatan: "Peningkatan ",
       refleksiSaya: "Refleksi saya",
       kadKongsi: "Tangkap layar kad ini dan kongsikan kemajuan anda.",
+      butangSimpanGambar: "Simpan Gambar",
+      butangKongsi: "Kongsi",
+      ralatGambar: "Gambar tidak dapat dijana. Cuba lagi.",
+      teksKongsi:
+        "Saya dah cuba Kuiz Kesediaan Pengundi di Kerusi ILMU. Cuba juga: https://kerusi-ilmu.vercel.app/kuiz",
       butangUlang: "Ulang Dari Awal",
       notaPadam:
         "Ini memadam skor Kuiz Awal dan Kuiz Akhir anda dari pelayar ini.",
@@ -755,6 +760,11 @@ export const kamus = {
       chipPeningkatan: "Improvement ",
       refleksiSaya: "My reflection",
       kadKongsi: "Screenshot this card and share your progress.",
+      butangSimpanGambar: "Save Image",
+      butangKongsi: "Share",
+      ralatGambar: "Couldn't create the image. Try again.",
+      teksKongsi:
+        "I took the Voter Readiness Quiz on Kerusi ILMU. Try it too: https://kerusi-ilmu.vercel.app/kuiz",
       butangUlang: "Start Over",
       notaPadam:
         "This deletes your Pre-Quiz and Post-Quiz scores from this browser.",
@@ -976,6 +986,68 @@ export const kamus = {
       gantiTeks:
         "The AI helper can't be reached right now. You can still check it yourself with the 5 steps below, or try again in a moment.",
       gantiButang: "Try again",
+    },
+  ),
+  soalanCalon: kamusNamespace(
+    {
+      tajuk1: "Soalan untuk calon ",
+      tajuk2: "anda",
+      perenggan:
+        "Pilih sehingga 3 isu yang penting untuk anda. ILMU akan cadangkan soalan neutral yang boleh anda tanya kepada mana-mana calon.",
+      isuPendidikan: "Pendidikan dan PTPTN",
+      isuKerja: "Kerja dan gaji",
+      isuRumah: "Rumah pertama",
+      isuKos: "Kos sara hidup",
+      isuInternet: "Media sosial dan internet",
+      isuAlam: "Alam sekitar dan banjir",
+      isuPengangkutan: "Pengangkutan awam",
+      isuMental: "Kesihatan mental",
+      notaMaksimum: "Maksimum 3 isu",
+      butangJana: "Jana Soalan",
+      butangMenjana: "Menjana…",
+      dikuasakan: "Dikuasakan oleh ILMU",
+      ralatPilih: "Pilih sekurang-kurangnya 1 isu.",
+      muatTajuk: "ILMU sedang menyediakan soalan…",
+      tipTajuk: "Di mana nak tanya?",
+      tipTeks:
+        "Ceramah calon, media sosial rasmi calon, atau pusat khidmat wakil rakyat. Tanya soalan yang sama kepada semua calon, kemudian bandingkan jawapan mereka.",
+      butangSalin: "Salin Soalan",
+      butangDisalin: "Disalin",
+      gantiTajuk: "Pembantu AI sedang berehat",
+      gantiTeks:
+        "Pembantu AI tidak dapat dihubungi buat masa ini. Anda masih boleh guna senarai semak calon di bawah, atau cuba lagi sebentar.",
+      gantiButang: "Cuba lagi",
+      ralatHad: "Had harian dicapai. Cuba lagi esok.",
+    },
+    {
+      tajuk1: "Questions for your ",
+      tajuk2: "candidate",
+      perenggan:
+        "Pick up to 3 issues that matter to you. ILMU will suggest neutral questions you can ask any candidate.",
+      isuPendidikan: "Education and PTPTN",
+      isuKerja: "Jobs and pay",
+      isuRumah: "First home",
+      isuKos: "Cost of living",
+      isuInternet: "Social media and internet",
+      isuAlam: "Environment and floods",
+      isuPengangkutan: "Public transport",
+      isuMental: "Mental health",
+      notaMaksimum: "Maximum 3 issues",
+      butangJana: "Generate Questions",
+      butangMenjana: "Generating…",
+      dikuasakan: "Powered by ILMU",
+      ralatPilih: "Pick at least 1 issue.",
+      muatTajuk: "ILMU is preparing questions…",
+      tipTajuk: "Where to ask?",
+      tipTeks:
+        "Candidate talks, the candidate's official social media, or your representative's service centre. Ask every candidate the same questions, then compare their answers.",
+      butangSalin: "Copy Questions",
+      butangDisalin: "Copied",
+      gantiTajuk: "The AI helper is taking a break",
+      gantiTeks:
+        "The AI helper can't be reached right now. You can still use the candidate checklist below, or try again in a moment.",
+      gantiButang: "Try again",
+      ralatHad: "Daily limit reached. Try again tomorrow.",
     },
   ),
   notFound: kamusNamespace(

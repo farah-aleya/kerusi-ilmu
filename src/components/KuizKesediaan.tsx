@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
+import { toPng } from "html-to-image";
 import IlustrasiPelajar from "@/components/IlustrasiPelajar";
 import { useKamus, usePilihan, useTemplat } from "@/i18n/T";
 import { useBahasa } from "@/i18n/useBahasa";
@@ -219,7 +220,11 @@ export default function KuizKesediaan() {
   const [refleksi, setRefleksi] = useState("");
   const penandaRefleksi = useRef<HTMLDivElement>(null);
   const bekasRef = useRef<HTMLDivElement>(null);
+  const kadRef = useRef<HTMLDivElement>(null);
   const skrinPertama = useRef(true);
+  // Ralat jana gambar: mesej kecil sahaja, tidak mengganggu aliran.
+  const [ralatGambar, setRalatGambar] = useState("");
+  const [menjanaGambar, setMenjanaGambar] = useState(false);
 
   const muat = !sediaDiKlien;
 
@@ -335,6 +340,77 @@ export default function KuizKesediaan() {
     setRefleksi("");
     setUrutan([]);
     setSkrin("mula");
+  }
+
+  // Jana PNG kad dalam bahasa semasa. Kad hanya memaparkan kandungan sedia
+  // ada (skor, tarikh, pautan laman); tiada nama atau data peribadi.
+  async function janaGambar(): Promise<Blob | null> {
+    if (!kadRef.current) return null;
+    try {
+      const dataUrl = await toPng(kadRef.current, {
+        pixelRatio: 2,
+        backgroundColor: "#ffffff",
+      });
+      const blob = await (await fetch(dataUrl)).blob();
+      return blob;
+    } catch {
+      return null;
+    }
+  }
+
+  async function simpanGambar() {
+    if (menjanaGambar) return;
+    setMenjanaGambar(true);
+    setRalatGambar("");
+    try {
+      const blob = await janaGambar();
+      if (!blob) {
+        setRalatGambar(k.ralatGambar);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const pautan = document.createElement("a");
+      pautan.href = url;
+      pautan.download = "kad-kesediaan-pengundi.png";
+      pautan.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setMenjanaGambar(false);
+    }
+  }
+
+  async function kongsiKad() {
+    if (menjanaGambar) return;
+    setMenjanaGambar(true);
+    setRalatGambar("");
+    try {
+      const blob = await janaGambar();
+      if (!blob) {
+        setRalatGambar(k.ralatGambar);
+        return;
+      }
+      const fail = new File([blob], "kad-kesediaan-pengundi.png", {
+        type: "image/png",
+      });
+      if (navigator.canShare?.({ files: [fail] })) {
+        await navigator.share({
+          files: [fail],
+          text: k.teksKongsi,
+        });
+        return;
+      }
+      // Sandaran: WhatsApp Web dengan teks kongsi sahaja.
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(k.teksKongsi)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+    } catch {
+      // navigator.share boleh dibatalkan oleh pengguna; itu bukan ralat.
+      setRalatGambar("");
+    } finally {
+      setMenjanaGambar(false);
+    }
   }
 
   if (muat) {
@@ -678,7 +754,7 @@ export default function KuizKesediaan() {
         ref={bekasRef}
         className="mx-auto w-full max-w-2xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16"
       >
-        <div className="border border-kelabu-200 bg-putih">
+        <div ref={kadRef} className="border border-kelabu-200 bg-putih">
           {/* Jalur pengepala kad */}
           <div className="flex h-2.5 w-full" aria-hidden>
             <div className="w-[50%] bg-jalur-biru" />
@@ -741,6 +817,32 @@ export default function KuizKesediaan() {
         <p className="mt-3 text-center text-sm text-kelabu-600">
           {k.kadKongsi}
         </p>
+
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={simpanGambar}
+            disabled={menjanaGambar}
+            className="bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-1"
+          >
+            {k.butangSimpanGambar}
+          </button>
+          <button
+            type="button"
+            onClick={kongsiKad}
+            disabled={menjanaGambar}
+            className="border-2 border-jalur-biru bg-putih px-7 py-4 text-sm font-bold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-1"
+          >
+            {k.butangKongsi}
+          </button>
+        </div>
+        <div aria-live="polite">
+          {ralatGambar && (
+            <p className="mt-3 text-sm text-kelabu-600" role="alert">
+              {ralatGambar}
+            </p>
+          )}
+        </div>
 
         <div className="mt-8 border border-kelabu-200 bg-putih p-6">
           <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">

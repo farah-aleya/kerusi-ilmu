@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react";
+import { Scale, Calculator, Mic, Users, CheckCircle2 } from "lucide-react";
 import PageTitleBand from "@/components/PageTitleBand";
 import IsuRekod from "@/components/IsuRekod";
 import ProfilPihak from "@/components/ProfilPihak";
+import SoalanCalon from "@/components/SoalanCalon";
 import { T } from "@/i18n/T";
 import Bahagian from "@/components/Bahagian";
 
@@ -233,14 +234,7 @@ export default function Belajar() {
               <T ns="belajar" k="calonTajuk2" />
             </span>
           </h2>
-          <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
-            <div className="flex items-center gap-4">
-              <Lock className="h-8 w-8 shrink-0 text-kelabu-600" aria-hidden />
-              <p className="text-sm leading-relaxed text-kelabu-600 sm:text-base">
-                <T ns="belajar" k="calonNotaKunci" />
-              </p>
-            </div>
-          </div>
+          <SoalanCalon />
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
             <h3 className="text-xl font-bold text-jalur-biru">
               <T ns="belajar" k="calonSoalanTajuk" />

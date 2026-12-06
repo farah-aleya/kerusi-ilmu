@@ -19,3 +19,5 @@
 | 2026-12-05 | Claude: research and data for per-seat population, area and PRU15 voter numbers (src/data/angka-kerusi.json) from DOSM Census 2020 and SPR via Thevesh/analysis-election-msia. | Dalam Angka: real numbers for all 222 seats |
 | 2026-12-05 | Claude: research and data for postcode to Parliament seat estimates (public/data/poskod-kerusi.json) from GeoNames and Thevesh boundaries. | Kerusi Saya: carian dengan poskod |
 | 2026-12-05 | Wikimedia Commons | State flag SVGs (public domain government symbols) in public/bendera/ |
+| 2026-12-06 | Code: ILMUcode; runtime AI: ILMU API (ilmu-mini-v3.3). | Soalan Calon: neutral questions for any candidate from a fixed list of 8 issues (no free text to the model), BM/EN, on the Belajar page |
+| 2026-12-06 | Code: ILMUcode; html-to-image (npm) for PNG rendering. | Kuiz Kesediaan: Kad Kesediaan Pengundi save-as-image and share (Web Share API with WhatsApp fallback), BM/EN |
