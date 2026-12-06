@@ -50,6 +50,8 @@
       "apa_yang_berlaku": [
         {
           "teks": "Pada 16 Julai 2019, Dewan Rakyat meluluskan pindaan Perlembagaan untuk menurunkan umur mengundi kepada 18 tahun. 211 Ahli Parlimen menyokong, tiada yang membantah.",
+          "tarikh": "16 JUL 2019",
+          "tarikh_en": "16 JUL 2019",
           "sumber": [
             {
               "nama": "Malaysiakini",
@@ -64,6 +66,8 @@
         },
         {
           "teks": "Dewan Negara kemudian meluluskan pindaan yang sama.",
+          "tarikh": "KEMUDIAN",
+          "tarikh_en": "LATER",
           "sumber": [
             {
               "nama": "Malaysiakini",
@@ -166,6 +170,8 @@
       "apa_yang_berlaku": [
         {
           "teks": "Pada 28 Julai 2022, Dewan Rakyat meluluskan pindaan Perlembagaan untuk melarang Ahli Parlimen bertukar parti. 209 Ahli Parlimen menyokong, tiada yang menentang, dan 11 tidak hadir.",
+          "tarikh": "28 JUL 2022",
+          "tarikh_en": "28 JUL 2022",
           "sumber": [
             {
               "nama": "Malaysiakini",
@@ -180,6 +186,8 @@
         },
         {
           "teks": "Ahli Parlimen yang keluar parti akan hilang kerusi, tetapi yang dipecat parti tidak hilang kerusi.",
+          "tarikh": "KESAN",
+          "tarikh_en": "EFFECT",
           "sumber": [
             {
               "nama": "Malaysiakini",
@@ -490,6 +498,8 @@
       "apa_yang_berlaku": [
         {
           "teks": "Kerajaan menguatkuasakan had umur ini mulai 1 Jun 2026 untuk platform yang mempunyai sekurang-kurangnya 8 juta pengguna.",
+          "tarikh": "1 JUN 2026",
+          "tarikh_en": "1 JUN 2026",
           "sumber": [
             {
               "nama": "Dawn",

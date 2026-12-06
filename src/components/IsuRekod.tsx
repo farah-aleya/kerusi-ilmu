@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import data from "@/data/isu-rekod.json";
 import { useKamus } from "@/i18n/T";
 import { useBahasa } from "@/i18n/useBahasa";
@@ -14,6 +14,8 @@ type Sumber = {
 type BerlakuItem = {
   teks: string;
   teks_en?: string;
+  tarikh?: string;
+  tarikh_en?: string;
   sumber: Sumber[];
 };
 
@@ -99,13 +101,17 @@ function formatTarikh(iso: string, lang: Bahasa) {
   return `${hari} ${namaBulan} ${tahun}`;
 }
 
-function LinkSumber({ nama, url }: Sumber) {
+function LinkSumber({
+  nama,
+  url,
+  kelabu,
+}: Sumber & { kelabu?: boolean }) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-jalur-biru hover:underline"
+      className={kelabu ? "text-kelabu-600 hover:underline" : "text-jalur-biru hover:underline"}
     >
       {nama}
       <svg
@@ -125,15 +131,81 @@ function LinkSumber({ nama, url }: Sumber) {
   );
 }
 
-function SenaraiSumber({ sumber, label }: { sumber: Sumber[]; label: string }) {
-  if (sumber.length === 0) return null;
+function SumberSeparuh({ sumber }: { sumber: Sumber[] }) {
   return (
-    <p className="mt-2 text-sm text-kelabu-600">
-      {label}{" "}
+    <span className="text-xs text-kelabu-600">
       {sumber.map((s, i) => (
         <span key={s.url}>
           {i > 0 && ", "}
-          <LinkSumber {...s} />
+          <LinkSumber {...s} kelabu />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Kicker({ children }: { children: string }) {
+  return (
+    <h3 className="text-[11px] font-bold tracking-widest text-jalur-merah">
+      {children}
+    </h3>
+  );
+}
+
+function ItemBerlaku({
+  item,
+  pertamaBertarikh,
+}: {
+  item: BerlakuItem;
+  pertamaBertarikh: boolean;
+}) {
+  const { lang } = useBahasa();
+  const tarikh = enJikaAda(lang, item.tarikh_en, item.tarikh);
+  const teks = enJikaAda(lang, item.teks_en, item.teks);
+  if (tarikh === undefined) {
+    return (
+      <p className="mt-2 border-l-2 border-kelabu-200 pl-3 text-sm text-kelabu-600">
+        {teks}
+      </p>
+    );
+  }
+  return (
+    <div className="mt-2 grid grid-cols-[6rem_1fr] gap-x-3">
+      <span
+        className={`h-fit px-2 py-0.5 text-[11px] font-bold tracking-wide ${
+          pertamaBertarikh
+            ? "bg-jalur-biru text-putih"
+            : "bg-kelabu-200 text-jalur-biru"
+        }`}
+      >
+        {tarikh}
+      </span>
+      <p className="text-sm">
+        {teks}{" "}
+        {item.sumber.length > 0 && <SumberSeparuh sumber={item.sumber} />}
+      </p>
+    </div>
+  );
+}
+
+function SumberBaris({
+  sumber,
+  labelSumber,
+}: {
+  sumber: Sumber[];
+  labelSumber: string;
+}) {
+  if (sumber.length === 0) return null;
+  return (
+    <p className="text-xs text-kelabu-600">
+      {sumber.map((s, i) => (
+        <span key={s.url} className="whitespace-nowrap">
+          {i > 0 && " "}
+          <LinkSumber
+            nama={sumber.length > 1 ? `${labelSumber} ${i + 1}` : labelSumber}
+            url={s.url}
+            kelabu
+          />
         </span>
       ))}
     </p>
@@ -141,46 +213,131 @@ function SenaraiSumber({ sumber, label }: { sumber: Sumber[]; label: string }) {
 }
 
 function BarisRekod({
-  rekod,
+  kod,
   namaPihak,
-  label,
+  teks,
+  sumber,
+  labelSumber,
 }: {
-  rekod: RekodItem;
+  kod: string;
   namaPihak: string;
-  label: Record<string, string>;
+  teks: string;
+  sumber: Sumber[];
+  labelSumber: string;
+}) {
+  return (
+    <div className="border-t border-kelabu-200 py-2.5 sm:grid sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:gap-x-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="font-bold text-jalur-biru" title={namaPihak}>
+          {kod}
+          <span className="sr-only">: {namaPihak}</span>
+        </p>
+        <div className="sm:hidden">
+          <SumberBaris sumber={sumber} labelSumber={labelSumber} />
+        </div>
+      </div>
+      <p className="mt-1 text-sm sm:mt-0">{teks}</p>
+      <div className="hidden sm:block sm:text-right">
+        <SumberBaris sumber={sumber} labelSumber={labelSumber} />
+      </div>
+    </div>
+  );
+}
+
+function BarisKumpulan({
+  kod,
+  teks,
+  pill,
+}: {
+  kod: string;
+  teks: string;
+  pill: string;
+}) {
+  return (
+    <div className="border-t border-kelabu-200 py-2.5 text-kelabu-600 sm:grid sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:gap-x-3">
+      <p className="font-bold">{kod}</p>
+      <p className="mt-1 text-sm sm:mt-0">{teks}</p>
+      <p className="mt-1 sm:mt-0 sm:text-right">
+        <span className="bg-kelabu-50 px-2 py-0.5 text-[11px]">{pill}</span>
+      </p>
+    </div>
+  );
+}
+
+function RekodPihak({
+  isu,
+  k,
+}: {
+  isu: Isu;
+  k: Record<string, string>;
 }) {
   const { lang } = useBahasa();
-  return (
-    <div className="mb-3 rounded-xl border border-kelabu-200 bg-white p-4">
-      <p>
-        <span className="font-bold">{rekod.pihak}</span>{" "}
-        <span className="text-sm text-kelabu-600">{namaPihak}</span>
-      </p>
-      {rekod.status === "tiada_sumber" ? (
-        <p className="mt-2 text-base italic text-kelabu-600">
-          {label.tiadaSumber}
-        </p>
+  const namaPihak = (kod: string) =>
+    isuRekod.pihak.find((p) => p.kod === kod)?.nama ?? kod;
+
+  const individu: ReactNode[] = [];
+  const belumWujud: string[] = [];
+  const tiadaSumber: string[] = [];
+
+  isuRekod.pihak.forEach((pihak) => {
+    const r = isu.rekod.find((x) => x.pihak === pihak.kod);
+    const dikumpulkan =
+      r !== undefined &&
+      (r.status === "belum_wujud" || r.status === "tiada_sumber") &&
+      r.sumber.length === 0;
+    if (dikumpulkan && r) {
+      if (r.status === "belum_wujud") belumWujud.push(r.pihak);
+      else tiadaSumber.push(r.pihak);
+      return;
+    }
+    individu.push(
+      r ? (
+        <BarisRekod
+          key={r.pihak}
+          kod={r.pihak}
+          namaPihak={namaPihak(r.pihak)}
+          teks={enJikaAda(lang, r.teks_en, r.teks) || k.labelTiadaRekod}
+          sumber={r.sumber}
+          labelSumber={k.labelSumberRingkas}
+        />
       ) : (
-        <>
-          {rekod.status === "belum_wujud" && (
-            <span className="mt-2 inline-block rounded-full border border-kelabu-200 bg-kelabu-50 px-2 py-0.5 text-xs text-kelabu-600">
-              {label.belumDitubuhkan}
-            </span>
-          )}
-          <p
-            className={
-              rekod.status === "belum_wujud"
-                ? "mt-2 text-base text-kelabu-600"
-                : "mt-2 text-base"
-            }
-          >
-            {enJikaAda(lang, rekod.teks_en, rekod.teks)}
-          </p>
-          {rekod.sumber.length > 0 && (
-            <SenaraiSumber sumber={rekod.sumber} label={label.sumber} />
-          )}
-        </>
-      )}
+        <BarisKumpulan
+          key={pihak.kod}
+          kod={pihak.kod}
+          teks={k.labelTiadaRekod}
+          pill={k.pillTiadaSumber}
+        />
+      ),
+    );
+  });
+
+  const kumpulan = [
+    ...(belumWujud.length > 0
+      ? [
+          {
+            kod: belumWujud.join(", "),
+            teks: k.labelBelumWujud,
+            pill: k.pillBelumWujud,
+          },
+        ]
+      : []),
+    ...(tiadaSumber.length > 0
+      ? [
+          {
+            kod: tiadaSumber.join(", "),
+            teks: k.labelTiadaRekod,
+            pill: k.pillTiadaSumber,
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <div>
+      {individu}
+      {kumpulan.map((kump) => (
+        <BarisKumpulan key={kump.kod} {...kump} />
+      ))}
     </div>
   );
 }
@@ -248,42 +405,27 @@ export default function IsuRekod() {
               {terbuka && (
                 <div
                   id={`isu-${isu.id}-kandungan`}
-                  className="px-5 pb-5"
+                  className="max-w-2xl px-5 pb-5"
                 >
-                  <h3 className="font-semibold">{k.labelApaBerlaku}</h3>
-                  {isu.apa_yang_berlaku.map((item, i) => (
-                    <div key={i}>
-                      <p className="mt-3 text-base leading-relaxed">
-                        {enJikaAda(lang, item.teks_en, item.teks)}
-                      </p>
-                      {item.sumber.length > 0 && (
-                        <SenaraiSumber sumber={item.sumber} label={k.labelSumber} />
-                      )}
-                    </div>
-                  ))}
+                  <Kicker>{k.labelApaBerlaku}</Kicker>
+                  <div className="mt-2">
+                    {isu.apa_yang_berlaku.map((item, i) => (
+                      <ItemBerlaku
+                        key={i}
+                        item={item}
+                        pertamaBertarikh={
+                          item.tarikh !== undefined &&
+                          isu.apa_yang_berlaku.findIndex((x) => x.tarikh !== undefined) === i
+                        }
+                      />
+                    ))}
+                  </div>
 
-                  <h3 className="mt-6 font-semibold">{k.labelRekod}</h3>
-                  <div className="mt-3">
-                    {isuRekod.pihak.map((pihak) => {
-                      const rekod = isu.rekod.find(
-                        (r) => r.pihak === pihak.kod
-                      );
-                      return (
-                        <BarisRekod
-                          key={pihak.kod}
-                          rekod={
-                            rekod ?? {
-                              pihak: pihak.kod,
-                              status: "tiada_sumber",
-                              teks: "",
-                              sumber: [],
-                            }
-                          }
-                          namaPihak={pihak.nama}
-                          label={k}
-                        />
-                      );
-                    })}
+                  <div className="mt-6">
+                    <Kicker>{k.labelRekod}</Kicker>
+                    <div className="mt-2">
+                      <RekodPihak isu={isu} k={k} />
+                    </div>
                   </div>
                 </div>
               )}
