@@ -366,7 +366,9 @@ export const kamus = {
       vsKolumAdun: "ADUN",
       vsBarisDewan: "Dewan",
       vsDewanAp: "Dewan Rakyat",
-      vsDewanAdun: "Dewan Undangan Negeri Selangor",
+      vsDewanAdun: "Dewan Undangan Negeri (DUN) negeri anda",
+      vsNotaWp:
+        "WP Kuala Lumpur, Putrajaya dan Labuan tiada DUN, jadi penduduknya hanya memilih Ahli Parlimen.",
       vsBarisPeringkat: "Peringkat",
       vsPeringkatAp: "Persekutuan",
       vsPeringkatAdun: "Negeri",
@@ -381,7 +383,7 @@ export const kamus = {
       kenaliTajuk1: "Kenali ",
       kenaliTajuk2: "pihak",
       pilihTeks:
-        "Di P102 Bangi, kertas undi PRU16 adalah untuk memilih Ahli Parlimen. Pilihan raya DUN Selangor diadakan berasingan (kali terakhir Ogos 2023), kecuali jika DUN dibubarkan serentak.",
+        "Dalam PRU16, kertas undi Parlimen memilih Ahli Parlimen kawasan anda. Pilihan raya DUN pula ikut negeri: ada negeri yang mengadakannya serentak dengan PRU, ada yang berasingan (contohnya Selangor, kali terakhir Ogos 2023). Jika serentak, anda akan menerima dua kertas undi: satu untuk Parlimen, satu untuk DUN. Semak negeri anda di Kerusi Saya.",
       calonTajuk1: "Bandingkan ",
       calonTajuk2: "Calon",
       calonNotaKunci:
@@ -425,7 +427,9 @@ export const kamus = {
       vsKolumAdun: "ADUN",
       vsBarisDewan: "Chamber",
       vsDewanAp: "Dewan Rakyat",
-      vsDewanAdun: "Selangor State Legislative Assembly",
+      vsDewanAdun: "Your state's State Assembly (DUN)",
+      vsNotaWp:
+        "WP Kuala Lumpur, Putrajaya and Labuan have no State Assembly, so residents only elect an MP.",
       vsBarisPeringkat: "Level",
       vsPeringkatAp: "Federal",
       vsPeringkatAdun: "State",
@@ -440,7 +444,7 @@ export const kamus = {
       kenaliTajuk1: "Get to know the ",
       kenaliTajuk2: "parties",
       pilihTeks:
-        "In P102 Bangi, the GE16 ballot is for choosing your Member of Parliament. The Selangor State Assembly election is held separately (last time August 2023), unless the Assembly is dissolved at the same time.",
+        "In GE16, the Parliament ballot elects the MP for your area. State Assembly elections depend on the state: some hold them at the same time as the GE, others separately (for example Selangor, last held in August 2023). If they are held together, you get two ballot papers: one for Parliament, one for the DUN. Check your state on My Seat.",
       calonTajuk1: "Compare ",
       calonTajuk2: "Candidates",
       calonNotaKunci:
@@ -656,12 +660,12 @@ export const kamus = {
       ],
       soalan4Penjelasan: "MySPR Semak ialah saluran rasmi SPR.",
       soalan5:
-        "Dalam PRU16 di P102 Bangi, kertas undi anda memilih siapa?",
+        "Dalam PRU16, kertas undi Parlimen anda memilih siapa?",
       soalan5Pilihan: [
         "Perdana Menteri secara terus",
-        "Menteri Besar Selangor",
-        "Ahli Parlimen P102 Bangi",
-        "Semua ADUN Selangor",
+        "Menteri Besar atau Ketua Menteri negeri anda",
+        "Ahli Parlimen kawasan anda",
+        "Semua ADUN negeri anda",
       ],
       soalan5Penjelasan:
         "PRU memilih Ahli Parlimen; Perdana Menteri dilantik berdasarkan sokongan majoriti Ahli Parlimen.",
@@ -796,12 +800,12 @@ export const kamus = {
         "A party's website",
       ],
       soalan4Penjelasan: "MySPR Semak is SPR's official channel.",
-      soalan5: "In GE16 in P102 Bangi, who does your ballot elect?",
+      soalan5: "In GE16, who does your Parliament ballot elect?",
       soalan5Pilihan: [
         "The Prime Minister directly",
-        "The Selangor Menteri Besar",
-        "The MP for P102 Bangi",
-        "All Selangor ADUNs",
+        "Your state's Menteri Besar or Chief Minister",
+        "The MP for your area",
+        "All the ADUNs in your state",
       ],
       soalan5Penjelasan:
         "GEs elect Members of Parliament; the Prime Minister is appointed based on the support of a majority of MPs.",

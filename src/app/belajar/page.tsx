@@ -163,6 +163,9 @@ export default function Belajar() {
               </tbody>
             </table>
           </div>
+          <p className="mt-3 text-sm text-kelabu-600">
+            <T ns="belajar" k="vsNotaWp" />
+          </p>
         </div>
       </section>
 
