@@ -35,7 +35,7 @@ const HAD_LATIHAN = 10;
 const TINGKAP_MS = 24 * 60 * 60 * 1000;
 const HAD_TOKEN = 1000;
 const SUHU = 0.2;
-const PEGANG_MASA_MS = 25_000;
+const PEGANG_MASA_MS = 20_000;
 const SAIZ_CACHE = 200;
 
 const BENAR_URL = "https://sebenarnya.my";
@@ -247,12 +247,16 @@ function controllerPegangan(): AbortController {
   return c;
 }
 
+// Pembantu AI tidak dapat dilayani: kunci hilang, ralat rangkaian, had masa,
+// status bukan 2XX daripada ILMU, atau JSON tidak sah daripada model.
+// Jangan bocorkan butiran ralat hulu atau kunci API kepada pelayar.
+function jawapanAiTidakTersedia(): Response {
+  return Response.json({ kod: "ai_tidak_tersedia" }, { status: 503 });
+}
+
 export async function POST(req: Request) {
   if (!process.env.ILMU_API_KEY) {
-    return Response.json(
-      { ralat: "Pembantu AI belum dikonfigurasi. Sila hubungi pentadbir." },
-      { status: 503 },
-    );
+    return jawapanAiTidakTersedia();
   }
 
   let badan: unknown;
@@ -306,10 +310,7 @@ export async function POST(req: Request) {
       keputusan = await panggilanModel(client, dakwaan, bahasa);
     }
     if (!keputusan) {
-      return Response.json(
-        { ralat: "Pembantu AI tidak dapat dihubungi buat masa ini." },
-        { status: 502 },
-      );
+      return jawapanAiTidakTersedia();
     }
 
     if (cache.size >= SAIZ_CACHE) {
@@ -320,10 +321,9 @@ export async function POST(req: Request) {
 
     return Response.json(keputusan);
   } catch (e) {
+    // Ralat ILMU (rangkaian, had masa, kuota, 5XX) kekal dalam log pelayan
+    // sahaja; pelayar hanya nampak kod generik.
     console.error("Semak Dakwaan: panggilan ILMU gagal:", (e as Error).message);
-    return Response.json(
-      { ralat: "Pembantu AI tidak dapat dihubungi buat masa ini." },
-      { status: 502 },
-    );
+    return jawapanAiTidakTersedia();
   }
 }

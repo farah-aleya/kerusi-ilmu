@@ -92,12 +92,16 @@ export default function SemakDakwaanTutor() {
   const [keputusan, setKeputusan] = useState<Analisis | null>(null);
   const [petaKeputusan, setPetaKeputusan] = useState("");
   const [bahasaKeputusan, setBahasaKeputusan] = useState<Bahasa>("bm");
+  // Kad ganti apabila AI tidak dapat dihubungi (503 atau ralat rangkaian).
+  const [ganti, setGanti] = useState(false);
+  // Sorot kad 5 Langkah seketika apabila kad ganti muncul.
+  const [sorot, setSorot] = useState(false);
 
   const keputusanRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (
-      keputusan &&
+      (keputusan || ganti) &&
       keputusanRef.current &&
       typeof window !== "undefined" &&
       window.innerWidth < 1024
@@ -107,11 +111,19 @@ export default function SemakDakwaanTutor() {
         block: "start",
       });
     }
-  }, [keputusan]);
+  }, [keputusan, ganti]);
+
+  useEffect(() => {
+    if (!sorot) return;
+    const t = setTimeout(() => setSorot(false), 1500);
+    return () => clearTimeout(t);
+  }, [sorot]);
 
   async function semak() {
     if (loading) return;
     setRalat("");
+    setGanti(false);
+    setSorot(false);
     const teks = dakwaan.trim();
     if (teks.length < 10 || teks.length > HAD_AKSARA) {
       setRalat(k.ralatPanjang);
@@ -134,11 +146,14 @@ export default function SemakDakwaanTutor() {
       const data = await res.json().catch(() => null);
       if (!res.ok || !data) {
         setKeputusan(null);
-        // Pelayan memulangkan mesej BM; guna status untuk mesej bahasa semasa.
+        // Pelayar memulangkan mesej BM; guna status untuk mesej bahasa semasa.
         if (res.status === 400) setRalat(k.ralatPermintaan);
         else if (res.status === 429) setRalat(k.ralatHad);
-        else if (res.status === 503) setRalat(k.ralatKonfigurasi);
-        else setRalat(k.ralatRangkaian);
+        else {
+          // 503 atau ralat hulu yang lain: kad ganti tenang, bukan baris ralat.
+          setGanti(true);
+          setSorot(true);
+        }
         return;
       }
       setKeputusan(data as Analisis);
@@ -146,7 +161,8 @@ export default function SemakDakwaanTutor() {
       setBahasaKeputusan(lang);
     } catch {
       setKeputusan(null);
-      setRalat(k.ralatRangkaian);
+      setGanti(true);
+      setSorot(true);
     } finally {
       setLoading(false);
     }
@@ -164,11 +180,85 @@ export default function SemakDakwaanTutor() {
   // tidak menyorokkan keputusan sebenar.
   const tunjukKeputusanSebenar =
     !loading &&
-    keputusan !== null &&
     contohDipilih !== null &&
+    (keputusan !== null || ganti) &&
     (dakwaan === contohDipilih.dakwaan ||
       (contohDipilih.dakwaan_en !== undefined &&
         dakwaan === contohDipilih.dakwaan_en));
+
+  // Keputusan sebenar datang daripada data setempat, bukan AI, jadi ia kekal
+  // dipaparkan walaupun kad ganti menggantikan keputusan AI.
+  const blokKeputusanSebenar =
+    tunjukKeputusanSebenar && contohDipilih ? (
+      <div
+        aria-live="polite"
+        className={`mt-6 border-l-4 bg-kelabu-50 p-5 ${
+          contohDipilih.keputusan === "PALSU"
+            ? "border-l-jalur-merah"
+            : "border-l-jalur-biru"
+        }`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <p
+            className={`text-sm font-bold uppercase tracking-widest ${
+              contohDipilih.keputusan === "PALSU"
+                ? "text-jalur-merah"
+                : "text-jalur-biru"
+            }`}
+          >
+            {enJikaAda(
+              lang,
+              DATA.tajuk_keputusan_en,
+              DATA.tajuk_keputusan,
+            )}
+          </p>
+          <span
+            className={`px-3 py-1 text-sm font-bold uppercase tracking-widest ${
+              contohDipilih.keputusan === "PALSU"
+                ? "bg-jalur-merah text-putih"
+                : "bg-jalur-biru text-putih"
+            }`}
+          >
+            {enJikaAda(
+              lang,
+              contohDipilih.keputusan_en,
+              contohDipilih.keputusan,
+            )}
+          </span>
+        </div>
+        <p className="mt-3 text-base leading-relaxed text-jalur-biru sm:text-lg">
+          {enJikaAda(
+            lang,
+            contohDipilih.sebenarnya_en,
+            contohDipilih.sebenarnya,
+          )}
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-kelabu-600">
+          {k.sumber}
+          {contohDipilih.sumber.map((s, i) => (
+            <span key={s.url}>
+              {i > 0 && ", "}
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold underline hover:text-jalur-merah"
+              >
+                {s.nama}
+                <ExternalLink
+                  size={14}
+                  className="shrink-0 text-jalur-biru"
+                  aria-hidden
+                />
+              </a>
+            </span>
+          ))}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
+          {enJikaAda(lang, DATA.nota_keputusan_en, DATA.nota_keputusan)}
+        </p>
+      </div>
+    ) : null;
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
@@ -268,6 +358,30 @@ export default function SemakDakwaanTutor() {
               </div>
             )}
 
+            {ganti && !keputusan && (
+              <div
+                ref={keputusanRef}
+                aria-live="polite"
+                className="border border-kelabu-200 border-t-4 border-t-jalur-kuning bg-putih p-6 sm:p-8"
+              >
+                <p className="text-sm font-bold uppercase tracking-widest text-jalur-biru">
+                  {k.gantiTajuk}
+                </p>
+                <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
+                  {k.gantiTeks}
+                </p>
+                <button
+                  type="button"
+                  onClick={semak}
+                  disabled={loading}
+                  className="mt-5 border-2 border-jalur-biru bg-putih px-5 py-3 text-sm font-bold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? k.butangMenganalisis : k.gantiButang}
+                </button>
+                {blokKeputusanSebenar}
+              </div>
+            )}
+
             {keputusan && (
               <div
                 ref={keputusanRef}
@@ -293,80 +407,7 @@ export default function SemakDakwaanTutor() {
                     </p>
                   </div>
 
-                  {tunjukKeputusanSebenar && contohDipilih && (
-                    <div
-                      aria-live="polite"
-                      className={`mt-6 border-l-4 bg-kelabu-50 p-5 ${
-                        contohDipilih.keputusan === "PALSU"
-                          ? "border-l-jalur-merah"
-                          : "border-l-jalur-biru"
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center gap-3">
-                        <p
-                          className={`text-sm font-bold uppercase tracking-widest ${
-                            contohDipilih.keputusan === "PALSU"
-                              ? "text-jalur-merah"
-                              : "text-jalur-biru"
-                          }`}
-                        >
-                          {enJikaAda(
-                            lang,
-                            DATA.tajuk_keputusan_en,
-                            DATA.tajuk_keputusan,
-                          )}
-                        </p>
-                        <span
-                          className={`px-3 py-1 text-sm font-bold uppercase tracking-widest ${
-                            contohDipilih.keputusan === "PALSU"
-                              ? "bg-jalur-merah text-putih"
-                              : "bg-jalur-biru text-putih"
-                          }`}
-                        >
-                          {enJikaAda(
-                            lang,
-                            contohDipilih.keputusan_en,
-                            contohDipilih.keputusan,
-                          )}
-                        </span>
-                      </div>
-                      <p className="mt-3 text-base leading-relaxed text-jalur-biru sm:text-lg">
-                        {enJikaAda(
-                          lang,
-                          contohDipilih.sebenarnya_en,
-                          contohDipilih.sebenarnya,
-                        )}
-                      </p>
-                      <p className="mt-3 text-base leading-relaxed text-kelabu-600">
-                        {k.sumber}
-                        {contohDipilih.sumber.map((s, i) => (
-                          <span key={s.url}>
-                            {i > 0 && ", "}
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-bold underline hover:text-jalur-merah"
-                            >
-                              {s.nama}
-                              <ExternalLink
-                                size={14}
-                                className="shrink-0 text-jalur-biru"
-                                aria-hidden
-                              />
-                            </a>
-                          </span>
-                        ))}
-                      </p>
-                      <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
-                        {enJikaAda(
-                          lang,
-                          DATA.nota_keputusan_en,
-                          DATA.nota_keputusan,
-                        )}
-                      </p>
-                    </div>
-                  )}
+                  {blokKeputusanSebenar}
 
                   {keputusan.jenis === "soalan_undi" && (
                     <div className="mt-7 border-l-4 border-l-jalur-biru bg-kelabu-50 p-5">
@@ -458,7 +499,9 @@ export default function SemakDakwaanTutor() {
             {/* Bahagian 2: 5 langkah statik */}
             <section
               aria-labelledby="tajuk-lima-langkah"
-              className="border border-kelabu-200 border-t-4 border-t-jalur-merah bg-putih p-6 sm:p-8"
+              className={`border border-kelabu-200 border-t-4 border-t-jalur-merah bg-putih p-6 sm:p-8 motion-safe:transition-shadow motion-safe:duration-500 ${
+                sorot ? "ring-2 ring-jalur-kuning" : ""
+              }`}
             >
               <h2 id="tajuk-lima-langkah" className="text-2xl font-bold text-jalur-biru">
                 {k.limaLangkahTajuk}

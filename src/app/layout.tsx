@@ -19,12 +19,25 @@ const oxanium = Oxanium({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kerusi-ilmu.vercel.app"),
   title: {
     default: "Kerusi ILMU",
     template: "%s · Kerusi ILMU",
   },
   description:
     "Platform pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16-19 tahun. Liputan semua 222 kerusi Parlimen dan ADUN setiap negeri.",
+  openGraph: {
+    title: "Kerusi ILMU",
+    description:
+      "Pendidikan pengundi yang tidak berpihak untuk rakyat Malaysia berumur 16 hingga 19 tahun.",
+    url: "/",
+    siteName: "Kerusi ILMU",
+    locale: "ms_MY",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
