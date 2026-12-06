@@ -1,6 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { useKamus } from "@/i18n/T";
 
 export default function IlustrasiPelajar() {
+  const kamus = useKamus("utama");
+
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[360px] lg:max-w-[520px]">
       <div
@@ -22,7 +27,7 @@ export default function IlustrasiPelajar() {
       <div className="relative z-10 flex h-full w-full items-center justify-center">
         <Image
           src="/pelajar.svg"
-          alt="Ilustrasi tiga pelajar sekolah menengah Malaysia (Melayu, Cina, India) belajar tentang mengundi"
+          alt={kamus.ilustrasiAlt}
           width={520}
           height={433}
           priority

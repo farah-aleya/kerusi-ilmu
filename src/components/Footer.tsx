@@ -1,17 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import Logo from "./Logo";
+import { useKamus } from "@/i18n/T";
 
 const belajarLinks = [
-  { href: "/kerusi-saya", label: "Kerusi Saya" },
-  { href: "/belajar", label: "Belajar" },
-  { href: "/cara-mengundi", label: "Cara Mengundi" },
-];
+  { href: "/kerusi-saya", k: "kerusiSaya" },
+  { href: "/belajar", k: "belajar" },
+  { href: "/cara-mengundi", k: "caraMengundi" },
+] as const;
 
 const semakLinks = [
-  { href: "/semak-dakwaan", label: "Semak Dakwaan" },
-  { href: "/kuiz", label: "Kuiz" },
-  { href: "/berita", label: "Berita" },
-];
+  { href: "/semak-dakwaan", k: "semakDakwaan" },
+  { href: "/kuiz", k: "kuiz" },
+  { href: "/berita", k: "berita" },
+] as const;
 
 const sumberLinks = [
   { href: "https://www.spr.gov.my", label: "SPR" },
@@ -19,53 +22,56 @@ const sumberLinks = [
   { href: "https://open.dosm.gov.my", label: "DOSM" },
 ];
 
+// Label pautan kolum Belajar/Semak berkongsi kamus "nav".
 export default function Footer() {
+  const footer = useKamus("footer");
+  const nav = useKamus("nav");
+
   return (
     <footer className="bg-jalur-biru text-putih">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" aria-label="Kerusi ILMU: Laman utama">
+          <Link href="/" aria-label={footer.lamanUtama}>
             <Logo strokeColor="#ffffff" tickColor="#ffcc00" size={36} />
           </Link>
           <p className="mt-4 max-w-xs text-base leading-relaxed text-putih/80">
-            Kerusi ILMU ialah platform pendidikan pengundi yang tidak berpihak.
-            Kami tidak menyokong mana-mana parti atau calon.
+            {footer.pengenalan}
           </p>
         </div>
 
-        <nav aria-label="Belajar">
+        <nav aria-label={footer.belajar}>
           <h2 className="text-sm font-semibold uppercase tracking-widest text-jalur-kuning">
-            Belajar
+            {footer.belajar}
           </h2>
           <ul className="mt-4 space-y-2">
             {belajarLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-base text-putih/80 transition-colors hover:text-jalur-kuning">
-                  {link.label}
+                  {nav[link.k]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav aria-label="Semak">
+        <nav aria-label={footer.semak}>
           <h2 className="text-sm font-semibold uppercase tracking-widest text-jalur-kuning">
-            Semak
+            {footer.semak}
           </h2>
           <ul className="mt-4 space-y-2">
             {semakLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-base text-putih/80 transition-colors hover:text-jalur-kuning">
-                  {link.label}
+                  {nav[link.k]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav aria-label="Sumber rasmi">
+        <nav aria-label={footer.sumberRasmi}>
           <h2 className="text-sm font-semibold uppercase tracking-widest text-jalur-kuning">
-            Sumber rasmi
+            {footer.sumberRasmi}
           </h2>
           <ul className="mt-4 space-y-2">
             {sumberLinks.map((link) => (
@@ -86,7 +92,7 @@ export default function Footer() {
 
       <div className="border-t border-putih/20">
         <p className="mx-auto w-full max-w-7xl px-4 py-4 text-base text-putih/70 sm:px-6">
-          © 2026 Pasukan FOREFRONT · Dibina untuk ILMUcode: Jom Bina
+          {footer.hakCipta}
         </p>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 const titillium = Titillium_Web({
   subsets: ["latin"],
@@ -30,10 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ms" className={`${titillium.variable} ${oxanium.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-putih font-sans text-jalur-biru">
-        <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
-        <BackToTop />
+        <LanguageProvider>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+          <BackToTop />
+        </LanguageProvider>
       </body>
     </html>
   );
