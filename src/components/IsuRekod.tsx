@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import data from "@/data/isu-rekod.json";
+import { useKamus } from "@/i18n/T";
+import { useBahasa } from "@/i18n/useBahasa";
+import type { Bahasa, RencanaKamus } from "@/i18n/kamus";
 
 type Sumber = {
   nama: string;
@@ -10,6 +13,7 @@ type Sumber = {
 
 type BerlakuItem = {
   teks: string;
+  teks_en?: string;
   sumber: Sumber[];
 };
 
@@ -17,6 +21,7 @@ type RekodItem = {
   pihak: string;
   status: "rekod" | "belum_wujud" | "tiada_sumber";
   teks: string;
+  teks_en?: string;
   sumber: Sumber[];
 };
 
@@ -28,21 +33,32 @@ type Pihak = {
 type Isu = {
   id: string;
   tajuk: string;
+  tajuk_en?: string;
   kenapa_penting: string;
+  kenapa_penting_en?: string;
   apa_yang_berlaku: BerlakuItem[];
   rekod: RekodItem[];
 };
 
 type IsuRekodData = {
   tajuk: string;
+  tajuk_en?: string;
   pengenalan: string;
+  pengenalan_en?: string;
   nota: string[];
+  nota_en?: string[];
   dikemaskini: string;
   pihak: Pihak[];
   isu: Isu[];
 };
 
 const isuRekod = data as IsuRekodData;
+
+// Guna medan _en apabila bahasa Inggeris dan medan itu ada; jika tidak,
+// jatuh balas kepada medan Bahasa Melayu.
+function enJikaAda<T>(lang: Bahasa, en: T | undefined, bm: T): T {
+  return lang === "en" && en !== undefined ? en : bm;
+}
 
 const bulanMalay = [
   "Januari",
@@ -59,9 +75,28 @@ const bulanMalay = [
   "Disember",
 ];
 
-function formatTarikh(iso: string) {
+const bulanEnglish = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatTarikh(iso: string, lang: Bahasa) {
   const [tahun, bulan, hari] = iso.split("-").map(Number);
-  return `${hari} ${bulanMalay[bulan - 1]} ${tahun}`;
+  const namaBulan =
+    lang === "en"
+      ? bulanEnglish[bulan - 1]
+      : bulanMalay[bulan - 1];
+  return `${hari} ${namaBulan} ${tahun}`;
 }
 
 function LinkSumber({ nama, url }: Sumber) {
@@ -90,11 +125,11 @@ function LinkSumber({ nama, url }: Sumber) {
   );
 }
 
-function SenaraiSumber({ sumber }: { sumber: Sumber[] }) {
+function SenaraiSumber({ sumber, label }: { sumber: Sumber[]; label: string }) {
   if (sumber.length === 0) return null;
   return (
     <p className="mt-2 text-sm text-kelabu-600">
-      Sumber:{" "}
+      {label}{" "}
       {sumber.map((s, i) => (
         <span key={s.url}>
           {i > 0 && ", "}
@@ -105,7 +140,16 @@ function SenaraiSumber({ sumber }: { sumber: Sumber[] }) {
   );
 }
 
-function BarisRekod({ rekod, namaPihak }: { rekod: RekodItem; namaPihak: string }) {
+function BarisRekod({
+  rekod,
+  namaPihak,
+  label,
+}: {
+  rekod: RekodItem;
+  namaPihak: string;
+  label: RencanaKamus;
+}) {
+  const { lang } = useBahasa();
   return (
     <div className="mb-3 rounded-xl border border-kelabu-200 bg-white p-4">
       <p>
@@ -114,13 +158,13 @@ function BarisRekod({ rekod, namaPihak }: { rekod: RekodItem; namaPihak: string 
       </p>
       {rekod.status === "tiada_sumber" ? (
         <p className="mt-2 text-base italic text-kelabu-600">
-          Tiada sumber ditemui
+          {label.tiadaSumber}
         </p>
       ) : (
         <>
           {rekod.status === "belum_wujud" && (
             <span className="mt-2 inline-block rounded-full border border-kelabu-200 bg-kelabu-50 px-2 py-0.5 text-xs text-kelabu-600">
-              Belum ditubuhkan
+              {label.belumDitubuhkan}
             </span>
           )}
           <p
@@ -130,9 +174,11 @@ function BarisRekod({ rekod, namaPihak }: { rekod: RekodItem; namaPihak: string 
                 : "mt-2 text-base"
             }
           >
-            {rekod.teks}
+            {enJikaAda(lang, rekod.teks_en, rekod.teks)}
           </p>
-          {rekod.sumber.length > 0 && <SenaraiSumber sumber={rekod.sumber} />}
+          {rekod.sumber.length > 0 && (
+            <SenaraiSumber sumber={rekod.sumber} label={label.sumber} />
+          )}
         </>
       )}
     </div>
@@ -141,6 +187,8 @@ function BarisRekod({ rekod, namaPihak }: { rekod: RekodItem; namaPihak: string 
 
 export default function IsuRekod() {
   const [isuTerbuka, setIsuTerbuka] = useState<string | null>(null);
+  const k = useKamus("belajar");
+  const { lang } = useBahasa();
 
   return (
     <section id="isu-rekod" aria-labelledby="isu-rekod-tajuk" className="scroll-mt-20">
@@ -148,10 +196,10 @@ export default function IsuRekod() {
         id="isu-rekod-tajuk"
         className="text-2xl font-bold text-jalur-biru sm:text-3xl"
       >
-        {isuRekod.tajuk}
+        {enJikaAda(lang, isuRekod.tajuk_en, isuRekod.tajuk)}
       </h2>
       <p className="mt-6 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-        {isuRekod.pengenalan}
+        {enJikaAda(lang, isuRekod.pengenalan_en, isuRekod.pengenalan)}
       </p>
 
       <div className="mt-4">
@@ -171,10 +219,14 @@ export default function IsuRekod() {
               >
                 <span>
                   <span className="block text-xl font-bold text-jalur-biru">
-                    {isu.tajuk}
+                    {enJikaAda(lang, isu.tajuk_en, isu.tajuk)}
                   </span>
                   <span className="mt-1 block text-base text-kelabu-600">
-                    {isu.kenapa_penting}
+                    {enJikaAda(
+                      lang,
+                      isu.kenapa_penting_en,
+                      isu.kenapa_penting,
+                    )}
                   </span>
                 </span>
                 <svg
@@ -198,19 +250,19 @@ export default function IsuRekod() {
                   id={`isu-${isu.id}-kandungan`}
                   className="px-5 pb-5"
                 >
-                  <h3 className="font-semibold">Apa yang berlaku</h3>
+                  <h3 className="font-semibold">{k.labelApaBerlaku}</h3>
                   {isu.apa_yang_berlaku.map((item, i) => (
                     <div key={i}>
                       <p className="mt-3 text-base leading-relaxed">
-                        {item.teks}
+                        {enJikaAda(lang, item.teks_en, item.teks)}
                       </p>
                       {item.sumber.length > 0 && (
-                        <SenaraiSumber sumber={item.sumber} />
+                        <SenaraiSumber sumber={item.sumber} label={k.labelSumber} />
                       )}
                     </div>
                   ))}
 
-                  <h3 className="mt-6 font-semibold">Rekod setiap pihak</h3>
+                  <h3 className="mt-6 font-semibold">{k.labelRekod}</h3>
                   <div className="mt-3">
                     {isuRekod.pihak.map((pihak) => {
                       const rekod = isu.rekod.find(
@@ -228,6 +280,7 @@ export default function IsuRekod() {
                             }
                           }
                           namaPihak={pihak.nama}
+                          label={k}
                         />
                       );
                     })}
@@ -241,13 +294,14 @@ export default function IsuRekod() {
 
       <div className="mt-6 rounded-2xl bg-kelabu-50 p-5">
         <ul className="list-disc space-y-2 pl-5">
-          {isuRekod.nota.map((nota, i) => (
+          {enJikaAda(lang, isuRekod.nota_en, isuRekod.nota).map((nota, i) => (
             <li key={i} className="text-base leading-relaxed text-kelabu-600">
               {nota}
             </li>
           ))}
           <li className="text-base leading-relaxed text-kelabu-600">
-            Dikemaskini: {formatTarikh(isuRekod.dikemaskini)}
+            {k.labelDikemaskini}{" "}
+            {formatTarikh(isuRekod.dikemaskini, lang)}
           </li>
         </ul>
       </div>

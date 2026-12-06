@@ -4,6 +4,8 @@ import { Scale, Calculator, Mic, Users, Lock, CheckCircle2 } from "lucide-react"
 import PageTitleBand from "@/components/PageTitleBand";
 import IsuRekod from "@/components/IsuRekod";
 import ProfilPihak from "@/components/ProfilPihak";
+import { T } from "@/i18n/T";
+import Bahagian from "@/components/Bahagian";
 
 export const metadata: Metadata = {
   title: "Belajar",
@@ -12,57 +14,55 @@ export const metadata: Metadata = {
 const tugasAP = [
   {
     icon: Scale,
-    title: "Membuat undang-undang",
-    description:
-      "Membahas dan mengundi rang undang-undang di Dewan Rakyat.",
+    tajuk: "tugas1Tajuk",
+    teks: "tugas1Teks",
   },
   {
     icon: Calculator,
-    title: "Meluluskan belanjawan",
-    description: "Membahas dan mengundi Belanjawan negara.",
+    tajuk: "tugas2Tajuk",
+    teks: "tugas2Teks",
   },
   {
     icon: Mic,
-    title: "Menyoal kerajaan",
-    description: "Bertanya soalan kepada menteri dalam sidang Parlimen.",
+    tajuk: "tugas3Tajuk",
+    teks: "tugas3Teks",
   },
   {
     icon: Users,
-    title: "Mewakili rakyat kawasan",
-    description:
-      "Mendengar masalah penduduk melalui pusat khidmat.",
+    tajuk: "tugas4Tajuk",
+    teks: "tugas4Teks",
   },
 ];
 
 const perbandinganRows = [
   {
-    perkara: "Dewan",
-    ap: "Dewan Rakyat",
-    adun: "Dewan Undangan Negeri Selangor",
+    perkara: "vsBarisDewan",
+    ap: "vsDewanAp",
+    adun: "vsDewanAdun",
   },
   {
-    perkara: "Peringkat",
-    ap: "Persekutuan",
-    adun: "Negeri",
+    perkara: "vsBarisPeringkat",
+    ap: "vsPeringkatAp",
+    adun: "vsPeringkatAdun",
   },
   {
-    perkara: "Dipilih dalam",
-    ap: "Pilihan Raya Umum",
-    adun: "Pilihan Raya Negeri",
+    perkara: "vsBarisDipilih",
+    ap: "vsDipilihAp",
+    adun: "vsDipilihAdun",
   },
   {
-    perkara: "Contoh isu",
-    ap: "Pertahanan, pendidikan, cukai persekutuan",
-    adun: "Tanah, kerajaan tempatan, hal ehwal agama Islam negeri",
+    perkara: "vsBarisContoh",
+    ap: "vsContohAp",
+    adun: "vsContohAdun",
   },
 ];
 
 const soalanCalon = [
-  "Apa rekod kerja sebenar beliau (bukan janji)?",
-  "Apakah cadangan beliau untuk isu yang penting kepada anda?",
-  "Adakah dakwaan tentang beliau mempunyai sumber asal dan tarikh?",
-  "Adakah beliau calon yang disahkan SPR, atau hanya disebut-sebut?",
-  "Isu mana paling penting bagi anda: kos sara hidup, pendidikan, pekerjaan, alam sekitar, pengangkutan?",
+  "calonSoalan1",
+  "calonSoalan2",
+  "calonSoalan3",
+  "calonSoalan4",
+  "calonSoalan5",
 ];
 
 function JalurPembahagi() {
@@ -81,33 +81,36 @@ export default function Belajar() {
       <PageTitleBand
         title={
           <>
-            <span className="bg-jalur-kuning px-2 py-0.5">Belajar</span>
+            <span className="bg-jalur-kuning px-2 py-0.5">
+              <T ns="belajar" k="tajukBand" />
+            </span>
           </>
         }
-        subtitle="Faham peranan wakil rakyat dan cara menilai calon."
+        subtitle={<T ns="belajar" k="subtajuk" />}
       />
 
       {/* Apa kerja Ahli Parlimen? */}
       <section id="kerja-mp" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 1 daripada 6
-          </p>
+          <Bahagian n={1} />
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
-            Apa kerja <span className="text-jalur-merah">Ahli Parlimen?</span>
+            <T ns="belajar" k="kerjaTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="belajar" k="kerjaTajuk2" />
+            </span>
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {tugasAP.map((tugas) => (
               <div
-                key={tugas.title}
+                key={tugas.tajuk}
                 className="border border-kelabu-200 bg-putih p-6"
               >
                 <tugas.icon className="h-8 w-8 text-jalur-biru" aria-hidden />
                 <h3 className="mt-4 text-lg font-bold text-jalur-biru">
-                  {tugas.title}
+                  <T ns="belajar" k={tugas.tajuk} />
                 </h3>
                 <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                  {tugas.description}
+                  <T ns="belajar" k={tugas.teks} />
                 </p>
               </div>
             ))}
@@ -120,24 +123,25 @@ export default function Belajar() {
       {/* Ahli Parlimen vs ADUN */}
       <section id="mp-vs-adun" className="scroll-mt-20 bg-kelabu-50 py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 2 daripada 6
-          </p>
+          <Bahagian n={2} />
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
-            Ahli Parlimen <span className="text-jalur-merah">vs ADUN</span>
+            <T ns="belajar" k="vsTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="belajar" k="vsTajuk2" />
+            </span>
           </h2>
           <div className="mt-6 overflow-x-auto border border-kelabu-200 bg-putih">
             <table className="w-full min-w-[540px] text-left">
               <thead>
                 <tr className="border-b border-kelabu-200">
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Perkara
+                    <T ns="belajar" k="vsKolumPerkara" />
                   </th>
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Ahli Parlimen
+                    <T ns="belajar" k="vsKolumAp" />
                   </th>
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    ADUN
+                    <T ns="belajar" k="vsKolumAdun" />
                   </th>
                 </tr>
               </thead>
@@ -145,13 +149,13 @@ export default function Belajar() {
                 {perbandinganRows.map((row) => (
                   <tr key={row.perkara} className="border-b border-kelabu-200">
                     <td className="px-5 py-4 text-base font-semibold text-jalur-biru">
-                      {row.perkara}
+                      <T ns="belajar" k={row.perkara} />
                     </td>
                     <td className="px-5 py-4 text-base text-kelabu-600">
-                      {row.ap}
+                      <T ns="belajar" k={row.ap} />
                     </td>
                     <td className="px-5 py-4 text-base text-kelabu-600">
-                      {row.adun}
+                      <T ns="belajar" k={row.adun} />
                     </td>
                   </tr>
                 ))}
@@ -166,18 +170,16 @@ export default function Belajar() {
       {/* Apa yang anda pilih dalam PRU16? */}
       <section id="kertas-undi" className="scroll-mt-20 bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 3 daripada 6
-          </p>
+          <Bahagian n={3} />
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
-            Apa yang anda pilih dalam{" "}
-            <span className="text-jalur-merah">PRU16?</span>
+            <T ns="belajar" k="pilihTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="belajar" k="pilihTajuk2" />
+            </span>
           </h2>
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
             <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-              Di P102 Bangi, kertas undi PRU16 adalah untuk memilih Ahli
-              Parlimen. Pilihan raya DUN Selangor diadakan berasingan (kali
-              terakhir Ogos 2023), kecuali jika DUN dibubarkan serentak.
+              <T ns="belajar" k="pilihTeks" />
             </p>
           </div>
         </div>
@@ -192,14 +194,15 @@ export default function Belajar() {
         className="scroll-mt-20 bg-kelabu-50 py-14"
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 4 daripada 6
-          </p>
+          <Bahagian n={4} />
           <h2
             id="kenali-pihak-tajuk"
             className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl"
           >
-            Kenali <span className="text-jalur-merah">pihak</span>
+            <T ns="belajar" k="kenaliTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="belajar" k="kenaliTajuk2" />
+            </span>
           </h2>
           <ProfilPihak />
         </div>
@@ -210,9 +213,7 @@ export default function Belajar() {
       {/* Isu & Rekod */}
       <div className="bg-putih py-14">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 5 daripada 6
-          </p>
+          <Bahagian n={5} />
           <IsuRekod />
         </div>
       </div>
@@ -225,24 +226,24 @@ export default function Belajar() {
         className="scroll-mt-20 bg-kelabu-50 py-14"
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-jalur-merah">
-            Bahagian 6 daripada 6
-          </p>
+          <Bahagian n={6} />
           <h2 className="mt-2 text-2xl font-bold text-jalur-biru sm:text-3xl">
-            Bandingkan <span className="text-jalur-merah">Calon</span>
+            <T ns="belajar" k="calonTajuk1" />
+            <span className="text-jalur-merah">
+              <T ns="belajar" k="calonTajuk2" />
+            </span>
           </h2>
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
             <div className="flex items-center gap-4">
               <Lock className="h-8 w-8 shrink-0 text-kelabu-600" aria-hidden />
               <p className="text-sm leading-relaxed text-kelabu-600 sm:text-base">
-                Dibuka selepas SPR mengesahkan calon pada hari penamaan calon
-                PRU16.
+                <T ns="belajar" k="calonNotaKunci" />
               </p>
             </div>
           </div>
           <div className="mt-6 border border-kelabu-200 bg-putih p-6 sm:p-8">
             <h3 className="text-xl font-bold text-jalur-biru">
-              Soalan untuk menilai mana-mana calon
+              <T ns="belajar" k="calonSoalanTajuk" />
             </h3>
             <ul className="mt-4 space-y-3">
               {soalanCalon.map((soalan) => (
@@ -252,7 +253,7 @@ export default function Belajar() {
                     aria-hidden
                   />
                   <span className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                    {soalan}
+                    <T ns="belajar" k={soalan} />
                   </span>
                 </li>
               ))}
@@ -270,7 +271,7 @@ export default function Belajar() {
             href="/cara-mengundi"
             className="inline-block bg-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
           >
-            Seterusnya: Cara Mengundi →
+            <T ns="belajar" k="butangSeterusnya" />
           </Link>
         </div>
       </section>
