@@ -171,6 +171,227 @@ export const kamus = {
       ctaButang: "Try Check a Claim",
     },
   ),
+  kerusiSaya: kamusNamespace(
+    {
+      tajukBand1: "Kerusi",
+      tajukBand2: "Saya",
+      subtajuk: "Cari kerusi Parlimen dan DUN anda, dan kenali wakil anda.",
+      cariTajuk1: "Cari ",
+      cariTajuk2: "kerusi anda",
+      cariPerenggan:
+        "Pilih negeri anda, kemudian kerusi parlimen anda mengikut alamat dalam MyKad. Tiada data disimpan.",
+      labelPoskod: "Cari dengan poskod",
+      placeholderPoskod: "Contoh: 43000",
+      ariaPoskod: "Poskod",
+      butangCari: "Cari",
+      ralatPoskod: "Masukkan 5 digit poskod.",
+      pilihPeta: "Atau pilih negeri pada peta di bawah.",
+      ralatMuatPoskod: "Carian poskod tidak dapat dimuatkan. Cuba lagi.",
+      kemungkinanKerusi: "Kemungkinan kerusi Parlimen anda:",
+      palingMungkin: "Paling mungkin",
+      sahkanMyspr: "Sahkan di MySPR Semak",
+      semakMyspr: "semak di MySPR Semak",
+      poskodTiada1: "Poskod ",
+      poskodTiada2: " tiada dalam data kami. Pilih negeri pada peta atau ",
+      negeriPlaceholder: "Pilih negeri…",
+      labelSenarai: "Atau pilih daripada senarai",
+      butangLihatKerusi: "Lihat kerusi",
+      notaLiputan:
+        "Liputan semua 16 negeri. Carian kawasan rumah tersedia untuk P102 Bangi.",
+      tajukKerusi1: "Kerusi Parlimen di ",
+      kerusiKosongBuatMasaIni: "Kerusi kosong buat masa ini",
+      perintis: "Perintis",
+      sumberSenaraiMp:
+        "Sumber: senarai Ahli Dewan Rakyat Parlimen ke-15 (Wikipedia), disemak 5 Disember 2026. Mungkin terdapat perubahan; rujuk ",
+      tajukDun1: "Pilih DUN anda di ",
+      labelKawasan: "Tak pasti DUN anda? Pilih kawasan rumah:",
+      kawasanPlaceholder: "Pilih kawasan…",
+      kawasanTiada: "Kawasan saya tiada dalam senarai",
+      sumberKawasan:
+        "Sumber: senarai daerah mengundi P102 Bangi, Warta Persekutuan 18 Julai 2023 (53 daripada 62 daerah mengundi). Senarai tidak lengkap.",
+      takPastiMyspr: "Tak pasti? Semak di MySPR Semak.",
+      butangSemakMyspr: "Semak di MySPR Semak",
+      kawasanLuar:
+        "Kawasan anda mungkin di luar P102 Bangi (contohnya Semenyih di bawah P101 Hulu Langat), atau tiada dalam senarai kami. Semak kerusi sebenar anda di MySPR Semak.",
+      wakilTajuk1: "Siapa wakil ",
+      wakilTajuk2: "anda?",
+      mpAnda: "Ahli Parlimen anda · ",
+      adunAnda: "ADUN anda · ",
+      mesejPilihNegeri: "Pilih negeri anda di atas untuk mula.",
+      mesejPilihKerusi:
+        "Pilih kerusi parlimen anda di atas untuk melihat wakil anda.",
+      mesejPilihDun: "Pilih DUN anda di atas untuk melihat wakil anda.",
+      kerusiKosong: "Kerusi kosong",
+      sumber: "Sumber: ",
+      dalamAngka: "Dalam Angka",
+      perkara: "Perkara",
+      nilai: "Nilai",
+      sumberTajuk: "Sumber",
+      angkaPenduduk: "Penduduk",
+      angkaKeluasan: "Keluasan",
+      angkaPengundi: "Pengundi berdaftar",
+      angkaPengundiMuda: "Pengundi muda (18 hingga 29 tahun)",
+      angkaKerusiDun: "Kerusi DUN",
+      angkaUmur: "Umur layak mengundi",
+      angkaUmurNilai: "18 tahun",
+      angkaPendaftaran: "Pendaftaran pemilih",
+      angkaPendaftaranNilai: "Automatik",
+      tiadaData: "Tiada data",
+      tiadaDun: "Tiada DUN",
+      dunBubar: "DUN dibubarkan, PRN 12 Disember 2026",
+      catatanMpSahaja: "Ahli Parlimen sahaja",
+      sumberDosm: "DOSM, Banci 2020",
+      sumberSpr15: "SPR, PRU15 (2022)",
+      sumberWarta: "Warta SPR",
+      sumberSpr: "SPR",
+      butangSeterusnya: "Seterusnya: Belajar tentang wakil dan calon →",
+    },
+    {
+      tajukBand1: "My",
+      tajukBand2: "Seat",
+      subtajuk:
+        "Find your Parliament and State Assembly seats, and get to know your representatives.",
+      cariTajuk1: "Find ",
+      cariTajuk2: "your seat",
+      cariPerenggan:
+        "Choose your state, then your parliamentary seat based on the address in your MyKad. No data is stored.",
+      labelPoskod: "Search by postcode",
+      placeholderPoskod: "Example: 43000",
+      ariaPoskod: "Postcode",
+      butangCari: "Search",
+      ralatPoskod: "Enter a 5-digit postcode.",
+      pilihPeta: "Or pick a state on the map below.",
+      ralatMuatPoskod: "Postcode search could not be loaded. Try again.",
+      kemungkinanKerusi: "Your likely Parliament seat:",
+      palingMungkin: "Most likely",
+      sahkanMyspr: "Confirm on MySPR Semak",
+      semakMyspr: "check on MySPR Semak",
+      poskodTiada1: "Postcode ",
+      poskodTiada2: " is not in our data. Pick a state on the map or ",
+      negeriPlaceholder: "Choose a state…",
+      labelSenarai: "Or choose from the list",
+      butangLihatKerusi: "View seats",
+      notaLiputan:
+        "Coverage of all 16 states. Home-area lookup is available for P102 Bangi.",
+      tajukKerusi1: "Parliament seats in ",
+      kerusiKosongBuatMasaIni: "Seat currently vacant",
+      perintis: "Pioneer",
+      sumberSenaraiMp:
+        "Source: list of MPs of the 15th Parliament (Wikipedia), checked 5 December 2026. Changes are possible; see ",
+      tajukDun1: "Choose your State Assembly seat in ",
+      labelKawasan: "Not sure of your DUN? Pick your home area:",
+      kawasanPlaceholder: "Pick an area…",
+      kawasanTiada: "My area is not in the list",
+      sumberKawasan:
+        "Source: list of polling districts for P102 Bangi, Federal Gazette 18 July 2023 (53 of 62 polling districts). The list is incomplete.",
+      takPastiMyspr: "Not sure? Check on MySPR Semak.",
+      butangSemakMyspr: "Check on MySPR Semak",
+      kawasanLuar:
+        "Your area may be outside P102 Bangi (for example Semenyih under P101 Hulu Langat), or not in our list. Check your actual seat on MySPR Semak.",
+      wakilTajuk1: "Who is your ",
+      wakilTajuk2: "representative?",
+      mpAnda: "Your MP · ",
+      adunAnda: "Your ADUN · ",
+      mesejPilihNegeri: "Choose your state above to begin.",
+      mesejPilihKerusi:
+        "Choose your parliamentary seat above to see your representative.",
+      mesejPilihDun:
+        "Choose your State Assembly seat above to see your representative.",
+      kerusiKosong: "Vacant seat",
+      sumber: "Source: ",
+      dalamAngka: "In Numbers",
+      perkara: "Item",
+      nilai: "Value",
+      sumberTajuk: "Source",
+      angkaPenduduk: "Population",
+      angkaKeluasan: "Area",
+      angkaPengundi: "Registered voters",
+      angkaPengundiMuda: "Young voters (18 to 29)",
+      angkaKerusiDun: "State Assembly seats",
+      angkaUmur: "Voting age",
+      angkaUmurNilai: "18 years old",
+      angkaPendaftaran: "Voter registration",
+      angkaPendaftaranNilai: "Automatic",
+      tiadaData: "No data",
+      tiadaDun: "No State Assembly",
+      dunBubar: "State Assembly dissolved, state election 12 December 2026",
+      catatanMpSahaja: "MPs only",
+      sumberDosm: "DOSM, Census 2020",
+      sumberSpr15: "SPR, GE15 (2022)",
+      sumberWarta: "SPR Gazette",
+      sumberSpr: "SPR",
+      butangSeterusnya: "Next: Learn about representatives and candidates →",
+    },
+  ),
+  peta: kamusNamespace(
+    {
+      zumMasuk: "Zum masuk",
+      zumKeluar: "Zum keluar",
+      seluruh: "Seluruh Malaysia",
+      legenda1:
+        "Ahli Parlimen dan ADUN (atau Ahli Parlimen sahaja di Wilayah Persekutuan)",
+      legenda2: "Ahli Parlimen sahaja (DUN Sarawak dibubarkan)",
+      bendera: "Bendera ",
+    },
+    {
+      zumMasuk: "Zoom in",
+      zumKeluar: "Zoom out",
+      seluruh: "All of Malaysia",
+      legenda1: "MPs and ADUNs (or MPs only in the Federal Territories)",
+      legenda2: "MPs only (Sarawak State Assembly dissolved)",
+      bendera: "Flag of ",
+    },
+  ),
 };
 
 export type KamusNamespace = keyof typeof kamus;
+
+// Templat ayat yang bergantung pada nilai (nombor atau teks data). BM dan EN
+// menerima hujah sama; EN memilih singular/plural yang betul.
+function templatKamus<A extends unknown[]>(
+  bm: (...hujah: A) => string,
+  en: (...hujah: A) => string,
+): { bm: (...hujah: A) => string; en: (...hujah: A) => string } {
+  return { bm, en };
+}
+
+export const templat = {
+  // "{n} kerusi Parlimen{catatan}"
+  kerusiParlimenNegeri: templatKamus(
+    (n: number, catatan: string) => `${n} kerusi Parlimen${catatan}`,
+    (n: number, catatan: string) =>
+      `${n} ${n === 1 ? "Parliament seat" : "Parliament seats"}${catatan}`,
+  ),
+  // " · {d} DUN"
+  catatanDun: templatKamus(
+    (d: number) => ` · ${d} DUN`,
+    (d: number) =>
+      ` · ${d} ${d === 1 ? "State Assembly seat" : "State Assembly seats"}`,
+  ),
+  // "({n} kerusi)"
+  kiraKerusi: templatKamus(
+    (n: number) => `(${n} kerusi)`,
+    (n: number) => `(${n} ${n === 1 ? "seat" : "seats"})`,
+  ),
+  // "{catatan} atas tiket {tiket}"
+  atasTiket: templatKamus(
+    (catatan: string, tiket: string) => `${catatan} atas tiket ${tiket}`,
+    (catatan: string, tiket: string) =>
+      `${catatan} on the ticket of ${tiket}`,
+  ),
+};
+
+export type TemplatKunci = keyof typeof templat;
+
+// Nama negeri untuk paparan sahaja; nilai asal kekal untuk pemadanan data.
+const NAMA_NEGERI_EN: Record<string, string> = {
+  "Pulau Pinang": "Penang",
+  "WP Kuala Lumpur": "FT Kuala Lumpur",
+  "WP Putrajaya": "FT Putrajaya",
+  "WP Labuan": "FT Labuan",
+};
+
+export function paparNegeri(negeri: string, lang: Bahasa): string {
+  if (lang === "en") return NAMA_NEGERI_EN[negeri] ?? negeri;
+  return negeri;
+}

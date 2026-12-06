@@ -1,6 +1,6 @@
 type PageTitleBandProps = {
   title: React.ReactNode;
-  subtitle: string;
+  subtitle: React.ReactNode;
 };
 
 export default function PageTitleBand({ title, subtitle }: PageTitleBandProps) {

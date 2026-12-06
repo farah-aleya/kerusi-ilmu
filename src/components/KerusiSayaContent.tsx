@@ -7,6 +7,9 @@ import angkaKerusiJson from "@/data/angka-kerusi.json";
 import daerahMengundi from "@/data/daerah-mengundi-p102.json";
 import kerusiParlimen from "@/data/kerusi-parlimen.json";
 import wakilRakyatJson from "@/data/wakil-rakyat.json";
+import { paparNegeri, type Bahasa } from "@/i18n/kamus";
+import { useBahasa } from "@/i18n/useBahasa";
+import { useKamus, useTemplat } from "@/i18n/T";
 
 type DaerahMengundi = {
   kod: string;
@@ -28,6 +31,7 @@ type WakilDun = {
   adun: string | null;
   tiket: string;
   catatan?: string;
+  catatan_en?: string;
 };
 
 type WakilKerusi = {
@@ -40,15 +44,20 @@ type WakilNegeri = {
   nama: string;
   ada_dun: boolean;
   label_parti?: string;
+  label_parti_en?: string;
   nota?: string;
+  nota_en?: string;
   sumber?: { nama: string; url: string }[];
   kerusi: WakilKerusi[];
 };
 
 type WakilRakyat = {
   tajuk: string;
+  tajuk_en?: string;
   setakat: string;
+  setakat_en?: string;
   nota_wp: string;
+  nota_wp_en?: string;
   sumber: { nama: string; url: string }[];
   negeri: WakilNegeri[];
 };
@@ -64,12 +73,14 @@ type AngkaKerusi = {
 type AngkaKerusiData = {
   sumber: { nama: string; url: string }[];
   nota: string;
+  nota_en?: string;
   kerusi: Record<string, AngkaKerusi>;
 };
 
 type PoskodData = {
   sumber: { nama: string; url: string }[];
   nota: string;
+  nota_en?: string;
   poskod: Record<string, [bandar: string, negeri: string, kod: string[]]>;
 };
 
@@ -93,6 +104,12 @@ const TIADA_DALAM_SENARAI = "tiada-dalam-senarai";
 
 const MYSPR_URL = "https://mysprsemak.spr.gov.my";
 
+// Guna medan _en apabila bahasa Inggeris dan medan itu ada; jika tidak,
+// jatuh balas kepada medan Bahasa Melayu.
+function enJikaAda<T>(lang: Bahasa, en: T | undefined, bm: T): T {
+  return lang === "en" && en !== undefined ? en : bm;
+}
+
 function Bendera({
   negeri,
   kecil,
@@ -101,12 +118,14 @@ function Bendera({
   kecil?: boolean;
 }) {
   const [ada, setAda] = useState(true);
+  const k = useKamus("peta");
+  const { lang } = useBahasa();
   if (!ada) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/bendera/${slugNegeri(negeri)}.svg`}
-      alt={`Bendera ${negeri}`}
+      alt={`${k.bendera}${paparNegeri(negeri, lang)}`}
       onError={() => setAda(false)}
       className={
         kecil
@@ -142,15 +161,25 @@ function kodDun(dun: string): string {
   return sepadan ? `N.${sepadan[1]}` : dun;
 }
 
-function barisPartiDun(negeri: WakilNegeri, dun: WakilDun): string {
-  const label = negeri.label_parti ?? "Parti";
+function barisPartiDun(
+  negeri: WakilNegeri,
+  dun: WakilDun,
+  lang: Bahasa,
+  t: ReturnType<typeof useTemplat>,
+): string {
+  const label = enJikaAda(
+    lang,
+    negeri.label_parti_en,
+    negeri.label_parti ?? "Parti",
+  );
+  const catatan = enJikaAda(lang, dun.catatan_en, dun.catatan);
   if (negeri.nama === "Selangor") {
-    return dun.catatan
-      ? `${dun.catatan} atas tiket ${dun.tiket}`
+    return catatan
+      ? t("atasTiket", catatan, dun.tiket)
       : `${label} ${dun.tiket}`;
   }
-  return dun.catatan
-    ? `${dun.catatan} · ${label}: ${dun.tiket}`
+  return catatan
+    ? `${catatan} · ${label}: ${dun.tiket}`
     : `${label}: ${dun.tiket}`;
 }
 
@@ -162,20 +191,19 @@ function nilaiDun(
   negeri: string,
   negeriWakil: WakilNegeri | undefined,
   kerusiDipilih: WakilKerusi | null,
+  k: ReturnType<typeof useKamus>,
 ): string {
   if (!negeriWakil?.ada_dun) {
     if (negeri === "Sarawak") {
-      return "DUN dibubarkan, PRN 12 Disember 2026";
+      return k.dunBubar;
     }
-    return "Tiada DUN";
+    return k.tiadaDun;
   }
   const dun = kerusiDipilih?.dun ?? [];
   return `${dun.length} (${dun.map((d) => d.nama).join(", ")})`;
 }
 
 type AngkaRow = { perkara: string; nilai: ReactNode; sumber: string };
-
-const TIADA_DATA = "Tiada data";
 
 function nombor(nilai: number): string {
   return nilai.toLocaleString("en-MY");
@@ -185,6 +213,7 @@ function angkaRows(
   negeri: string,
   negeriWakil: WakilNegeri | undefined,
   kerusiDipilih: WakilKerusi | null,
+  k: ReturnType<typeof useKamus>,
 ): AngkaRow[] {
   const angka = kerusiDipilih
     ? angkaKerusi.kerusi[kerusiDipilih.kod]
@@ -192,22 +221,22 @@ function angkaRows(
 
   return [
     {
-      perkara: "Penduduk",
-      nilai: angka ? nombor(angka.penduduk) : TIADA_DATA,
-      sumber: "DOSM, Banci 2020",
+      perkara: k.angkaPenduduk,
+      nilai: angka ? nombor(angka.penduduk) : k.tiadaData,
+      sumber: k.sumberDosm,
     },
     {
-      perkara: "Keluasan",
-      nilai: angka ? `${angka.keluasan_km2} km²` : TIADA_DATA,
-      sumber: "DOSM, Banci 2020",
+      perkara: k.angkaKeluasan,
+      nilai: angka ? `${angka.keluasan_km2} km²` : k.tiadaData,
+      sumber: k.sumberDosm,
     },
     {
-      perkara: "Pengundi berdaftar",
-      nilai: angka ? nombor(angka.pengundi_pru15) : TIADA_DATA,
-      sumber: "SPR, PRU15 (2022)",
+      perkara: k.angkaPengundi,
+      nilai: angka ? nombor(angka.pengundi_pru15) : k.tiadaData,
+      sumber: k.sumberSpr15,
     },
     {
-      perkara: "Pengundi muda (18 hingga 29 tahun)",
+      perkara: k.angkaPengundiMuda,
       nilai: angka ? (
         <>
           {nombor(angka.pengundi_18_29)}{" "}
@@ -216,21 +245,29 @@ function angkaRows(
           </span>
         </>
       ) : (
-        TIADA_DATA
+        k.tiadaData
       ),
-      sumber: "SPR, PRU15 (2022)",
+      sumber: k.sumberSpr15,
     },
     {
-      perkara: "Kerusi DUN",
-      nilai: nilaiDun(negeri, negeriWakil, kerusiDipilih),
-      sumber: "Warta SPR",
+      perkara: k.angkaKerusiDun,
+      nilai: nilaiDun(negeri, negeriWakil, kerusiDipilih, k),
+      sumber: k.sumberWarta,
     },
-    { perkara: "Umur layak mengundi", nilai: "18 tahun", sumber: "SPR" },
-    { perkara: "Pendaftaran pemilih", nilai: "Automatik", sumber: "SPR" },
+    { perkara: k.angkaUmur, nilai: k.angkaUmurNilai, sumber: k.sumberSpr },
+    {
+      perkara: k.angkaPendaftaran,
+      nilai: k.angkaPendaftaranNilai,
+      sumber: k.sumberSpr,
+    },
   ];
 }
 
 export default function KerusiSayaContent() {
+  const k = useKamus("kerusiSaya");
+  const t = useTemplat();
+  const { lang } = useBahasa();
+
   const [negeri, setNegeri] = useState<string>("");
   const [pilihan, setPilihan] = useState<string>("");
   const [kerusiKod, setKerusiKod] = useState<string>("");
@@ -267,13 +304,13 @@ export default function KerusiSayaContent() {
 
   const jumlahDun = kerusiWakil.reduce((a, k) => a + k.dun.length, 0);
 
-  let catatanKerusi = " · Ahli Parlimen sahaja";
+  let catatanKerusi = ` · ${k.catatanMpSahaja}`;
   if (negeriWakil?.ada_dun) {
-    catatanKerusi = ` · ${jumlahDun} DUN`;
+    catatanKerusi = t("catatanDun", jumlahDun);
   } else if (negeri === "Sarawak") {
-    catatanKerusi = " · DUN dibubarkan, PRN 12 Disember 2026";
+    catatanKerusi = ` · ${k.dunBubar}`;
   } else {
-    catatanKerusi = " · Tiada DUN";
+    catatanKerusi = ` · ${k.tiadaDun}`;
   }
 
   function tatal(sasaran: HTMLElement | null) {
@@ -334,7 +371,7 @@ export default function KerusiSayaContent() {
     const nilai = poskodInput.trim();
     if (!/^\d{5}$/.test(nilai)) {
       setHasilPoskod(null);
-      setRalatPoskod("Masukkan 5 digit poskod.");
+      setRalatPoskod(k.ralatPoskod);
       return;
     }
     setRalatPoskod("");
@@ -384,14 +421,19 @@ export default function KerusiSayaContent() {
 
   let mesejWakil: string;
   if (negeri === "") {
-    mesejWakil = "Pilih negeri anda di atas untuk mula.";
+    mesejWakil = k.mesejPilihNegeri;
   } else if (!kerusiDipilih) {
-    mesejWakil = "Pilih kerusi parlimen anda di atas untuk melihat wakil anda.";
+    mesejWakil = k.mesejPilihKerusi;
   } else if (perluDun && !dunDipilih) {
-    mesejWakil = "Pilih DUN anda di atas untuk melihat wakil anda.";
+    mesejWakil = k.mesejPilihDun;
   } else {
     mesejWakil = "";
   }
+
+  const notaNegeri = negeriWakil
+    ? enJikaAda(lang, negeriWakil.nota_en, negeriWakil.nota)
+    : undefined;
+  const notaWp = enJikaAda(lang, wakilRakyat.nota_wp_en, wakilRakyat.nota_wp);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
@@ -401,11 +443,11 @@ export default function KerusiSayaContent() {
           id="cari-kerusi"
           className="text-2xl font-bold text-jalur-biru sm:text-3xl"
         >
-          Cari <span className="text-jalur-merah">kerusi anda</span>
+          {k.cariTajuk1}
+          <span className="text-jalur-merah">{k.cariTajuk2}</span>
         </h2>
         <p className="mt-3 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-          Pilih negeri anda, kemudian kerusi parlimen anda mengikut alamat
-          dalam MyKad. Tiada data disimpan.
+          {k.cariPerenggan}
         </p>
 
         <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-kuning bg-putih p-5 shadow-[6px_6px_0_0_#E5E7EB]">
@@ -413,7 +455,7 @@ export default function KerusiSayaContent() {
             htmlFor="cari-poskod"
             className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
           >
-            Cari dengan poskod
+            {k.labelPoskod}
           </label>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <input
@@ -422,8 +464,8 @@ export default function KerusiSayaContent() {
               inputMode="numeric"
               maxLength={5}
               value={poskodInput}
-              placeholder="Contoh: 43000"
-              aria-label="Poskod"
+              placeholder={k.placeholderPoskod}
+              aria-label={k.ariaPoskod}
               onChange={(e) => {
                 setPoskodInput(e.target.value);
                 if (ralatPoskod) setRalatPoskod("");
@@ -441,19 +483,17 @@ export default function KerusiSayaContent() {
               onClick={() => void cariPoskod()}
               className="shrink-0 bg-jalur-biru px-6 py-4 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
             >
-              Cari
+              {k.butangCari}
             </button>
           </div>
           {ralatPoskod && (
             <p className="mt-2 text-sm text-jalur-merah">{ralatPoskod}</p>
           )}
-          <p className="mt-2 text-sm text-kelabu-600">
-            Atau pilih negeri pada peta di bawah.
-          </p>
+          <p className="mt-2 text-sm text-kelabu-600">{k.pilihPeta}</p>
 
           {muatPoskodGagal && (
             <p className="mt-4 text-sm text-jalur-merah">
-              Carian poskod tidak dapat dimuatkan. Cuba lagi.
+              {k.ralatMuatPoskod}
             </p>
           )}
 
@@ -461,15 +501,15 @@ export default function KerusiSayaContent() {
             <div className="mt-4 border-t border-kelabu-200 pt-4">
               <p className="text-base font-bold text-jalur-biru">
                 {hasilPoskod.poskod} · {hasilPoskod.data[0]},{" "}
-                {hasilPoskod.data[1]}
+                {paparNegeri(hasilPoskod.data[1], lang)}
               </p>
               <p className="mt-3 text-sm text-kelabu-600">
-                Kemungkinan kerusi Parlimen anda:
+                {k.kemungkinanKerusi}
               </p>
               <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {hasilPoskod.data[2].map((kod, i) => {
                   const kerusi = kerusiDewanRakyat.find(
-                    (k) => k.kod === kod,
+                    (p) => p.kod === kod,
                   );
                   return (
                     <button
@@ -492,7 +532,7 @@ export default function KerusiSayaContent() {
                       </span>
                       {i === 0 && (
                         <span className="shrink-0 bg-jalur-kuning px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-jalur-biru">
-                          Paling mungkin
+                          {k.palingMungkin}
                         </span>
                       )}
                     </button>
@@ -502,19 +542,19 @@ export default function KerusiSayaContent() {
               {poskodData && (
                 <>
                   <p className="mt-4 text-sm text-kelabu-600">
-                    {poskodData.nota}{" "}
+                    {enJikaAda(lang, poskodData.nota_en, poskodData.nota)}{" "}
                     <a
                       href={MYSPR_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
                     >
-                      Sahkan di MySPR Semak
+                      {k.sahkanMyspr}
                     </a>
                     .
                   </p>
                   <p className="mt-1 text-sm text-kelabu-600">
-                    Sumber:{" "}
+                    {k.sumber}
                     {poskodData.sumber.map((s, i) => (
                       <span key={s.url}>
                         {i > 0 ? ", " : ""}
@@ -538,15 +578,16 @@ export default function KerusiSayaContent() {
           {hasilPoskod && !hasilPoskod.data && (
             <div className="mt-4 border-t border-kelabu-200 pt-4">
               <p className="text-base leading-relaxed text-kelabu-600">
-                Poskod {hasilPoskod.poskod} tiada dalam data kami. Pilih negeri
-                pada peta atau{" "}
+                {k.poskodTiada1}
+                {hasilPoskod.poskod}
+                {k.poskodTiada2}
                 <a
                   href={MYSPR_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold underline decoration-jalur-merah decoration-2 underline-offset-4 transition-colors hover:text-jalur-merah"
                 >
-                  semak di MySPR Semak
+                  {k.semakMyspr}
                 </a>
                 .
               </p>
@@ -562,9 +603,11 @@ export default function KerusiSayaContent() {
           <div className="mt-4 flex items-center gap-4 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-4">
             <Bendera negeri={negeri} />
             <div className="min-w-0 flex-1">
-              <p className="text-lg font-bold text-jalur-biru">{negeri}</p>
+              <p className="text-lg font-bold text-jalur-biru">
+                {paparNegeri(negeri, lang)}
+              </p>
               <p className="text-sm text-kelabu-600">
-                {jumlahKerusiParlimen} kerusi Parlimen{catatanKerusi}
+                {t("kerusiParlimenNegeri", jumlahKerusiParlimen, catatanKerusi)}
               </p>
             </div>
             <button
@@ -572,7 +615,7 @@ export default function KerusiSayaContent() {
               onClick={() => tatal(gridNegeriRef.current)}
               className="shrink-0 border border-jalur-biru bg-putih px-4 py-2 text-sm font-semibold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50"
             >
-              Lihat kerusi
+              {k.butangLihatKerusi}
             </button>
           </div>
         )}
@@ -582,7 +625,7 @@ export default function KerusiSayaContent() {
             htmlFor="pilih-negeri"
             className="block text-sm font-semibold uppercase tracking-wide text-jalur-biru"
           >
-            Atau pilih daripada senarai
+            {k.labelSenarai}
           </label>
           <select
             id="pilih-negeri"
@@ -591,11 +634,11 @@ export default function KerusiSayaContent() {
             className="mt-2 w-full appearance-none border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
           >
             <option value="" disabled>
-              Pilih negeri…
+              {k.negeriPlaceholder}
             </option>
             {negeriList.map((n) => (
               <option key={n} value={n}>
-                {n}
+                {paparNegeri(n, lang)}
               </option>
             ))}
           </select>
@@ -603,50 +646,48 @@ export default function KerusiSayaContent() {
 
         {negeri !== "" && (
           <div ref={gridNegeriRef} className="mt-6 scroll-mt-24">
-            <p className="text-sm text-kelabu-600">
-              Liputan semua 16 negeri. Carian kawasan rumah tersedia untuk P102
-              Bangi.
-            </p>
+            <p className="text-sm text-kelabu-600">{k.notaLiputan}</p>
 
             <h3 className="mt-6 flex flex-wrap items-center gap-3 text-xl font-bold text-jalur-biru sm:text-2xl">
               <Bendera negeri={negeri} kecil />
               <span>
-                Kerusi Parlimen di {negeri}{" "}
+                {k.tajukKerusi1}
+                {paparNegeri(negeri, lang)}{" "}
                 <span className="text-jalur-merah">
-                  ({kerusiWakil.length} kerusi)
+                  {t("kiraKerusi", kerusiWakil.length)}
                 </span>
               </span>
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {kerusiWakil.map((k) => {
+              {kerusiWakil.map((kerusi) => {
                 const mp =
-                  kerusiDewanRakyat.find((p) => p.kod === k.kod)
+                  kerusiDewanRakyat.find((p) => p.kod === kerusi.kod)
                     ?.ahliParlimen ?? null;
                 return (
                   <button
-                    key={k.kod}
+                    key={kerusi.kod}
                     type="button"
-                    onClick={() => pilihKerusi(k.kod)}
+                    onClick={() => pilihKerusi(kerusi.kod)}
                     className={`flex items-start justify-between gap-3 p-4 text-left transition-colors ${
-                      kerusiKod === k.kod
+                      kerusiKod === kerusi.kod
                         ? "border border-jalur-biru bg-kelabu-50"
                         : "border border-kelabu-200 bg-putih hover:bg-kelabu-50"
                     }`}
                   >
                     <span>
                       <span className="block text-sm font-semibold text-kelabu-600">
-                        {k.kod}
+                        {kerusi.kod}
                       </span>
                       <span className="mt-1 block text-base font-semibold text-jalur-biru">
-                        {k.nama}
+                        {kerusi.nama}
                       </span>
                       <span className="mt-1 block text-base text-kelabu-600">
-                        {mp ?? "Kerusi kosong buat masa ini"}
+                        {mp ?? k.kerusiKosongBuatMasaIni}
                       </span>
                     </span>
-                    {k.kod === "P.102" && (
+                    {kerusi.kod === "P.102" && (
                       <span className="shrink-0 bg-jalur-biru px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-putih">
-                        Perintis
+                        {k.perintis}
                       </span>
                     )}
                   </button>
@@ -654,8 +695,7 @@ export default function KerusiSayaContent() {
               })}
             </div>
             <p className="mt-4 text-sm text-kelabu-600">
-              Sumber: senarai Ahli Dewan Rakyat Parlimen ke-15 (Wikipedia),
-              disemak 5 Disember 2026. Mungkin terdapat perubahan; rujuk{" "}
+              {k.sumberSenaraiMp}
               <a
                 href="https://www.parlimen.gov.my"
                 target="_blank"
@@ -672,7 +712,8 @@ export default function KerusiSayaContent() {
         {perluDun && kerusiDipilih && (
           <div ref={dunRef} className="mt-6 scroll-mt-24">
             <h3 className="text-xl font-bold text-jalur-biru sm:text-2xl">
-              Pilih DUN anda di {kerusiDipilih.kod} {kerusiDipilih.nama}
+              {k.tajukDun1}
+              {kerusiDipilih.kod} {kerusiDipilih.nama}
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {kerusiDipilih.dun.map((d) => (
@@ -702,7 +743,7 @@ export default function KerusiSayaContent() {
                   htmlFor="pilih-kawasan"
                   className="block text-sm text-kelabu-600"
                 >
-                  Tak pasti DUN anda? Pilih kawasan rumah:
+                  {k.labelKawasan}
                 </label>
                 <select
                   id="pilih-kawasan"
@@ -712,7 +753,7 @@ export default function KerusiSayaContent() {
                   className="mt-2 w-full appearance-none border border-kelabu-200 bg-putih px-4 py-4 text-base text-jalur-biru transition-colors focus:border-jalur-biru focus:outline-none sm:text-lg"
                 >
                   <option value="" disabled>
-                    Pilih kawasan…
+                    {k.kawasanPlaceholder}
                   </option>
                   {daerahSorted.map((d) => (
                     <option key={d.kod} value={d.kod}>
@@ -720,27 +761,23 @@ export default function KerusiSayaContent() {
                     </option>
                   ))}
                   <option value={TIADA_DALAM_SENARAI}>
-                    Kawasan saya tiada dalam senarai
+                    {k.kawasanTiada}
                   </option>
                 </select>
                 <p className="mt-2 text-sm text-kelabu-600">
-                  Sumber: senarai daerah mengundi P102 Bangi, Warta Persekutuan
-                  18 Julai 2023 (53 daripada 62 daerah mengundi). Senarai tidak
-                  lengkap.
+                  {k.sumberKawasan}
                 </p>
               </div>
             )}
 
-            <p className="mt-4 text-sm text-kelabu-600">
-              Tak pasti? Semak di MySPR Semak.
-            </p>
+            <p className="mt-4 text-sm text-kelabu-600">{k.takPastiMyspr}</p>
             <a
               href="https://mysprsemak.spr.gov.my"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
             >
-              Semak di MySPR Semak
+              {k.butangSemakMyspr}
             </a>
           </div>
         )}
@@ -748,9 +785,7 @@ export default function KerusiSayaContent() {
         {pilihan === TIADA_DALAM_SENARAI && (
           <div className="mt-6 border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
             <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-              Kawasan anda mungkin di luar P102 Bangi (contohnya Semenyih di
-              bawah P101 Hulu Langat), atau tiada dalam senarai kami. Semak
-              kerusi sebenar anda di MySPR Semak.
+              {k.kawasanLuar}
             </p>
             <a
               href="https://mysprsemak.spr.gov.my"
@@ -758,7 +793,7 @@ export default function KerusiSayaContent() {
               rel="noopener noreferrer"
               className="mt-4 inline-block bg-jalur-biru px-6 py-3 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
             >
-              Sahkan di MySPR Semak
+              {k.sahkanMyspr}
             </a>
           </div>
         )}
@@ -770,7 +805,8 @@ export default function KerusiSayaContent() {
           id="wakil-anda"
           className="text-2xl font-bold text-jalur-biru sm:text-3xl"
         >
-          Siapa wakil <span className="text-jalur-merah">anda?</span>
+          {k.wakilTajuk1}
+          <span className="text-jalur-merah">{k.wakilTajuk2}</span>
         </h2>
 
         {adaWakil && kerusiDipilih ? (
@@ -782,27 +818,28 @@ export default function KerusiSayaContent() {
                   className={`scroll-mt-24 border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-                    Ahli Parlimen anda · {kerusiDipilih.kod}{" "}
-                    {kerusiDipilih.nama}
+                    {k.mpAnda}
+                    {kerusiDipilih.kod} {kerusiDipilih.nama}
                   </h3>
                   <p className="mt-3 text-lg font-semibold text-jalur-biru">
-                    {mpDipilih ?? "Kerusi kosong buat masa ini"}
+                    {mpDipilih ?? k.kerusiKosongBuatMasaIni}
                   </p>
                 </div>
                 <div
                   className={`border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-                    ADUN anda · {dunDipilih.kod} {dunDipilih.nama}
+                    {k.adunAnda}
+                    {dunDipilih.kod} {dunDipilih.nama}
                   </h3>
                   <p className="mt-3 text-lg font-semibold text-jalur-biru">
-                    {dunDipilih.adun ?? "Kerusi kosong"}
+                    {dunDipilih.adun ?? k.kerusiKosong}
                   </p>
                   <p className="mt-1 text-sm text-kelabu-600">
                     {dunDipilih.adun === null
-                      ? dunDipilih.catatan
+                      ? enJikaAda(lang, dunDipilih.catatan_en, dunDipilih.catatan)
                       : negeriWakil
-                        ? barisPartiDun(negeriWakil, dunDipilih)
+                        ? barisPartiDun(negeriWakil, dunDipilih, lang, t)
                         : ""}
                   </p>
                 </div>
@@ -814,26 +851,26 @@ export default function KerusiSayaContent() {
                   className={`scroll-mt-24 border border-kelabu-200 bg-putih p-6 sm:p-8${kilatKelas}`}
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-jalur-merah">
-                    Ahli Parlimen anda · {kerusiDipilih.kod}{" "}
-                    {kerusiDipilih.nama}
+                    {k.mpAnda}
+                    {kerusiDipilih.kod} {kerusiDipilih.nama}
                   </h3>
                   <p className="mt-3 text-lg font-semibold text-jalur-biru">
-                    {mpDipilih ?? "Kerusi kosong buat masa ini"}
+                    {mpDipilih ?? k.kerusiKosongBuatMasaIni}
                   </p>
                 </div>
                 <div className="mt-6 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
                   <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                    {negeriWakil?.nota ?? wakilRakyat.nota_wp}
+                    {notaNegeri ?? notaWp}
                   </p>
                 </div>
               </div>
             )}
 
             <div className="mt-4 space-y-1 text-sm text-kelabu-600">
-              <p>{wakilRakyat.setakat}.</p>
-              {negeriWakil?.nota && <p>{negeriWakil.nota}</p>}
+              <p>{enJikaAda(lang, wakilRakyat.setakat_en, wakilRakyat.setakat)}.</p>
+              {notaNegeri && <p>{notaNegeri}</p>}
               <p>
-                Sumber:{" "}
+                {k.sumber}
                 {(negeriWakil?.sumber ?? wakilRakyat.sumber).map((s, i) => (
                   <span key={s.url}>
                     {i > 0 ? ", " : ""}
@@ -866,46 +903,50 @@ export default function KerusiSayaContent() {
             className="text-2xl font-bold text-jalur-biru sm:text-3xl"
           >
             {kerusiDipilih.kod} {kerusiDipilih.nama}{" "}
-            <span className="text-jalur-merah">Dalam Angka</span>
+            <span className="text-jalur-merah">{k.dalamAngka}</span>
           </h2>
           <div className="mt-6 overflow-x-auto border border-kelabu-200 bg-putih">
             <table className="w-full min-w-[540px] text-left">
               <thead>
                 <tr className="border-b border-kelabu-200">
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Perkara
+                    {k.perkara}
                   </th>
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Nilai
+                    {k.nilai}
                   </th>
                   <th className="px-5 py-4 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Sumber
+                    {k.sumberTajuk}
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {angkaRows(negeri, negeriWakil, kerusiDipilih).map((row, i) => (
-                  <tr
-                    key={row.perkara}
-                    className={
-                      i === 0 ? "bg-jalur-kuning text-jalur-biru" : "text-jalur-biru"
-                    }
-                  >
-                    <td className="px-5 py-4 text-base font-semibold">
-                      {row.perkara}
-                    </td>
-                    <td className="px-5 py-4 text-base">{row.nilai}</td>
-                    <td className="px-5 py-4 text-base text-kelabu-600">
-                      {row.sumber}
-                    </td>
-                  </tr>
-                ))}
+                {angkaRows(negeri, negeriWakil, kerusiDipilih, k).map(
+                  (row, i) => (
+                    <tr
+                      key={row.perkara}
+                      className={
+                        i === 0 ? "bg-jalur-kuning text-jalur-biru" : "text-jalur-biru"
+                      }
+                    >
+                      <td className="px-5 py-4 text-base font-semibold">
+                        {row.perkara}
+                      </td>
+                      <td className="px-5 py-4 text-base">{row.nilai}</td>
+                      <td className="px-5 py-4 text-base text-kelabu-600">
+                        {row.sumber}
+                      </td>
+                    </tr>
+                  ),
+                )}
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-kelabu-600">{angkaKerusi.nota}</p>
+          <p className="mt-4 text-sm text-kelabu-600">
+            {enJikaAda(lang, angkaKerusi.nota_en, angkaKerusi.nota)}
+          </p>
           <p className="mt-1 text-sm text-kelabu-600">
-            Sumber:{" "}
+            {k.sumber}
             {angkaKerusi.sumber.map((s, i) => (
               <span key={s.url}>
                 {i > 0 ? ", " : ""}
@@ -930,7 +971,7 @@ export default function KerusiSayaContent() {
           href="/belajar"
           className="inline-block bg-jalur-biru px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080]"
         >
-          Seterusnya: Belajar tentang wakil dan calon →
+          {k.butangSeterusnya}
         </Link>
       </section>
     </div>

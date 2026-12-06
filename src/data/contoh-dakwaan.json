@@ -18,7 +18,11 @@
           "nama": "Agenda Daily",
           "url": "https://agendadaily.my/spr-nafi-tarikh-pru-16-tular/"
         }
-      ]
+      ],
+      "cip_en": "GE16 date",
+      "dakwaan_en": "VIRAL: SPR poster. GE16 nomination day on 10 October 2026 and polling day on 24 October 2026. Share now!",
+      "keputusan_en": "FALSE",
+      "sebenarnya_en": "SPR denied this poster. The nomination and polling dates in the poster are not true and were never issued by SPR."
     },
     {
       "id": "tambang-mengundi",
@@ -31,7 +35,11 @@
           "nama": "Sebenarnya.my",
           "url": "https://sebenarnya.my/pengundi-boleh-tuntut-elaun-pulang-mengundi-di-pejabat-pejabat-daerah/"
         }
-      ]
+      ],
+      "cip_en": "Travel claim for voting",
+      "dakwaan_en": "Voters can claim travel money for going home to vote at the district office where they vote. Payment is based on travel distance.",
+      "keputusan_en": "FALSE",
+      "sebenarnya_en": "SPR explained that it never issued any notice saying voters can claim travel costs based on distance."
     },
     {
       "id": "daftar-automatik",
@@ -44,7 +52,11 @@
           "nama": "SPR (Soalan Lazim)",
           "url": "https://spr.gov.my/wp-content/uploads/2024/10/Final-FAQ-Pengundi-18-Tahun-dan-PPSA_0.pdf"
         }
-      ]
+      ],
+      "cip_en": "Automatic registration",
+      "dakwaan_en": "When you turn 18, SPR will register you as a voter automatically. No need to fill in a form.",
+      "keputusan_en": "TRUE",
+      "sebenarnya_en": "Citizens who turn 18 are registered as voters automatically by SPR. This can take up to a month and a half after your 18th birthday. Check your status on MySPR Semak."
     },
     {
       "id": "media-sosial-16",
@@ -61,7 +73,14 @@
           "nama": "Bernama",
           "url": "https://bernama.com/bm/am/news.php?id=2530494"
         }
-      ]
+      ],
+      "cip_en": "Social media under 16",
+      "dakwaan_en": "From 2026, teenagers under 16 cannot open their own social media accounts.",
+      "keputusan_en": "TRUE",
+      "sebenarnya_en": "This age limit has been enforced since 1 June 2026 for platforms with at least 8 million users. Accounts managed by parents are still allowed."
     }
-  ]
+  ],
+  "label_en": "Real examples, try one:",
+  "tajuk_keputusan_en": "Real fact-check result",
+  "nota_keputusan_en": "This result comes from official sources, not from the AI. Compare it with the checking steps below."
 }

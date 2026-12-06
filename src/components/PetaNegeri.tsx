@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import petaNegeri from "@/data/peta-negeri.json";
+import { paparNegeri } from "@/i18n/kamus";
+import { useKamus } from "@/i18n/T";
+import { useBahasa } from "@/i18n/useBahasa";
 
 type Penanda = { cx: number; cy: number };
 type NegeriPeta = { d: string; penanda?: Penanda };
@@ -83,6 +86,8 @@ export default function PetaNegeri({
   selected: string;
   onSelect: (negeri: string) => void;
 }) {
+  const k = useKamus("peta");
+  const { lang } = useBahasa();
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRefs = useRef<Record<string, SVGPathElement | null>>({});
   const animRef = useRef<number | null>(null);
@@ -265,7 +270,7 @@ export default function PetaNegeri({
             data-negeri={nama}
             tabIndex={0}
             role="button"
-            aria-label={nama}
+            aria-label={paparNegeri(nama, lang)}
             aria-pressed={selected === nama}
             fill={warna(nama, selected === nama)}
             stroke="#ffffff"
@@ -275,7 +280,7 @@ export default function PetaNegeri({
             onClick={() => klikNegeri(nama)}
             onKeyDown={(e) => tekanKekunci(e, nama)}
           >
-            <title>{nama}</title>
+            <title>{paparNegeri(nama, lang)}</title>
           </path>
         ))}
 
@@ -290,7 +295,7 @@ export default function PetaNegeri({
                 data-negeri={p.nama}
                 role="button"
                 tabIndex={0}
-                aria-label={p.nama}
+                aria-label={paparNegeri(p.nama, lang)}
                 aria-pressed={terpilih}
                 className="cursor-pointer"
                 onClick={() => klikNegeri(p.nama)}
@@ -326,7 +331,7 @@ export default function PetaNegeri({
                 >
                   {p.teks}
                 </text>
-                <title>{p.nama}</title>
+                <title>{paparNegeri(p.nama, lang)}</title>
               </g>
             );
           })}
@@ -336,7 +341,7 @@ export default function PetaNegeri({
             data-negeri="WP Labuan"
             role="button"
             tabIndex={0}
-            aria-label="WP Labuan"
+            aria-label={paparNegeri("WP Labuan", lang)}
             aria-pressed={selected === "WP Labuan"}
             className="cursor-pointer"
             onClick={() => klikNegeri("WP Labuan")}
@@ -351,7 +356,7 @@ export default function PetaNegeri({
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
             />
-            <title>WP Labuan</title>
+            <title>{paparNegeri("WP Labuan", lang)}</title>
           </g>
         )}
       </svg>
@@ -360,7 +365,7 @@ export default function PetaNegeri({
         <button
           type="button"
           onClick={zumMasuk}
-          aria-label="Zum masuk"
+          aria-label={k.zumMasuk}
           className="h-8 w-8 border border-kelabu-200 bg-putih text-lg font-semibold text-jalur-biru transition-colors hover:bg-kelabu-50"
         >
           +
@@ -368,7 +373,7 @@ export default function PetaNegeri({
         <button
           type="button"
           onClick={zumKeluar}
-          aria-label="Zum keluar"
+          aria-label={k.zumKeluar}
           className="h-8 w-8 border border-kelabu-200 bg-putih text-lg font-semibold text-jalur-biru transition-colors hover:bg-kelabu-50"
         >
           −
@@ -376,10 +381,10 @@ export default function PetaNegeri({
         <button
           type="button"
           onClick={zumPenuh}
-          aria-label="Seluruh Malaysia"
+          aria-label={k.seluruh}
           className="h-8 border border-kelabu-200 bg-putih px-2 text-xs font-semibold text-jalur-biru transition-colors hover:bg-kelabu-50"
         >
-          Seluruh Malaysia
+          {k.seluruh}
         </button>
       </div>
 
@@ -390,8 +395,7 @@ export default function PetaNegeri({
             className="inline-block h-3 w-3 border border-kelabu-200"
             style={{ backgroundColor: "#B8BCD9" }}
           />
-          Ahli Parlimen dan ADUN (atau Ahli Parlimen sahaja di Wilayah
-          Persekutuan)
+          {k.legenda1}
         </span>
         <span className="flex items-center gap-2">
           <span
@@ -399,7 +403,7 @@ export default function PetaNegeri({
             className="inline-block h-3 w-3 border border-kelabu-200"
             style={{ backgroundColor: "#E5E7EB" }}
           />
-          Ahli Parlimen sahaja (DUN Sarawak dibubarkan)
+          {k.legenda2}
         </span>
       </p>
     </div>

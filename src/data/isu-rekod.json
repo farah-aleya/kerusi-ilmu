@@ -59,7 +59,8 @@
               "nama": "The Edge",
               "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill"
             }
-          ]
+          ],
+          "teks_en": "On 16 July 2019, the Dewan Rakyat passed a constitutional amendment lowering the voting age to 18. 211 MPs supported it and none opposed."
         },
         {
           "teks": "Dewan Negara kemudian meluluskan pindaan yang sama.",
@@ -68,7 +69,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/485442"
             }
-          ]
+          ],
+          "teks_en": "The Dewan Negara later passed the same amendment."
         }
       ],
       "rekod": [
@@ -81,7 +83,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/484099"
             }
-          ]
+          ],
+          "teks_en": "BN MPs voted for the Undi18 amendment (2019)."
         },
         {
           "pihak": "GPS",
@@ -92,25 +95,29 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/484099"
             }
-          ]
+          ],
+          "teks_en": "GPS MPs voted for the Undi18 amendment (2019)."
         },
         {
           "pihak": "GRS",
           "status": "belum_wujud",
           "teks": "Gabungan ini ditubuhkan selepas undian 2019.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "This coalition was formed after the 2019 vote."
         },
         {
           "pihak": "MUDA",
           "status": "belum_wujud",
           "teks": "Parti ini ditubuhkan selepas undian 2019.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "This party was formed after the 2019 vote."
         },
         {
           "pihak": "PBM",
           "status": "belum_wujud",
           "teks": "Parti ini ditubuhkan selepas undian 2019.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "This party was formed after the 2019 vote."
         },
         {
           "pihak": "PH",
@@ -121,7 +128,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/484099"
             }
-          ]
+          ],
+          "teks_en": "PH MPs voted for the Undi18 amendment (2019)."
         },
         {
           "pihak": "PN",
@@ -132,7 +140,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/484099"
             }
-          ]
+          ],
+          "teks_en": "PN was formed after the 2019 vote. PAS MPs who were present voted in favour."
         },
         {
           "pihak": "WARISAN",
@@ -143,9 +152,12 @@
               "nama": "The Edge",
               "url": "https://theedgemarkets.com/article/house-unanimously-passes-undi-18-bill"
             }
-          ]
+          ],
+          "teks_en": "Warisan MPs who were present voted for the Undi18 amendment (2019)."
         }
-      ]
+      ],
+      "tajuk_en": "Undi18: voting at 18",
+      "kenapa_penting_en": "This issue decides whether you can vote at 18."
     },
     {
       "id": "antilompat-parti",
@@ -163,7 +175,8 @@
               "nama": "Berita Harian",
               "url": "https://www.bharian.com.my/amp/berita/nasional/2022/07/981381/bhplus"
             }
-          ]
+          ],
+          "teks_en": "On 28 July 2022, the Dewan Rakyat passed a constitutional amendment banning MPs from switching parties. 209 MPs supported it, none opposed, and 11 were absent."
         },
         {
           "teks": "Ahli Parlimen yang keluar parti akan hilang kerusi, tetapi yang dipecat parti tidak hilang kerusi.",
@@ -172,11 +185,13 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "An MP who leaves their party loses their seat, but an MP who is sacked by their party does not."
         },
         {
           "teks": "Senarai individu yang tidak hadir tidak disemak dalam laman ini.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "This site has not checked the list of individual MPs who were absent."
         }
       ],
       "rekod": [
@@ -189,7 +204,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "GPS",
@@ -200,7 +216,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "GRS",
@@ -211,7 +228,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "MUDA",
@@ -222,7 +240,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "PBM",
@@ -233,7 +252,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "PH",
@@ -244,7 +264,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         },
         {
           "pihak": "PN",
@@ -259,7 +280,8 @@
               "nama": "Utusan Malaysia",
               "url": "https://www.utusan.com.my/nasional/2022/07/kami-pun-sokong-ruu-anti-lompat-parti-hamzah/"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against. Bersatu leaders said Bersatu MPs who were present voted in favour."
         },
         {
           "pihak": "WARISAN",
@@ -270,9 +292,12 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/629981"
             }
-          ]
+          ],
+          "teks_en": "No MP from this side voted against (result: 209 for, 0 against, 11 absent)."
         }
-      ]
+      ],
+      "tajuk_en": "Anti-party-hopping law",
+      "kenapa_penting_en": "Decides whether the person you vote for can switch parties after winning."
     },
     {
       "id": "tawaran-belia",
@@ -281,7 +306,8 @@
       "apa_yang_berlaku": [
         {
           "teks": "Ini contoh janji manifesto PRU15 (2022) yang menyebut belia atau anak muda. Ia janji, bukan dasar yang sudah dilaksanakan. Setiap manifesto ada banyak lagi tawaran lain.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "These are examples of GE15 (2022) manifesto promises that mention youth or young people. They are promises, not policies already in place. Each manifesto has many other offers."
         }
       ],
       "rekod": [
@@ -294,7 +320,8 @@
               "nama": "SAYS",
               "url": "https://says.com/my/berita/pru15-bn-tawarkan-cuti-bergaji-pada-hari-lahir-untuk-setiap-pekerja"
             }
-          ]
+          ],
+          "teks_en": "Promise: paid leave on every worker's birthday, described as an initiative to help youth and low-wage workers."
         },
         {
           "pihak": "GPS",
@@ -311,7 +338,8 @@
               "nama": "Sinar Harian",
               "url": "https://www.sinarharian.com.my/ampArticle/230096"
             }
-          ]
+          ],
+          "teks_en": "Promise: special funding for youth entrepreneurship and at least 30% youth involvement in policymaking."
         },
         {
           "pihak": "MUDA",
@@ -322,7 +350,8 @@
               "nama": "CodeBlue",
               "url": "https://codeblue.galencentre.org/2022/11/muda-manifesto-touts-universal-free-school-breakfast-programme/"
             }
-          ]
+          ],
+          "teks_en": "Promise in its \"Kertas Hitam\" manifesto: free breakfast for all primary school pupils."
         },
         {
           "pihak": "PBM",
@@ -339,7 +368,8 @@
               "nama": "Sinar Harian",
               "url": "https://www.sinarharian.com.my/article/228338/berita/politik/angkatan-muda-harapan-bentang-lima-tawaran-utama"
             }
-          ]
+          ],
+          "teks_en": "Youth offers: abolish the Universities and University Colleges Act (AUKU), a student travel programme, housing, a climate change act and entrepreneurship."
         },
         {
           "pihak": "PN",
@@ -350,7 +380,8 @@
               "nama": "Malaysiakini Newslab",
               "url": "https://newslab.malaysiakini.com/ge15/en/manifesto/"
             }
-          ]
+          ],
+          "teks_en": "Promise: a quota of at least two young people as members of the Dewan Negara."
         },
         {
           "pihak": "WARISAN",
@@ -358,7 +389,9 @@
           "teks": "",
           "sumber": []
         }
-      ]
+      ],
+      "tajuk_en": "Offers for young people (GE15 manifestos)",
+      "kenapa_penting_en": "Promises aimed specifically at young people like you."
     },
     {
       "id": "ptptn",
@@ -367,7 +400,8 @@
       "apa_yang_berlaku": [
         {
           "teks": "Ini janji dalam manifesto PRU15 (2022), bukan dasar yang sudah dilaksanakan.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "These are GE15 (2022) manifesto promises, not policies already in place."
         }
       ],
       "rekod": [
@@ -384,7 +418,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/643002"
             }
-          ]
+          ],
+          "teks_en": "Promise: PTPTN repayment based on income after one year of work, and free higher education for B40 students."
         },
         {
           "pihak": "GPS",
@@ -419,7 +454,8 @@
               "nama": "Sinar Harian",
               "url": "https://www.sinarharian.com.my/article/228931/berita/politik/ph-lancar-tawaran-harapan-pru15"
             }
-          ]
+          ],
+          "teks_en": "Promise: targeted PTPTN debt forgiveness, and more scholarships for B40 students."
         },
         {
           "pihak": "PN",
@@ -434,7 +470,8 @@
               "nama": "Utusan Malaysia",
               "url": "https://www.utusan.com.my/nasional/2022/11/tawaran-diskaun-25-peratus-ptptn-realistik/"
             }
-          ]
+          ],
+          "teks_en": "Promise: a 25% discount on PTPTN repayments for degree and diploma graduates."
         },
         {
           "pihak": "WARISAN",
@@ -442,7 +479,9 @@
           "teks": "",
           "sumber": []
         }
-      ]
+      ],
+      "tajuk_en": "PTPTN education loans",
+      "kenapa_penting_en": "Many students borrow from PTPTN for a diploma or degree."
     },
     {
       "id": "media-sosial",
@@ -460,7 +499,8 @@
               "nama": "Malaysiakini",
               "url": "https://www.malaysiakini.com/news/761516"
             }
-          ]
+          ],
+          "teks_en": "The government has enforced this age limit since 1 June 2026 for platforms with at least 8 million users."
         },
         {
           "teks": "Akaun yang diuruskan oleh ibu bapa masih dibenarkan.",
@@ -469,11 +509,13 @@
               "nama": "Bernama",
               "url": "https://bernama.com/bm/am/news.php?id=2530494"
             }
-          ]
+          ],
+          "teks_en": "Accounts managed by parents are still allowed."
         },
         {
           "teks": "Ini tindakan kerajaan, bukan janji parti. Beberapa Ahli Parlimen bertanya soalan di Parlimen, tetapi itu soalan individu, bukan pendirian rasmi gabungan.",
-          "sumber": []
+          "sumber": [],
+          "teks_en": "This is a government action, not a party promise. Some MPs asked questions about it in Parliament, but those were individual questions, not official coalition positions."
         }
       ],
       "rekod": [
@@ -525,7 +567,9 @@
           "teks": "",
           "sumber": []
         }
-      ]
+      ],
+      "tajuk_en": "Social media age limit for under-16s",
+      "kenapa_penting_en": "This rule affects teenagers' social media accounts."
     }
   ],
   "profil": {
@@ -559,7 +603,9 @@
             "nama": "Berita Harian",
             "url": "https://www.bharian.com.my/amp/berita/nasional/2026/01/1498236/bhplus"
           }
-        ]
+        ],
+        "jenis_en": "Coalition",
+        "jawatan_ketua_en": "Chairman"
       },
       {
         "pihak": "GPS",
@@ -579,7 +625,9 @@
             "nama": "NST",
             "url": "https://www.nst.com.my/amp/news/regional/2026/11/1585535/gps-names-11-newcomers-full-82-candidate-line-sarawak-polls"
           }
-        ]
+        ],
+        "jenis_en": "Coalition",
+        "jawatan_ketua_en": "Chairman"
       },
       {
         "pihak": "GRS",
@@ -601,7 +649,9 @@
             "nama": "Bernama",
             "url": "https://www.bernama.com/bm/news.php?id=2570401"
           }
-        ]
+        ],
+        "jenis_en": "Coalition",
+        "jawatan_ketua_en": "Chairman"
       },
       {
         "pihak": "MUDA",
@@ -616,7 +666,9 @@
             "nama": "Bernama",
             "url": "https://bernama.com/en/news.php?id=2534540"
           }
-        ]
+        ],
+        "jenis_en": "Party",
+        "jawatan_ketua_en": "President"
       },
       {
         "pihak": "PBM",
@@ -631,7 +683,9 @@
             "nama": "Berita Harian",
             "url": "https://www.bharian.com.my/amp/berita/nasional/2026/09/1616081/bhplus"
           }
-        ]
+        ],
+        "jenis_en": "Party",
+        "jawatan_ketua_en": "President"
       },
       {
         "pihak": "PH",
@@ -654,7 +708,9 @@
             "nama": "Bernama",
             "url": "https://bernama.com/radio/news.php?id=2633355"
           }
-        ]
+        ],
+        "jenis_en": "Coalition",
+        "jawatan_ketua_en": "Chairman"
       },
       {
         "pihak": "PN",
@@ -678,7 +734,9 @@
             "nama": "Bernama",
             "url": "https://www.bernama.com/en/news.php?id=2526364"
           }
-        ]
+        ],
+        "jenis_en": "Coalition",
+        "jawatan_ketua_en": "Chairman"
       },
       {
         "pihak": "WARISAN",
@@ -693,8 +751,22 @@
             "nama": "The Star",
             "url": "https://www.thestar.com.my/news/nation/2026/10/13/shafie-leiking-returned-unopposed-as-warisan-top-leaders"
           }
-        ]
+        ],
+        "jenis_en": "Party",
+        "jawatan_ketua_en": "President"
       }
-    ]
-  }
+    ],
+    "tajuk_en": "Get to know the parties",
+    "setakat_en": "Information as of December 2026",
+    "nota_kerusi_en": "Parliament seats won in GE15 (2022), including seats voted on later (Padang Serai and Baram).",
+    "nota_parti_baharu_en": "New parties formed after GE15 are not listed because they have no GE15 record."
+  },
+  "tajuk_en": "Issues & Records: Where does each side stand?",
+  "pengenalan_en": "Each side's actions and promises, with sources. We give no scores and no voting advice. Check the sources yourself.",
+  "label_pihak_en": "Parties as at GE15 (2022)",
+  "nota_en": [
+    "Positions may change for GE16. Party coalitions have changed since 2022.",
+    "\"No source found\" means we have not found a source in our checks. It does not mean the party has no position.",
+    "Parties are listed in alphabetical order."
+  ]
 }

@@ -50,14 +50,16 @@
        "nama": "Chuping",
        "adun": null,
        "tiket": "",
-       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+       "catatan": "Kerusi kosong sejak 25 Disember 2025",
+       "catatan_en": "Vacant since 25 December 2025"
       },
       {
        "kod": "N.04",
        "nama": "Mata Ayer",
        "adun": null,
        "tiket": "",
-       "catatan": "Kerusi kosong sejak 31 Oktober 2026"
+       "catatan": "Kerusi kosong sejak 31 Oktober 2026",
+       "catatan_en": "Vacant since 31 October 2026"
       },
       {
        "kod": "N.05",
@@ -76,7 +78,8 @@
        "nama": "Bintong",
        "adun": null,
        "tiket": "",
-       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+       "catatan": "Kerusi kosong sejak 25 Disember 2025",
+       "catatan_en": "Vacant since 25 December 2025"
       },
       {
        "kod": "N.07",
@@ -125,7 +128,8 @@
        "nama": "Guar Sanji",
        "adun": null,
        "tiket": "",
-       "catatan": "Kerusi kosong sejak 25 Disember 2025"
+       "catatan": "Kerusi kosong sejak 25 Disember 2025",
+       "catatan_en": "Vacant since 25 December 2025"
       },
       {
        "kod": "N.14",
@@ -141,7 +145,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the latest list (2022 state election, including vacancies). Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Kedah",
@@ -461,7 +467,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2023 Kedah state election, including later changes. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Kelantan",
@@ -814,7 +822,8 @@
        "nama": "Nenggiri",
        "adun": "Mohd Azmawi Fikri Abdul Ghani",
        "tiket": "BN-UMNO",
-       "catatan": "Menang PRK 2024"
+       "catatan": "Menang PRK 2024",
+       "catatan_en": "Won the 2024 by-election"
       },
       {
        "kod": "N.44",
@@ -830,7 +839,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2023 Kelantan state election, including the 2024 Nenggiri by-election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Terengganu",
@@ -1084,7 +1095,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2023 Terengganu state election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Pulau Pinang",
@@ -1257,7 +1270,8 @@
        "nama": "Sungai Bakap",
        "adun": "Abidin Ismail",
        "tiket": "PN-PAS",
-       "catatan": "Menang PRK 2024"
+       "catatan": "Menang PRK 2024",
+       "catatan_en": "Won the 2024 by-election"
       },
       {
        "kod": "N.21",
@@ -1417,7 +1431,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2023 Penang state election, including the 2024 Sungai Bakap by-election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Perak",
@@ -1830,7 +1846,8 @@
        "nama": "Ayer Kuning",
        "adun": "Mohamad Yusri Bakir",
        "tiket": "BN-UMNO",
-       "catatan": "Menang PRK 2025"
+       "catatan": "Menang PRK 2025",
+       "catatan_en": "Won the 2025 by-election"
       }
      ]
     },
@@ -1930,7 +1947,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2022 Perak state election, including the 2025 Ayer Kuning by-election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Pahang",
@@ -2229,7 +2248,8 @@
        "nama": "Pelangai",
        "adun": "Amizar Abu Adam",
        "tiket": "BN-UMNO",
-       "catatan": "Menang PRK 2023"
+       "catatan": "Menang PRK 2023",
+       "catatan_en": "Won the 2023 by-election"
       }
      ]
     },
@@ -2281,7 +2301,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the 2022 Pahang state election, including the 2023 Pelangai by-election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Selangor",
@@ -2338,7 +2360,8 @@
        "nama": "Kuala Kubu Baharu",
        "adun": "Pang Sock Tao",
        "tiket": "PH",
-       "catatan": "Menang PRK 2024"
+       "catatan": "Menang PRK 2024",
+       "catatan_en": "Won the 2024 by-election"
       },
       {
        "kod": "N.07",
@@ -2772,7 +2795,9 @@
      "nama": "Bernama (tiada kerusi DUN Selangor dikosongkan, Ogos 2026)",
      "url": "https://bernama.com/en/news.php?id=2593957"
     }
-   ]
+   ],
+   "label_parti_en": "Won the 2023 Selangor state election on the ticket of",
+   "nota_en": "State Assembly members from the 2023 Selangor state election, including the 2024 Kuala Kubu Baharu by-election. The coalition shown is the ticket they won on and may have changed since."
   },
   {
    "nama": "WP Kuala Lumpur",
@@ -3122,7 +3147,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the Negeri Sembilan state election on 1 August 2026. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Melaka",
@@ -3344,7 +3371,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the Melaka state election on 14 November 2026. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Johor",
@@ -3850,7 +3879,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the Johor state election on 11 July 2026. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "WP Labuan",
@@ -4350,7 +4381,8 @@
        "nama": "Lamag",
        "adun": "Mohd Ismail Ayob",
        "tiket": "BN-UMNO",
-       "catatan": "Menang PRK 2026"
+       "catatan": "Menang PRK 2026",
+       "catatan_en": "Won the 2026 by-election"
       },
       {
        "kod": "N.59",
@@ -4468,7 +4500,9 @@
       }
      ]
     }
-   ]
+   ],
+   "nota_en": "State Assembly members from the Sabah state election on 29 November 2025, including the 2026 Lamag by-election. Party labels are the latest record and may change.",
+   "label_parti_en": "Party"
   },
   {
    "nama": "Sarawak",
@@ -4636,7 +4670,11 @@
      "nama": "NST: GPS umum 82 calon PRN Sarawak",
      "url": "https://www.nst.com.my/amp/news/regional/2026/11/1585535/gps-names-11-newcomers-full-82-candidate-line-sarawak-polls"
     }
-   ]
+   ],
+   "nota_en": "The Sarawak State Assembly has been dissolved for the 13th Sarawak state election (polling day 12 December 2026), so there are no ADUNs right now. The new list will be added after the official results."
   }
- ]
+ ],
+ "tajuk_en": "Representatives in every state",
+ "setakat_en": "Information as of December 2026",
+ "nota_wp_en": "Federal Territories have no State Assembly, so there is no ADUN. You only vote for a Member of Parliament."
 }
