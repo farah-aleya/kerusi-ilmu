@@ -927,6 +927,8 @@ export const kamus = {
       gantiTeks:
         "Pembantu AI tidak dapat dihubungi buat masa ini. Anda masih boleh menyemak sendiri dengan 5 langkah di bawah, atau cuba lagi sebentar.",
       gantiButang: "Cuba lagi",
+      lagiContoh: "+ Lagi contoh (",
+      tunjukKurang: "Tunjuk kurang",
     },
     {
       tajukBand1: "Check a ",
@@ -986,6 +988,8 @@ export const kamus = {
       gantiTeks:
         "The AI helper can't be reached right now. You can still check it yourself with the 5 steps below, or try again in a moment.",
       gantiButang: "Try again",
+      lagiContoh: "+ More examples (",
+      tunjukKurang: "Show less",
     },
   ),
   soalanCalon: kamusNamespace(

@@ -78,6 +78,99 @@
       "dakwaan_en": "From 2026, teenagers under 16 cannot open their own social media accounts.",
       "keputusan_en": "TRUE",
       "sebenarnya_en": "This age limit has been enforced since 1 June 2026 for platforms with at least 8 million users. Accounts managed by parents are still allowed."
+    },
+    {
+      "id": "calon-18",
+      "cip": "Calon umur 18",
+      "dakwaan": "Umur 18 tahun pun dah boleh bertanding jadi calon pilihan raya.",
+      "keputusan": "BENAR",
+      "sebenarnya": "Pindaan Perlembagaan Undi18 (2019) menurunkan umur minimum mengundi dan umur minimum calon pilihan raya daripada 21 kepada 18 tahun. Rang undang-undang itu disokong oleh 211 Ahli Parlimen, tiada yang membantah.",
+      "sumber": [
+        {
+          "nama": "Malaysiakini",
+          "url": "https://www.malaysiakini.com/news/484099"
+        },
+        {
+          "nama": "The Star",
+          "url": "https://www.thestar.com.my/news/focus/2021/08/22/undi18-rock-the-vote"
+        }
+      ],
+      "cip_en": "Candidates at 18",
+      "dakwaan_en": "You can already run as an election candidate at 18.",
+      "keputusan_en": "TRUE",
+      "sebenarnya_en": "The Undi18 constitutional amendment (2019) lowered both the minimum voting age and the minimum age to be an election candidate from 21 to 18. The bill was backed by 211 MPs, with none against."
+    },
+    {
+      "id": "kertas-tak-dicop",
+      "cip": "Kertas undi tak dicop",
+      "dakwaan": "TULAR: Kertas undi tak dicop di pusat mengundi. Undi anda akan dibuang!",
+      "keputusan": "PALSU",
+      "sebenarnya": "SPR menyemak dakwaan tular ini dan mendapati ia tidak berlaku seperti yang dikatakan. SPR juga menjelaskan bahawa kertas undi yang dikeluarkan secara sah tidak boleh ditolak hanya kerana kesilapan petugas.",
+      "sumber": [
+        {
+          "nama": "Berita Harian",
+          "url": "https://www.bharian.com.my/amp/berita/nasional/2018/05/423334/bhplus"
+        }
+      ],
+      "cip_en": "Unstamped ballots",
+      "dakwaan_en": "VIRAL: Ballot papers were not stamped at a polling centre. Your vote will be thrown away!",
+      "keputusan_en": "FALSE",
+      "sebenarnya_en": "SPR checked this viral claim and found it did not happen the way people said. SPR also explained that a ballot paper issued lawfully cannot be rejected just because of a worker's mistake."
+    },
+    {
+      "id": "blackout-kira-undi",
+      "cip": "Blackout masa kira undi",
+      "dakwaan": "Elektrik terputus semasa kira undi PRU15, jadi keputusan boleh diubah.",
+      "keputusan": "PALSU",
+      "sebenarnya": "Satu pusat mengundi di Parlimen Gombak terputus elektrik selama dua minit. SPR berkata ia tidak mengganggu pengiraan undi, kerana undi dikira di hadapan ejen mengira undi yang dihantar oleh semua calon.",
+      "sumber": [
+        {
+          "nama": "Kosmo",
+          "url": "https://www.kosmo.com.my/2022/12/02/kejadian-blackout-tidak-ganggu-proses-kira-undi-spr/"
+        }
+      ],
+      "cip_en": "Blackout during counting",
+      "dakwaan_en": "The power went out during GE15 vote counting, so the results could be changed.",
+      "keputusan_en": "FALSE",
+      "sebenarnya_en": "One polling centre in Gombak lost power for two minutes. SPR said it did not affect the counting, because votes are counted in front of counting agents sent by every candidate."
+    },
+    {
+      "id": "gambar-undi-pos",
+      "cip": "Gambar kertas undi pos",
+      "dakwaan": "Boleh ambil gambar kertas undi pos dan kongsi di media sosial.",
+      "keputusan": "PALSU",
+      "sebenarnya": "SPR mengingatkan pengundi pos supaya tidak merakam gambar kertas undi pos dan tidak menularkannya di media sosial, supaya kerahsiaan undi terjaga.",
+      "sumber": [
+        {
+          "nama": "Bernama",
+          "url": "https://www.bernama.com/bm/news.php?id=1870913"
+        },
+        {
+          "nama": "SPR (kenyataan media 2024)",
+          "url": "https://www.spr.gov.my/sites/default/files/KM%20BIL%209%202024%20PENGELUARAN%20KERTAS%20UNDI%20POS%20DALAM%20DAN%20LUAR%20NEGARA%20PRK%20DN%20N06%20KUALA%20KUBU%20BAHARU%20SELANGOR%20%282%29.pdf"
+        }
+      ],
+      "cip_en": "Photos of postal ballots",
+      "dakwaan_en": "You can take a photo of your postal ballot and share it on social media.",
+      "keputusan_en": "FALSE",
+      "sebenarnya_en": "SPR reminds postal voters not to photograph their postal ballot papers or spread them on social media, so that every vote stays secret."
+    },
+    {
+      "id": "undi-pos-luar-negara",
+      "cip": "Belajar luar negara",
+      "dakwaan": "Pelajar Malaysia di luar negara perlu mohon undi pos sendiri melalui MySPR.",
+      "keputusan": "BENAR",
+      "sebenarnya": "Mulai April 2025, kategori Pengundi Tidak Hadir (PTH) Luar Negara dimansuhkan. Pelajar dan penjawat awam di luar negara, serta pasangan mereka, perlu memohon undi pos secara dalam talian melalui MySPR di bawah Kategori 1B.",
+      "sumber": [
+        {
+          "nama": "SPR (panduan undi pos 1B)",
+          "url": "https://spr.gov.my/wp-content/uploads/2025/10/6.-PANDUAN-PERMOHONAN-UNDI-POS-KATEGORI-1B-LUAR-NEGARA-BAHASA-MELAYU.pdf"
+        }
+      ],
+      "cip_en": "Studying abroad",
+      "dakwaan_en": "Malaysian students abroad have to apply for a postal vote themselves through MySPR.",
+      "keputusan_en": "TRUE",
+      "sebenarnya_en": "Since April 2025, the overseas absent voter category has been abolished. Students and civil servants abroad, and their spouses, must apply for a postal vote online through MySPR under Category 1B."
     }
   ],
   "label_en": "Real examples, try one:",

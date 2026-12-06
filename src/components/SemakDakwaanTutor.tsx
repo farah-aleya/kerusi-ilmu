@@ -10,6 +10,10 @@ import type { Bahasa } from "@/i18n/kamus";
 
 const HAD_AKSARA = 500;
 
+// Cip contoh yang sentiasa kelihatan; yang selebihnya dilipat di sebalik
+// butang "Lagi contoh" supaya baris cip kekal pendek di skrin kecil.
+const HAD_CIP = 4;
+
 type Sumber = { nama: string; url: string };
 
 type Contoh = {
@@ -87,6 +91,8 @@ export default function SemakDakwaanTutor() {
 
   const [dakwaan, setDakwaan] = useState("");
   const [contohId, setContohId] = useState<string | null>(null);
+  // Papar semua cip contoh selepas butang "+ Lagi contoh" ditekan.
+  const [bukaSemua, setBukaSemua] = useState(false);
   const [loading, setLoading] = useState(false);
   const [ralat, setRalat] = useState("");
   const [keputusan, setKeputusan] = useState<Analisis | null>(null);
@@ -176,6 +182,9 @@ export default function SemakDakwaanTutor() {
     : null;
 
   const contohDipilih = DATA.contoh.find((c) => c.id === contohId) ?? null;
+  // Bilangan cip yang tersembunyi, dikira supaya butang sentiasa betul
+  // walaupun data contoh bertambah.
+  const bilanganSorok = Math.max(0, DATA.contoh.length - HAD_CIP);
   // Padankan dakwaan BM atau EN supaya menukar bahasa selepas memilih cip
   // tidak menyorokkan keputusan sebenar.
   const tunjukKeputusanSebenar =
@@ -306,22 +315,38 @@ export default function SemakDakwaanTutor() {
                 {enJikaAda(lang, DATA.label_en, DATA.label)}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
-                {DATA.contoh.map((c) => (
+                {DATA.contoh.map((c, i) => {
+                  const tersorok = i >= HAD_CIP && !bukaSemua;
+                  if (tersorok) return null;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        setContohId(c.id);
+                        setDakwaan(enJikaAda(lang, c.dakwaan_en, c.dakwaan));
+                        setKeputusan(null);
+                        setPetaKeputusan("");
+                        setRalat("");
+                      }}
+                      className="border border-kelabu-200 bg-putih px-3 py-2 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
+                    >
+                      {enJikaAda(lang, c.cip_en, c.cip)}
+                    </button>
+                  );
+                })}
+                {bilanganSorok > 0 && (
                   <button
-                    key={c.id}
                     type="button"
-                    onClick={() => {
-                      setContohId(c.id);
-                      setDakwaan(enJikaAda(lang, c.dakwaan_en, c.dakwaan));
-                      setKeputusan(null);
-                      setPetaKeputusan("");
-                      setRalat("");
-                    }}
-                    className="border border-kelabu-200 bg-putih px-3 py-2 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
+                    aria-expanded={bukaSemua}
+                    onClick={() => setBukaSemua((v) => !v)}
+                    className="px-1 py-2 text-sm font-bold text-jalur-biru underline transition-colors hover:text-jalur-merah"
                   >
-                    {enJikaAda(lang, c.cip_en, c.cip)}
+                    {bukaSemua
+                      ? k.tunjukKurang
+                      : `${k.lagiContoh}${bilanganSorok})`}
                   </button>
-                ))}
+                )}
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
