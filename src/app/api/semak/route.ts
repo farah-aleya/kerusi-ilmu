@@ -26,6 +26,11 @@ const FORMAT_JSON = `Jawab HANYA dengan JSON yang sah (tanpa teks lain, tanpa bl
 }
 Syarat: soalan_semak ada 3 hingga 5 item; tempat_semak ada 2 hingga 4 item dengan url sahaja dari senarai: https://sebenarnya.my, https://mycheck.my, https://www.parlimen.gov.my, https://www.spr.gov.my, https://mysprsemak.spr.gov.my, https://open.dosm.gov.my; tanda_amaran ada 1 hingga 4 item; ringkasan, sebab_jenis dan langkah_seterusnya masing-masing satu ayat.`;
 
+// Ditambah pada SISTEM_PROMPT apabila pelayar minta jawapan Bahasa Inggeris.
+const PROMPT_EN = `Respond in clear, simple English for a 16 to 19 year old. All text values in the JSON must be in English. Keep the JSON keys and the jenis values exactly as specified. Website names in tempat_semak stay as they are.`;
+
+type Bahasa = "bm" | "en";
+
 const HAD_LATIHAN = 10;
 const TINGKAP_MS = 24 * 60 * 60 * 1000;
 const HAD_TOKEN = 1000;
@@ -115,7 +120,7 @@ function tentukanUrl(mentah: string): string | null {
   }
 }
 
-function tapisTempat(tumpuan: Tempat[]): Tempat[] {
+function tapisTempat(tumpuan: Tempat[], bahasa: Bahasa): Tempat[] {
   const keluaran: Tempat[] = [];
   for (const t of tumpuan) {
     const asas = tentukanUrl(t.url);
@@ -132,19 +137,25 @@ function tapisTempat(tumpuan: Tempat[]): Tempat[] {
       {
         nama: "Sebenarnya.my",
         url: BENAR_URL,
-        kenapa: "Portal rasmi kerajaan untuk semak berita tular.",
+        kenapa:
+          bahasa === "en"
+            ? "The government's official portal for checking viral news."
+            : "Portal rasmi kerajaan untuk semak berita tular.",
       },
       {
         nama: "MyCheck Malaysia",
         url: MYCHECK_URL,
-        kenapa: "Inisiatif semakan fakta berita tular di Malaysia.",
+        kenapa:
+          bahasa === "en"
+            ? "A Malaysian fact-checking initiative for viral news."
+            : "Inisiatif semakan fakta berita tular di Malaysia.",
       },
     ];
   }
   return keluaran.slice(0, 4);
 }
 
-function nilaiAnalisis(data: unknown): Analisis | null {
+function nilaiAnalisis(data: unknown, bahasa: Bahasa): Analisis | null {
   if (typeof data !== "object" || data === null) return null;
   const d = data as Record<string, unknown>;
   const ringkasan = typeof d.ringkasan === "string" ? d.ringkasan.trim() : "";
@@ -183,7 +194,7 @@ function nilaiAnalisis(data: unknown): Analisis | null {
     tempat.push({ nama: j.nama, url: j.url, kenapa: j.kenapa });
   }
   // tapisTempat akan lengkapkan sumber lalai jika kurang daripada 2 sahaja.
-  const tempatTapis = tapisTempat(tempat);
+  const tempatTapis = tapisTempat(tempat, bahasa);
   if (tempatTapis.length < 2) return null;
 
   return {
@@ -197,7 +208,11 @@ function nilaiAnalisis(data: unknown): Analisis | null {
   };
 }
 
-async function panggilanModel(client: OpenAI, dakwaan: string): Promise<Analisis | null> {
+async function panggilanModel(
+  client: OpenAI,
+  dakwaan: string,
+  bahasa: Bahasa,
+): Promise<Analisis | null> {
   const selesai = controllerPegangan();
   const jawapan = await client.chat.completions.create(
     {
@@ -206,7 +221,11 @@ async function panggilanModel(client: OpenAI, dakwaan: string): Promise<Analisis
       max_tokens: HAD_TOKEN,
       response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: SISTEM_PROMPT },
+        {
+          role: "system",
+          content:
+            bahasa === "en" ? `${SISTEM_PROMPT}\n${PROMPT_EN}` : SISTEM_PROMPT,
+        },
         { role: "user", content: `${FORMAT_JSON}\n\nDakwaan:\n${dakwaan}` },
       ],
     },
@@ -216,7 +235,7 @@ async function panggilanModel(client: OpenAI, dakwaan: string): Promise<Analisis
   const json = asingkan(fail);
   if (!json) return null;
   try {
-    return nilaiAnalisis(JSON.parse(json));
+    return nilaiAnalisis(JSON.parse(json), bahasa);
   } catch {
     return null;
   }
@@ -257,6 +276,10 @@ export async function POST(req: Request) {
     );
   }
 
+  // Bahasa pilihan pelayar; lalai BM jika tiada atau tidak sah.
+  const bahasaMentah = (badan as { bahasa?: unknown })?.bahasa;
+  const bahasa: Bahasa = bahasaMentah === "en" ? "en" : "bm";
+
   if (!hadCapai(ipPermintasan(req))) {
     return Response.json(
       { ralat: "Had harian dicapai, cuba esok." },
@@ -264,7 +287,9 @@ export async function POST(req: Request) {
     );
   }
 
-  const kunci = normalisasi(dakwaan);
+  // Kunci cache merangkumi bahasa supaya jawapan BM tidak dilayan untuk
+  // permintaan EN (dan sebaliknya).
+  const kunci = `${bahasa}:${normalisasi(dakwaan)}`;
   const dalamCache = cache.get(kunci);
   if (dalamCache) {
     return Response.json(dalamCache);
@@ -276,9 +301,9 @@ export async function POST(req: Request) {
   });
 
   try {
-    let keputusan = await panggilanModel(client, dakwaan);
+    let keputusan = await panggilanModel(client, dakwaan, bahasa);
     if (!keputusan) {
-      keputusan = await panggilanModel(client, dakwaan);
+      keputusan = await panggilanModel(client, dakwaan, bahasa);
     }
     if (!keputusan) {
       return Response.json(

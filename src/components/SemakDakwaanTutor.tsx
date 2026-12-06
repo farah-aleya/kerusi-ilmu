@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 
 import data from "@/data/contoh-dakwaan.json";
+import { useKamus } from "@/i18n/T";
+import { useBahasa } from "@/i18n/useBahasa";
+import type { Bahasa } from "@/i18n/kamus";
 
 const HAD_AKSARA = 500;
 
@@ -12,69 +15,58 @@ type Sumber = { nama: string; url: string };
 type Contoh = {
   id: string;
   cip: string;
+  cip_en?: string;
   dakwaan: string;
+  dakwaan_en?: string;
   keputusan: "PALSU" | "BENAR";
+  keputusan_en?: "FALSE" | "TRUE";
   sebenarnya: string;
+  sebenarnya_en?: string;
   sumber: Sumber[];
 };
 
 type DataDakwaan = {
   label: string;
+  label_en?: string;
   tajuk_keputusan: string;
+  tajuk_keputusan_en?: string;
   nota_keputusan: string;
+  nota_keputusan_en?: string;
   contoh: Contoh[];
 };
 
 const DATA = data as DataDakwaan;
 
-const JENIS_PAPARAN: Record<string, { label: string; kelas: string }> = {
-  fakta_boleh_disemak: {
-    label: "Fakta boleh disemak",
-    kelas: "bg-jalur-biru text-putih",
-  },
-  janji: {
-    label: "Janji",
-    kelas: "bg-jalur-kuning text-jalur-biru",
-  },
-  pendapat: {
-    label: "Pendapat",
-    kelas: "bg-kelabu-200 text-jalur-biru",
-  },
-  khabar_angin: {
-    label: "Khabar angin",
-    kelas: "bg-jalur-merah text-putih",
-  },
-  soalan_undi: {
-    label: "Soalan pilihan undi",
-    kelas: "bg-jalur-biru text-putih",
-  },
-  tidak_jelas: {
-    label: "Tidak jelas",
-    kelas: "bg-kelabu-200 text-jalur-biru",
-  },
+// Guna medan _en apabila bahasa Inggeris dan medan itu ada; jika tidak,
+// jatuh balas kepada medan Bahasa Melayu.
+function enJikaAda<T>(lang: Bahasa, en: T | undefined, bm: T): T {
+  return lang === "en" && en !== undefined ? en : bm;
+}
+
+const KELAS_JENIS: Record<string, string> = {
+  fakta_boleh_disemak: "bg-jalur-biru text-putih",
+  janji: "bg-jalur-kuning text-jalur-biru",
+  pendapat: "bg-kelabu-200 text-jalur-biru",
+  khabar_angin: "bg-jalur-merah text-putih",
+  soalan_undi: "bg-jalur-biru text-putih",
+  tidak_jelas: "bg-kelabu-200 text-jalur-biru",
+};
+
+const LABEL_JENIS: Record<string, string> = {
+  fakta_boleh_disemak: "jenisFaktaBolehDisemak",
+  janji: "jenisJanji",
+  pendapat: "jenisPendapat",
+  khabar_angin: "jenisKhabarAngin",
+  soalan_undi: "jenisSoalanUndi",
+  tidak_jelas: "jenisTidakJelas",
 };
 
 const LANGKAH_SEMAK = [
-  {
-    tajuk: "Siapa yang berkata?",
-    teks: "Adakah sumber asal dinyatakan: individu rasmi, agensi, atau sekadar 'kata-kata orang'?",
-  },
-  {
-    tajuk: "Bila ia berlaku?",
-    teks: "Ada tarikh? Berita lama yang dikongsi semula boleh kelihatan seperti berita baharu.",
-  },
-  {
-    tajuk: "Di mana sumber asal?",
-    teks: "Ada pautan kepada laporan, kenyataan atau dokumen rasmi yang sebenar?",
-  },
-  {
-    tajuk: "Fakta atau janji?",
-    teks: "Perkara yang sudah berlaku boleh disemak. Janji kempen hanya boleh dinilai kemudian.",
-  },
-  {
-    tajuk: "Sudah disemak oleh Sebenarnya.my atau MyCheck Malaysia?",
-    teks: "Cari kata kunci dakwaan itu di portal semakan fakta sebelum kongsikan.",
-  },
+  { tajuk: "langkah1Tajuk", teks: "langkah1Teks" },
+  { tajuk: "langkah2Tajuk", teks: "langkah2Teks" },
+  { tajuk: "langkah3Tajuk", teks: "langkah3Teks" },
+  { tajuk: "langkah4Tajuk", teks: "langkah4Teks" },
+  { tajuk: "langkah5Tajuk", teks: "langkah5Teks" },
 ];
 
 type Tempat = { nama: string; url: string; kenapa: string };
@@ -90,12 +82,16 @@ type Analisis = {
 };
 
 export default function SemakDakwaanTutor() {
+  const k = useKamus("semakDakwaan");
+  const { lang } = useBahasa();
+
   const [dakwaan, setDakwaan] = useState("");
   const [contohId, setContohId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [ralat, setRalat] = useState("");
   const [keputusan, setKeputusan] = useState<Analisis | null>(null);
   const [petaKeputusan, setPetaKeputusan] = useState("");
+  const [bahasaKeputusan, setBahasaKeputusan] = useState<Bahasa>("bm");
 
   const keputusanRef = useRef<HTMLDivElement>(null);
 
@@ -118,62 +114,73 @@ export default function SemakDakwaanTutor() {
     setRalat("");
     const teks = dakwaan.trim();
     if (teks.length < 10 || teks.length > HAD_AKSARA) {
-      setRalat("Sila tampal dakwaan antara 10 hingga 500 aksara.");
+      setRalat(k.ralatPanjang);
       return;
     }
 
     const kunci = teks.toLowerCase().replace(/\s+/g, " ");
-    if (kunci === petaKeputusan && keputusan) return;
+    // Jika bahasa bertukar selepas keputusan dipaparkan, keputusan lama
+    // kekal; klik baharu akan panggil API dalam bahasa baharu.
+    if (kunci === petaKeputusan && keputusan && bahasaKeputusan === lang)
+      return;
 
     setLoading(true);
     try {
       const res = await fetch("/api/semak", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dakwaan: teks }),
+        body: JSON.stringify({ dakwaan: teks, bahasa: lang }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data) {
         setKeputusan(null);
-        setRalat(
-          typeof data?.ralat === "string"
-            ? data.ralat
-            : "Pembantu AI tidak dapat dihubungi buat masa ini.",
-        );
+        // Pelayan memulangkan mesej BM; guna status untuk mesej bahasa semasa.
+        if (res.status === 400) setRalat(k.ralatPermintaan);
+        else if (res.status === 429) setRalat(k.ralatHad);
+        else if (res.status === 503) setRalat(k.ralatKonfigurasi);
+        else setRalat(k.ralatRangkaian);
         return;
       }
       setKeputusan(data as Analisis);
       setPetaKeputusan(kunci);
+      setBahasaKeputusan(lang);
     } catch {
       setKeputusan(null);
-      setRalat("Pembantu AI tidak dapat dihubungi buat masa ini.");
+      setRalat(k.ralatRangkaian);
     } finally {
       setLoading(false);
     }
   }
 
-  const jenisPaparan = keputusan
-    ? JENIS_PAPARAN[keputusan.jenis] ?? JENIS_PAPARAN.tidak_jelas
+  const jenisLabel = keputusan
+    ? k[LABEL_JENIS[keputusan.jenis] ?? LABEL_JENIS.tidak_jelas]
+    : null;
+  const jenisKelas = keputusan
+    ? KELAS_JENIS[keputusan.jenis] ?? KELAS_JENIS.tidak_jelas
     : null;
 
   const contohDipilih = DATA.contoh.find((c) => c.id === contohId) ?? null;
+  // Padankan dakwaan BM atau EN supaya menukar bahasa selepas memilih cip
+  // tidak menyorokkan keputusan sebenar.
   const tunjukKeputusanSebenar =
     !loading &&
     keputusan !== null &&
     contohDipilih !== null &&
-    dakwaan === contohDipilih.dakwaan;
+    (dakwaan === contohDipilih.dakwaan ||
+      (contohDipilih.dakwaan_en !== undefined &&
+        dakwaan === contohDipilih.dakwaan_en));
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Bahagian 1: Alat semak */}
       <section aria-labelledby="tajuk-alat">
         <h2 id="tajuk-alat" className="text-2xl font-bold text-jalur-biru">
-          Pembantu Semak Dakwaan
+          {k.alatTajuk}
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-kelabu-600 sm:text-lg">
-          Terima mesej tular? Tampal di sini. Pembantu AI akan tunjuk{" "}
-          <strong className="text-jalur-biru">CARA</strong> menyemaknya, bukan
-          memberi jawapan benar atau palsu.
+          {k.alatPerenggan1}
+          <strong className="text-jalur-biru">{k.alatCaranya}</strong>
+          {k.alatPerenggan2}
         </p>
 
         <div className="mt-6 bg-kelabu-50 p-4 sm:p-6">
@@ -185,7 +192,7 @@ export default function SemakDakwaanTutor() {
                 htmlFor="dakwaan"
                 className="block text-sm font-semibold text-jalur-biru"
               >
-                Tampal dakwaan di sini
+                {k.labelTampal}
               </label>
               <textarea
                 id="dakwaan"
@@ -193,7 +200,7 @@ export default function SemakDakwaanTutor() {
                 maxLength={HAD_AKSARA}
                 rows={5}
                 onChange={(e) => setDakwaan(e.target.value)}
-                placeholder="Tampal mesej tular di sini…"
+                placeholder={k.placeholder}
                 aria-describedby="dakwaan-bilang"
                 className="mt-3 w-full min-h-40 border-2 border-jalur-kuning bg-putih p-4 text-base text-jalur-biru placeholder:text-kelabu-600 focus:border-jalur-biru focus:ring-4 focus:ring-jalur-kuning/40 focus:outline-none sm:text-lg"
               />
@@ -206,7 +213,7 @@ export default function SemakDakwaanTutor() {
               </p>
 
               <p className="mt-4 text-sm font-bold uppercase tracking-widest text-kelabu-600">
-                {DATA.label}
+                {enJikaAda(lang, DATA.label_en, DATA.label)}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {DATA.contoh.map((c) => (
@@ -215,14 +222,14 @@ export default function SemakDakwaanTutor() {
                     type="button"
                     onClick={() => {
                       setContohId(c.id);
-                      setDakwaan(c.dakwaan);
+                      setDakwaan(enJikaAda(lang, c.dakwaan_en, c.dakwaan));
                       setKeputusan(null);
                       setPetaKeputusan("");
                       setRalat("");
                     }}
                     className="border border-kelabu-200 bg-putih px-3 py-2 text-base font-semibold text-jalur-biru transition-colors hover:border-jalur-biru hover:bg-kelabu-50"
                   >
-                    {c.cip}
+                    {enJikaAda(lang, c.cip_en, c.cip)}
                   </button>
                 ))}
               </div>
@@ -234,10 +241,10 @@ export default function SemakDakwaanTutor() {
                   disabled={loading}
                   className="w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
-                  {loading ? "Menganalisis…" : "Semak Cara Semak"}
+                  {loading ? k.butangMenganalisis : k.butangSemak}
                 </button>
                 <span className="text-sm font-semibold text-kelabu-600">
-                  Dikuasakan oleh ILMU
+                  {k.dikuasakan}
                 </span>
               </div>
 
@@ -254,7 +261,7 @@ export default function SemakDakwaanTutor() {
             {loading && (
               <div className="border border-kelabu-200 border-t-4 border-t-jalur-biru bg-putih p-6 sm:p-8">
                 <p className="text-sm font-bold uppercase tracking-widest text-jalur-biru">
-                  Pembantu sedang menganalisis…
+                  {k.muatTajuk}
                 </p>
                 <div className="mt-4 h-4 animate-pulse bg-kelabu-200" />
                 <div className="mt-3 h-4 w-2/3 animate-pulse bg-kelabu-200" />
@@ -269,7 +276,7 @@ export default function SemakDakwaanTutor() {
               >
                 <div className="p-6 sm:p-8">
                   <p className="text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Dakwaan
+                    {k.keputusanDakwaan}
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-jalur-biru sm:text-lg">
                     {keputusan.ringkasan}
@@ -277,9 +284,9 @@ export default function SemakDakwaanTutor() {
 
                   <div className="mt-5">
                     <span
-                      className={`inline-block px-3 py-1.5 text-sm font-bold uppercase tracking-widest ${jenisPaparan?.kelas}`}
+                      className={`inline-block px-3 py-1.5 text-sm font-bold uppercase tracking-widest ${jenisKelas}`}
                     >
-                      {jenisPaparan?.label}
+                      {jenisLabel}
                     </span>
                     <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
                       {keputusan.sebab_jenis}
@@ -303,7 +310,11 @@ export default function SemakDakwaanTutor() {
                               : "text-jalur-biru"
                           }`}
                         >
-                          {DATA.tajuk_keputusan}
+                          {enJikaAda(
+                            lang,
+                            DATA.tajuk_keputusan_en,
+                            DATA.tajuk_keputusan,
+                          )}
                         </p>
                         <span
                           className={`px-3 py-1 text-sm font-bold uppercase tracking-widest ${
@@ -312,14 +323,22 @@ export default function SemakDakwaanTutor() {
                               : "bg-jalur-biru text-putih"
                           }`}
                         >
-                          {contohDipilih.keputusan}
+                          {enJikaAda(
+                            lang,
+                            contohDipilih.keputusan_en,
+                            contohDipilih.keputusan,
+                          )}
                         </span>
                       </div>
                       <p className="mt-3 text-base leading-relaxed text-jalur-biru sm:text-lg">
-                        {contohDipilih.sebenarnya}
+                        {enJikaAda(
+                          lang,
+                          contohDipilih.sebenarnya_en,
+                          contohDipilih.sebenarnya,
+                        )}
                       </p>
                       <p className="mt-3 text-base leading-relaxed text-kelabu-600">
-                        Sumber:{" "}
+                        {k.sumber}
                         {contohDipilih.sumber.map((s, i) => (
                           <span key={s.url}>
                             {i > 0 && ", "}
@@ -340,7 +359,11 @@ export default function SemakDakwaanTutor() {
                         ))}
                       </p>
                       <p className="mt-3 text-sm leading-relaxed text-kelabu-600">
-                        {DATA.nota_keputusan}
+                        {enJikaAda(
+                          lang,
+                          DATA.nota_keputusan_en,
+                          DATA.nota_keputusan,
+                        )}
                       </p>
                     </div>
                   )}
@@ -348,21 +371,20 @@ export default function SemakDakwaanTutor() {
                   {keputusan.jenis === "soalan_undi" && (
                     <div className="mt-7 border-l-4 border-l-jalur-biru bg-kelabu-50 p-5">
                       <p className="text-base leading-relaxed text-jalur-biru sm:text-lg">
-                        Keputusan undi ialah hak anda. Gunakan senarai semak calon di
-                        halaman{" "}
+                        {k.soalanUndiTeks}
                         <a
                           href="/belajar#bandingkan-calon"
                           className="font-bold underline hover:text-jalur-merah"
                         >
-                          Belajar
-                        </a>{" "}
-                        →
+                          {k.soalanUndiPautan}
+                        </a>
+                        {k.soalanUndiAnak}
                       </p>
                     </div>
                   )}
 
                   <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Soalan untuk anda semak
+                    {k.soalanSemak}
                   </h3>
                   <ol className="mt-3 space-y-3">
                     {keputusan.soalan_semak.map((s, i) => (
@@ -376,7 +398,7 @@ export default function SemakDakwaanTutor() {
                   </ol>
 
                   <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Di mana nak semak
+                    {k.tempatSemak}
                   </h3>
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                     {keputusan.tempat_semak.map((t) => (
@@ -403,7 +425,7 @@ export default function SemakDakwaanTutor() {
                   </ul>
 
                   <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-jalur-merah">
-                    Tanda amaran
+                    {k.tandaAmaran}
                   </h3>
                   <ul className="mt-3 space-y-3">
                     {keputusan.tanda_amaran.map((t, i) => (
@@ -419,7 +441,7 @@ export default function SemakDakwaanTutor() {
 
                   <div className="mt-7 border-l-4 border-l-jalur-kuning bg-kelabu-50 p-5">
                     <p className="text-sm font-bold uppercase tracking-widest text-jalur-biru">
-                      Langkah seterusnya
+                      {k.langkahSeterusnya}
                     </p>
                     <p className="mt-2 text-base leading-relaxed text-jalur-biru sm:text-lg">
                       {keputusan.langkah_seterusnya}
@@ -427,9 +449,7 @@ export default function SemakDakwaanTutor() {
                   </div>
 
                   <p className="mt-6 border-t border-kelabu-200 pt-4 text-sm leading-relaxed text-kelabu-600">
-                    Panduan dijana oleh ILMU, AI Malaysia oleh YTL AI Labs. AI boleh
-                    tersilap. Kerusi ILMU tidak memberi keputusan benar atau palsu
-                    dan tidak menyokong mana-mana pihak. Sentiasa rujuk sumber asal.
+                    {k.penafian}
                   </p>
                 </div>
               </div>
@@ -441,10 +461,10 @@ export default function SemakDakwaanTutor() {
               className="border border-kelabu-200 border-t-4 border-t-jalur-merah bg-putih p-6 sm:p-8"
             >
               <h2 id="tajuk-lima-langkah" className="text-2xl font-bold text-jalur-biru">
-                5 Langkah Semak Sebelum Percaya
+                {k.limaLangkahTajuk}
               </h2>
               <p className="mt-2 text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                Boleh dipraktikkan setiap kali, dengan atau tanpa pembantu AI.
+                {k.limaLangkahTeks}
               </p>
               <ol className="mt-6 space-y-4">
                 {LANGKAH_SEMAK.map((l, i) => (
@@ -453,7 +473,7 @@ export default function SemakDakwaanTutor() {
                       {i + 1}
                     </span>
                     <p className="text-base leading-relaxed text-kelabu-600 sm:text-lg">
-                      <strong className="text-jalur-biru">{l.tajuk}</strong> {l.teks}
+                      <strong className="text-jalur-biru">{k[l.tajuk]}</strong> {k[l.teks]}
                     </p>
                   </li>
                 ))}
