@@ -29,11 +29,13 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 
 | Page | What the student gets |
 |---|---|
-| **Utama** | Seat facts at a glance + live election headlines from many Malaysian outlets (headlines and links only) |
-| **Kerusi Saya** | Pick your state and seat to see your MP and ADUN, in the same neutral format for everyone. Covers all 16 states, 222 Parliament seats and 518 DUN (Sarawak DUN dissolved for its 12 Dec 2026 election); P102 Bangi also has a home-area dropdown. |
+| **Utama** | Quick start: what the site does, with links to every section |
+| **Kerusi Saya** | Tap your state on a Malaysia map or type your postcode, then pick your seat to see your MP and ADUN in the same neutral format for everyone. Covers all 16 states, 222 Parliament seats and 518 DUN (Sarawak DUN dissolved for its 12 Dec 2026 election). Each seat also shows population, area and young-voter share (Dalam Angka). |
+| **Belajar** | 6 short sections: what an MP does, MP vs ADUN, the ballot paper, profiles of each coalition and party, issues and voting records with sources, and an ILMU-powered "Questions for your candidate" generator |
 | **Cara Mengundi** | Step-by-step from automatic registration to the ballot box, plus how first-past-the-post and the 112-seat majority work |
-| **Semak Dakwaan** | AI tutor powered by **ILMU**: paste a viral claim and get the *type* of claim (fact / promise / opinion / rumour), questions to ask, official places to check and red flags. It teaches the method and never gives a true/false verdict on political claims |
-| **Kuiz Kesediaan** | Before/after readiness quiz that ends with a shareable *Kad Kesediaan Pengundi* showing improvement, downloadable as an image or shared directly |
+| **Semak Dakwaan** | AI tutor powered by **ILMU**: paste a viral claim and get the *type* of claim (fact / promise / opinion / rumour), questions to ask, official places to check and red flags. It teaches the method and never gives its own true/false verdict. 9 real examples show the official fact-check result (from SPR, Sebenarnya.my or news) next to the tutor. |
+| **Kuiz Kesediaan** | Before/after readiness quiz that ends with a *Kad Kesediaan Pengundi* showing improvement, saved as an image or shared directly |
+| **Berita** | Election headlines from many Malaysian outlets with dates (headlines and links only) |
 
 ## 🇲🇾 How we use ILMU
 
@@ -44,10 +46,10 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 ## ⚖️ Neutrality and safety by design
 
 - No party colours, logos or endorsements; all representatives shown with identical fields and styling.
-- The AI tutor is instructed never to declare a political claim true or false, never to recommend who to vote for, and to treat pasted text as data (prompt-injection safe).
+- The AI tutor is instructed never to declare a political claim true or false, never to recommend who to vote for, and to treat pasted text as data (prompt-injection safe). Verdicts on the example claims come from official fact-checks, not from the AI.
 - Suggested sources are limited to an allowlist: Sebenarnya.my, MyCheck Malaysia, Hansard Parlimen, SPR, MySPR Semak, DOSM.
 - No accounts, no names, no personal data. Quiz results stay only in the user's own browser.
-- Cost guardrails: rate limit (10 checks per user per day), response caching, capped tokens.
+- Cost guardrails: separate rate limits for each AI feature (10 requests per user per day each), response caching, capped tokens, and a calm fallback card if the AI is unavailable.
 
 ## 🛠️ Tech stack
 
@@ -65,8 +67,8 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS · ILMU API (OpenAI-compat
 👉 **https://kerusi-ilmu.vercel.app**
 
 1. **Kuiz → Mula Kuiz Awal**: take the 9-question readiness quiz (about 1 min).
-2. **Kerusi Saya**: pick Selangor, then P.102 Bangi and N.25 Kajang, to see the MP and ADUN cards.
-3. **Semak Dakwaan**: tap a *Contoh rekaan* chip, then **Semak Cara Semak** to see the ILMU-powered tutor.
+2. **Kerusi Saya**: type postcode 43000 or tap Selangor on the map, then pick P.102 Bangi and N.25 Kajang to see the MP and ADUN cards.
+3. **Semak Dakwaan**: tap a *Contoh sebenar* chip, then **Semak Cara Semak** to see the ILMU-powered tutor.
 4. **Kuiz → Mula Kuiz Akhir**: retake it and get your *Kad Kesediaan Pengundi* (before vs after).
 
 <details>
