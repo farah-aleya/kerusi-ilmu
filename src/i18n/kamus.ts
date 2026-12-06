@@ -1017,6 +1017,7 @@ export const kamus = {
         "Ceramah calon, media sosial rasmi calon, atau pusat khidmat wakil rakyat. Tanya soalan yang sama kepada semua calon, kemudian bandingkan jawapan mereka.",
       butangSalin: "Salin Soalan",
       butangDisalin: "Disalin",
+      butangLain: "Soalan Lain",
       gantiTajuk: "Pembantu AI sedang berehat",
       gantiTeks:
         "Pembantu AI tidak dapat dihubungi buat masa ini. Anda masih boleh guna senarai semak calon di bawah, atau cuba lagi sebentar.",
@@ -1047,6 +1048,7 @@ export const kamus = {
         "Candidate talks, the candidate's official social media, or your representative's service centre. Ask every candidate the same questions, then compare their answers.",
       butangSalin: "Copy Questions",
       butangDisalin: "Copied",
+      butangLain: "Other Questions",
       gantiTajuk: "The AI helper is taking a break",
       gantiTeks:
         "The AI helper can't be reached right now. You can still use the candidate checklist below, or try again in a moment.",

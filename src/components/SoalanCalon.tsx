@@ -19,6 +19,7 @@ const ISU = [
 ] as const;
 
 const MAX_ISU = 3;
+const MAX_VARIASI = 2;
 const TEMPOH_DISALIN_MS = 2000;
 
 export default function SoalanCalon() {
@@ -30,6 +31,9 @@ export default function SoalanCalon() {
   const [loading, setLoading] = useState(false);
   const [ralat, setRalat] = useState("");
   const [keputusan, setKeputusan] = useState<SoalanIsu[] | null>(null);
+  // Set soalan semasa (0, 1 atau 2); "Soalan Lain" memutarnya. Memilih isu
+  // semula reset kepada 0.
+  const [variasi, setVariasi] = useState(0);
   // Keputusan lama kekal dipaparkan walaupun bahasa bertukar; klik baharu
   // akan menjana dalam bahasa semasa.
   const [ganti, setGanti] = useState(false);
@@ -61,6 +65,7 @@ export default function SoalanCalon() {
   function tukarIsu(id: string) {
     setRalat("");
     setGanti(false);
+    setVariasi(0);
     if (dipilih.includes(id)) {
       setHadMaksimum(false);
       setDipilih(dipilih.filter((s) => s !== id));
@@ -75,7 +80,7 @@ export default function SoalanCalon() {
     setDipilih([...dipilih, id]);
   }
 
-  async function jana() {
+  async function jana(variasiMinta = 0) {
     if (loading) return;
     setRalat("");
     setGanti(false);
@@ -90,7 +95,7 @@ export default function SoalanCalon() {
       const res = await fetch("/api/soalan-calon", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ isu: dipilih, bahasa }),
+        body: JSON.stringify({ isu: dipilih, bahasa, variasi: variasiMinta }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data) {
@@ -105,12 +110,19 @@ export default function SoalanCalon() {
         return;
       }
       setKeputusan((data as { soalan: SoalanIsu[] }).soalan);
+      setVariasi(variasiMinta);
     } catch {
       setKeputusan(null);
       setGanti(true);
     } finally {
       setLoading(false);
     }
+  }
+
+  // Mutarkan variasi 0 -> 1 -> 2 -> 0 bagi isu yang sama dan ganti keputusan.
+  async function soalanLain() {
+    if (loading || !keputusan) return;
+    await jana((variasi + 1) % (MAX_VARIASI + 1));
   }
 
   async function salin() {
@@ -199,7 +211,7 @@ export default function SoalanCalon() {
       <div className="mt-6">
         <button
           type="button"
-          onClick={jana}
+          onClick={() => jana()}
           disabled={loading}
           className="w-full bg-jalur-biru px-7 py-4 text-sm font-bold uppercase tracking-wide text-putih transition-colors hover:bg-[#000080] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
@@ -232,7 +244,7 @@ export default function SoalanCalon() {
           </p>
           <button
             type="button"
-            onClick={jana}
+            onClick={() => jana()}
             disabled={loading}
             className="mt-5 border-2 border-jalur-biru bg-putih px-5 py-3 text-sm font-bold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50 disabled:cursor-not-allowed disabled:opacity-60"
           >
@@ -277,13 +289,23 @@ export default function SoalanCalon() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={salin}
-            className="mt-5 border-2 border-jalur-biru bg-putih px-5 py-3 text-sm font-bold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50"
-          >
-            {disalin ? k.butangDisalin : k.butangSalin}
-          </button>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={salin}
+              className="border-2 border-jalur-biru bg-putih px-5 py-3 text-sm font-bold uppercase tracking-wide text-jalur-biru transition-colors hover:bg-kelabu-50"
+            >
+              {disalin ? k.butangDisalin : k.butangSalin}
+            </button>
+            <button
+              type="button"
+              onClick={soalanLain}
+              disabled={loading}
+              className="border-2 border-jalur-merah bg-putih px-5 py-3 text-sm font-bold uppercase tracking-wide text-jalur-merah transition-colors hover:bg-kelabu-50 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {k.butangLain}
+            </button>
+          </div>
         </div>
       )}
     </div>

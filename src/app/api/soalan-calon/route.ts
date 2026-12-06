@@ -1,15 +1,15 @@
 import OpenAI from "openai";
 
-const SISTEM_PROMPT = `Anda menulis soalan neutral untuk pembantu pilihan raya Kerusi ILMU, platform pendidikan pengundi yang tidak berpihak untuk belia Malaysia berumur 16 hingga 19 tahun. Pengguna ialah pengundi baharu yang akan bertanya soalan ini kepada mana-mana calon pilihan raya.
+const SISTEM_PROMPT = `Anda menulis soalan untuk Kerusi ILMU, platform pendidikan pengundi yang tidak berpihak. Soalan ini untuk pengundi muda pertama kali bertanya kepada mana-mana calon pilihan raya, sama ada di ceramah, di media sosial atau di pusat khidmat calon. Bercakap kepada calon sebagai 'anda'.
 Peraturan:
-1. Soalan yang sama mesti adil kepada setiap calon dan parti. Jangan namakan atau menyebut mana-mana parti, gabungan, ahli politik atau ideologi, dan jangan pun mengesyaki mereka.
-2. Tiada perkataan yang berat sebelah atau beremosi.
-3. Jangan andaikan sesiapa telah gagal atau berjaya dalam apa-apa perkara.
-4. Setiap isu: tulis tepat 2 soalan pendek dan terbuka (bukan soalan ya/tidak).
-5. Soalan mesti bertanya tentang rancangan, bagaimana kemajuan akan diukur, dan bagaimana pengundi boleh menyemaknya.
-6. Guna bahasa Mudah yang ringkas. Jawab dalam format JSON sahaja.
-Sentiasa bercakap terus kepada pengguna menggunakan 'anda', bukan 'pengguna'.
-Konteks semasa (Disember 2026): PRU16 belum diumumkan. Calon PRU16 hanya sah selepas SPR mengesahkan mereka pada hari penamaan calon.`;
+1. Bagi setiap isu, tulis tepat 2 soalan, setiap satu meliputi bahagian berbeza daripada fokus isu itu (contoh isu kerja: satu soalan tentang peluang kerja, satu soalan tentang gaji).
+2. Setiap soalan mesti berdiri sendiri. Jangan tulis "rancangan ini", "perkara tersebut" atau apa-apa yang bergantung kepada soalan lain.
+3. Setiap soalan meminta sesuatu yang konkrit: rancangan, sasaran, garis masa, atau cara pengundi menyemak kemajuan. Pelbagaikan; jangan jadikan semua soalan tentang penyemakan kemajuan.
+4. Jangan sebut umur pengguna atau mana-mana julat umur. Guna "anak muda", "pelajar", "lepasan sekolah" atau "graduan baharu" bila perlu.
+5. Soalan mesti adil kepada setiap calon dan parti. Jangan namakan atau bayangkan mana-mana parti, gabungan, ahli politik atau ideologi.
+6. Tiada perkataan yang berat sebelah atau beremosi. Jangan andaikan sesiapa telah gagal atau berjaya.
+7. Setiap soalan terbuka (bukan ya/tidak), pendek (kurang daripada 25 patah perkataan), dalam Bahasa Melayu ringkas dan semula jadi.
+Jawab dalam format JSON sahaja.`;
 
 const FORMAT_JSON = `Jawab HANYA dengan JSON yang sah (tanpa teks lain, tanpa blok kod) dalam bentuk ini:
 {
@@ -18,11 +18,51 @@ const FORMAT_JSON = `Jawab HANYA dengan JSON yang sah (tanpa teks lain, tanpa bl
 Syarat: satu item bagi setiap isu yang diminta; nilai "isu" ialah id isu yang diberikan, disalin tepat; "senarai" mengandungi tepat 2 soalan, setiap satu kurang daripada 200 aksara.`;
 
 // Ditambah pada SISTEM_PROMPT apabila pelayar minta jawapan Bahasa Inggeris.
-const PROMPT_EN = `Respond in clear, simple English for a 16 to 19 year old. The questions in "senarai" must be in English. Keep the JSON keys and the "isu" id values exactly as specified.`;
+const PROMPT_EN = `Respond in clear, simple English for a young first-time voter. Address the candidate as "you". The questions in "senarai" must be in English, each under 25 words. Keep the JSON keys and the "isu" id values exactly as specified.`;
 
 type Bahasa = "bm" | "en";
 
-// Id isu yang dibenarkan; tiada teks bebas daripada pengguna dihantar kepada model.
+// Label BM dan fokus ringkas bagi setiap isu; dihantar kepada model sebagai
+// "id: label (fokus)" supaya soalan lebih khusus. Id kekal disalin tepat
+// dalam JSON balasan. Tiada teks bebas daripada pengguna dihantar kepada model.
+const MAKLUMAT_ISU: Record<string, { label: string; fokus: string }> = {
+  pendidikan: {
+    label: "Pendidikan dan PTPTN",
+    fokus: "kos belajar, pinjaman PTPTN, peluang masuk universiti, TVET",
+  },
+  kerja: {
+    label: "Kerja dan gaji",
+    fokus:
+      "peluang kerja untuk lepasan sekolah dan graduan baharu, gaji permulaan, gaji minimum",
+  },
+  rumah: {
+    label: "Rumah pertama",
+    fokus: "harga rumah, sewa, skim rumah mampu milik untuk anak muda",
+  },
+  kos: {
+    label: "Kos sara hidup",
+    fokus: "harga barang, makanan, bil, tambang",
+  },
+  internet: {
+    label: "Media sosial dan internet",
+    fokus:
+      "liputan internet, harga data, keselamatan dalam talian, berita palsu",
+  },
+  alam: {
+    label: "Alam sekitar dan banjir",
+    fokus: "persediaan banjir, pencemaran, kawasan hijau",
+  },
+  pengangkutan: {
+    label: "Pengangkutan awam",
+    fokus: "bas, tren, tambang, ke sekolah dan tempat kerja",
+  },
+  mental: {
+    label: "Kesihatan mental",
+    fokus: "kaunseling di sekolah dan universiti, akses rawatan, kos",
+  },
+};
+
+// Id isu yang dibenarkan; kekalkan urutan ini.
 const ISU_SAH = new Set<string>([
   "pendidikan",
   "kerja",
@@ -34,12 +74,15 @@ const ISU_SAH = new Set<string>([
   "mental",
 ]);
 
+// Bilangan set soalan berbeza (variasi 0 hingga 2).
+const HAD_VARIASI = 2;
+
 type SoalanIsu = { isu: string; senarai: string[] };
 
 const HAD_LATIHAN = 10;
 const TINGKAP_MS = 24 * 60 * 60 * 1000;
 const HAD_TOKEN = 600;
-const SUHU = 0.2;
+const SUHU = 0.7;
 const PEGANG_MASA_MS = 20_000;
 const SAIZ_CACHE = 200;
 
@@ -103,8 +146,20 @@ async function panggilanModel(
   client: OpenAI,
   isu: string[],
   bahasa: Bahasa,
+  variasi: number,
 ): Promise<SoalanIsu[] | null> {
   const selesai = controllerPegangan();
+  // Baris "id: label (fokus)" membantu model memahami skop setiap isu.
+  const barisIsu = isu
+    .map((id) => {
+      const info = MAKLUMAT_ISU[id];
+      return `${id}: ${info.label} (${info.fokus})`;
+    })
+    .join("\n");
+  const arahanVariasi =
+    variasi > 0
+      ? `\n\nSet soalan nombor ${variasi + 1}. Tulis soalan yang berbeza daripada set lain.`
+      : "";
   const jawapan = await client.chat.completions.create(
     {
       model: process.env.ILMU_MODEL || "ilmu-mini-v3.3",
@@ -119,7 +174,7 @@ async function panggilanModel(
         },
         {
           role: "user",
-          content: `${FORMAT_JSON}\n\nIsu (id):\n${isu.join("\n")}`,
+          content: `${FORMAT_JSON}\n\nIsu:\n${barisIsu}${arahanVariasi}`,
         },
       ],
     },
@@ -185,6 +240,22 @@ export async function POST(req: Request) {
   const bahasaMentah = (badan as { bahasa?: unknown })?.bahasa;
   const bahasa: Bahasa = bahasaMentah === "en" ? "en" : "bm";
 
+  // Variasi set soalan (0, 1 atau 2); lalai 0. Tolak nilai lain.
+  const variasiMentah = (badan as { variasi?: unknown })?.variasi;
+  const variasi =
+    typeof variasiMentah === "number" &&
+    Number.isInteger(variasiMentah) &&
+    variasiMentah >= 0 &&
+    variasiMentah <= HAD_VARIASI
+      ? variasiMentah
+      : null;
+  if (variasi === null) {
+    return Response.json(
+      { ralat: "Variasi tidak sah." },
+      { status: 400 },
+    );
+  }
+
   if (!hadCapai(ipPermintasan(req))) {
     return Response.json(
       { ralat: "Had harian dicapai, cuba esok." },
@@ -192,8 +263,8 @@ export async function POST(req: Request) {
     );
   }
 
-  // Kunci cache merangkumi bahasa dan id isu yang telah disusun.
-  const kunci = `${bahasa}:${[...isuTulen].sort().join(",")}`;
+  // Kunci cache merangkumi bahasa, id isu yang telah disusun dan variasi.
+  const kunci = `${bahasa}:${[...isuTulen].sort().join(",")}:${variasi}`;
   const dalamCache = cache.get(kunci);
   if (dalamCache) {
     return Response.json({ soalan: dalamCache });
@@ -205,9 +276,9 @@ export async function POST(req: Request) {
   });
 
   try {
-    let keputusan = await panggilanModel(client, isuTulen, bahasa);
+    let keputusan = await panggilanModel(client, isuTulen, bahasa, variasi);
     if (!keputusan) {
-      keputusan = await panggilanModel(client, isuTulen, bahasa);
+      keputusan = await panggilanModel(client, isuTulen, bahasa, variasi);
     }
     if (!keputusan) {
       return jawapanAiTidakTersedia();
