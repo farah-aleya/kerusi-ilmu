@@ -6,7 +6,7 @@
 A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, covering all **222 Parliament seats and every state assembly (DUN) seat** ahead of GE16 (PRU16), with **P102 Bangi** as our street-level pilot. The site is bilingual: every page is available in both Bahasa Melayu (BM) and English (EN).
 
 🔗 **Live:** https://kerusi-ilmu.vercel.app
-🎬 **Demo video (1:40):** https://youtu.be/-tRd60Z9BpQ
+🎬 **Demo video (1:57):** https://youtu.be/-tRd60Z9BpQ
 🏆 Built for **ILMUcode: Jom Bina Hackathon 2026** by Team **FOREFRONT** (Universiti Teknologi PETRONAS)
 
 ---
