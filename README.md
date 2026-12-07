@@ -6,7 +6,7 @@
 A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–19, covering all **222 Parliament seats and every state assembly (DUN) seat** ahead of GE16 (PRU16), with **P102 Bangi** as our street-level pilot. The site is bilingual: every page is available in both Bahasa Melayu (BM) and English (EN).
 
 🔗 **Live:** https://kerusi-ilmu.vercel.app
-🎬 **Demo video:** [link]
+🎬 **Demo video (1:57):** https://youtu.be/-tRd60Z9BpQ
 🏆 Built for **ILMUcode: Jom Bina Hackathon 2026** by Team **FOREFRONT** (Universiti Teknologi PETRONAS)
 
 ---
@@ -16,7 +16,12 @@ A nonpartisan, Bahasa Melayu voter-readiness platform for Malaysians aged 16–1
 **Our real user:** a Form 5 student in Kajang (P102 Bangi) who will be eligible to vote at 18.
 In our first conversation, they weren't sure who their Member of Parliament was, how a parliamentary seat is won, or how to judge the political clips they see on social media.
 
-**Proof of use:** [screen recording / Kad Kesediaan Pengundi screenshot / quote: "…"]
+**Proof of use:** on 6 Dec 2026, our real user (Form 5 student, Kajang) used Kerusi ILMU and took the Kuiz Kesediaan Pengundi. Their readiness score went from **2/9 before to 8/9 after (+6)**. Their own words: *"mantap, sangat berilmu, bagi org noob cam saya la"* ("great, very informative, for a beginner like me").
+
+<table><tr>
+<td><img src="docs/proof/kad-kesediaan-pelajar.png" width="420" alt="Real user's Voter Readiness Card: 2/9 before, 8/9 after"></td>
+<td><img src="docs/proof/maklum-balas-pelajar.jpg" width="420" alt="Real user's WhatsApp feedback"></td>
+</tr></table>
 *(Used with the student's and parent's consent. No names or personal data collected.)*
 
 ## ❓ The problem
@@ -40,7 +45,7 @@ In our first conversation, they weren't sure who their Member of Parliament was,
 ## 🇲🇾 How we use ILMU
 
 - **Built with ILMUcode** (ILMU GLM 5.3 / 5.3 Flash): every page, component and API route.
-- **Runs on the ILMU API** (`ilmu-mini-v3.3` via `https://api.ilmu.ai/v1`): powers the Semak Dakwaan tutor in Bahasa Melayu, with responses in a validated JSON structure.
+- **Runs on the ILMU API** (`ilmu-mini-v3.3` via `https://api.ilmu.ai/v1`): powers the Semak Dakwaan tutor and the "Questions for your candidate" generator, in Bahasa Melayu and English, with responses in a validated JSON structure.
 - **Questions for your candidate generator**: the Belajar page offers 2 neutral questions for any candidate from a fixed list of 8 issues (up to 3 per request). No free text reaches the model, questions are the same for every candidate and party, and answers come back in validated JSON in BM or English.
 
 ## ⚖️ Neutrality and safety by design
